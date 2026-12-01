@@ -13,8 +13,8 @@ export const defaultPrefs = (): UserPrefs => ({
   country: 'FR',
   chainId: 'leclerc',
   storeId: null,
-  postalCode: '75012',
-  radiusKm: 15,
+  postalCode: '30210',
+  radiusKm: 25,
   budget: COUNTRIES.FR.defaultBudget,
   people: 2,
   maxCookMin: 35,
@@ -58,6 +58,8 @@ export function loadPrefs(): UserPrefs {
   }
   merged.maxCookMin = speedByMaxMin(merged.maxCookMin).maxMin
   merged.people = Math.min(12, Math.max(1, merged.people || 2))
+  merged.radiusKm = Math.min(80, Math.max(5, merged.radiusKm || 25))
+  merged.postalCode = (merged.postalCode && String(merged.postalCode).trim()) || '30210'
   return merged
 }
 
