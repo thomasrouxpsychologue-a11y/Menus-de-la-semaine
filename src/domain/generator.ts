@@ -19,6 +19,59 @@ import { DAYS, SLOTS } from './types'
 /** Max repas où l’œuf est la protéine principale. */
 const MAX_EGG_PER_DAY = 1
 const MAX_EGG_PER_WEEK = 3
+/** Omnivore : minimum de repas midi/soir à protéine animale (viande/poisson ; œuf compte peu). */
+const MIN_ANIMAL_MAINS_PER_WEEK = 6
+
+function dietsOf(prefs: UserPrefs): string[] {
+  return prefs.diets ?? []
+}
+
+/** Régime sans viande ni poisson (légumineuses / laitiers / œufs selon prefs). */
+function isPlantDiet(prefs: UserPrefs): boolean {
+  const d = dietsOf(prefs)
+  return d.includes('vegetarien') || d.includes('vegan')
+}
+
+function isPescetarian(prefs: UserPrefs): boolean {
+  return dietsOf(prefs).includes('pescetarien') && !isPlantDiet(prefs)
+}
+
+/** Omnivore (ou pescetarien) : on vise des protéines animales aux repas principaux. */
+function wantsAnimalMains(prefs: UserPrefs): boolean {
+  if (isPlantDiet(prefs)) return false
+  const ex = (prefs.exclusions ?? []).map((x) => x.toLowerCase())
+  if (ex.includes('viande') && ex.includes('poisson')) return false
+  return true
+}
+
+function isAnimalMainProtein(r: Recipe, prefs: UserPrefs): boolean {
+  if (r.protein === 'poisson') {
+    if ((prefs.exclusions ?? []).some((x) => x.toLowerCase() === 'poisson')) return false
+    return true
+  }
+  if (r.protein === 'viande') {
+    if (isPescetarian(prefs)) return false
+    if ((prefs.exclusions ?? []).some((x) => x.toLowerCase() === 'viande')) return false
+    return true
+  }
+  return false
+}
+
+/** Sous-type pour varier volaille / bœuf / porc / poisson. */
+function animalKind(r: Recipe): string {
+  const t = r.title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/œ/g, 'oe')
+  if (r.protein === 'poisson' || /saumon|cabillaud|thon|poisson/.test(t)) return 'poisson'
+  if (/poulet|volaille/.test(t)) return 'volaille'
+  if (/porc|lardon|jambon|saucisse|filet mignon/.test(t)) return 'porc'
+  if (/boeuf|bœuf|steak|hachis|bourguignon|bolognaise/.test(t)) return 'boeuf'
+  if (r.protein === 'viande') return 'viande-autre'
+  if (r.protein === 'oeuf') return 'oeuf'
+  return 'autre'
+}
 
 /** Snap maxCookMin vers un profil express/normal/posé. */
 export function normalizeCookSpeed(prefs: UserPrefs): UserPrefs {
@@ -114,9 +167,12 @@ type PickCtx = {
   prevDayFamiliesBySlot: Map<MealSlot, string>
   dayEggCount: number
   weekEggCount: number
+  weekAnimalCount: number
+  animalKindHist: string[]
   proteinHist: string[]
   cuisineHist: string[]
   dayBreakfastFamily?: string
+  dayHasAnimal: boolean
 }
 
 function hardOk(r: Recipe, slot: MealSlot, ctx: PickCtx): boolean {
@@ -173,6 +229,23 @@ function score(
   if (isEggMain(r)) {
     s -= 25 + ctx.weekEggCount * 12 + ctx.dayEggCount * 40
     if (slot === 'dinner' && ctx.dayEggCount > 0) s -= 50
+  }
+
+  // Omnivore : pousser viande/poisson aux midi/soir (pas un quasi-menu vége)
+  if (slot && isMain(slot) && wantsAnimalMains(prefs)) {
+    const animal = isAnimalMainProtein(r, prefs)
+    if (animal) {
+      s += 36
+      if (ctx.weekAnimalCount < MIN_ANIMAL_MAINS_PER_WEEK) s += 24
+      if (!ctx.dayHasAnimal) s += 18
+      const kind = animalKind(r)
+      const recentKind = ctx.animalKindHist.slice(-4).filter((x) => x === kind).length
+      s -= recentKind * 14
+    } else if (r.protein === 'legumineuse' || r.protein === 'laitier' || r.protein === 'none') {
+      s -= 22
+      if (ctx.weekAnimalCount < MIN_ANIMAL_MAINS_PER_WEEK) s -= 28
+      if (!ctx.dayHasAnimal && slot === 'dinner') s -= 20
+    }
   }
 
   if (prefs.balance) {
@@ -246,8 +319,15 @@ function pick(
     (a, b) => score(b, prefs, ctx, slot) - score(a, prefs, ctx, slot),
   )
 
-  const tryPick = (loose: boolean) => {
+  const needAnimal =
+    !!slot &&
+    isMain(slot) &&
+    wantsAnimalMains(prefs) &&
+    (ctx.weekAnimalCount < MIN_ANIMAL_MAINS_PER_WEEK || !ctx.dayHasAnimal)
+
+  const tryPick = (loose: boolean, animalOnly: boolean) => {
     for (const r of scored) {
+      if (animalOnly && !isAnimalMainProtein(r, prefs)) continue
       const c = recipeCost(r, prefs)
       if (maxCost != null && c > maxCost) continue
       if (slot && isMain(slot) && prefs.balance && !isBalancedMain(r) && !loose) continue
@@ -256,9 +336,15 @@ function pick(
     return null
   }
 
+  if (needAnimal) {
+    const animalPick =
+      tryPick(false, true) ?? tryPick(true, true) ?? scored.find((r) => isAnimalMainProtein(r, prefs))
+    if (animalPick) return animalPick
+  }
+
   return (
-    tryPick(false) ??
-    tryPick(true) ??
+    tryPick(false, false) ??
+    tryPick(true, false) ??
     scored.find((r) => maxCost == null || recipeCost(r, prefs) <= maxCost) ??
     scored[0] ??
     null
@@ -279,11 +365,14 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
   const meals: PlannedMeal[] = []
   const slotBudget = prefs.budget / (DAYS.length * SLOTS.length)
   let weekEggCount = 0
+  let weekAnimalCount = 0
+  const animalKindHist: string[] = []
   const prevDayFamiliesBySlot = new Map<MealSlot, string>()
 
   for (const day of DAYS) {
     const dayFamilies = new Set<string>()
     let dayEggCount = 0
+    let dayHasAnimal = false
     let dayBreakfastFamily: string | undefined
     const daySlotFamilies = new Map<MealSlot, string>()
 
@@ -297,9 +386,12 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
         prevDayFamiliesBySlot,
         dayEggCount,
         weekEggCount,
+        weekAnimalCount,
+        animalKindHist,
         proteinHist,
         cuisineHist,
         dayBreakfastFamily,
+        dayHasAnimal,
       }
 
       let r =
@@ -326,6 +418,11 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
         dayEggCount += 1
         weekEggCount += 1
       }
+      if (isMain(slot) && isAnimalMainProtein(r, prefs)) {
+        weekAnimalCount += 1
+        dayHasAnimal = true
+        animalKindHist.push(animalKind(r))
+      }
       if (r.protein) proteinHist.push(r.protein)
       if (r.cuisines?.[0]) cuisineHist.push(r.cuisines[0])
       meals.push({ day, slot, recipeId: r.id, cost: recipeCost(r, prefs) })
@@ -347,9 +444,11 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
   }
 
   plan = enforceVariety(plan, prefs, pool)
+  plan = enforceAnimalMains(plan, prefs, pool)
   plan = enforcePriceBands(plan, prefs, pool)
   plan = enforceBudget(plan, prefs, pool)
   plan = enforcePackBudget(plan, prefs, pool)
+  plan = enforceAnimalMains(plan, prefs, pool)
   plan = enforceVariety(plan, prefs, pool)
   return {
     ...plan,
@@ -362,6 +461,7 @@ function buildCtxFromMeals(
   meals: PlannedMeal[],
   pool: Recipe[],
   exceptIndex: number,
+  prefs?: UserPrefs,
 ): PickCtx {
   const usedIds = new Set<string>()
   const usedFamilies = new Set<string>()
@@ -369,9 +469,13 @@ function buildCtxFromMeals(
   const prevDayFamiliesBySlot = new Map<MealSlot, string>()
   const proteinHist: string[] = []
   const cuisineHist: string[] = []
+  const animalKindHist: string[] = []
   let weekEggCount = 0
   let dayEggCount = 0
+  let weekAnimalCount = 0
+  let dayHasAnimal = false
   let dayBreakfastFamily: string | undefined
+  const p = prefs ?? ({ diets: [], exclusions: [] } as UserPrefs)
 
   const target = meals[exceptIndex]
   const dayIndex = DAYS.indexOf(target.day)
@@ -387,6 +491,10 @@ function buildCtxFromMeals(
     if (r.protein) proteinHist.push(r.protein)
     if (r.cuisines?.[0]) cuisineHist.push(r.cuisines[0])
     if (isEggMain(r)) weekEggCount += 1
+    if (isMain(m.slot) && isAnimalMainProtein(r, p)) {
+      weekAnimalCount += 1
+      animalKindHist.push(animalKind(r))
+    }
 
     const mi = DAYS.indexOf(m.day)
     if (mi === dayIndex - 1) prevDayFamiliesBySlot.set(m.slot, fam)
@@ -394,6 +502,7 @@ function buildCtxFromMeals(
       dayFamilies.add(fam)
       if (isEggMain(r)) dayEggCount += 1
       if (m.slot === 'breakfast') dayBreakfastFamily = fam
+      if (isMain(m.slot) && isAnimalMainProtein(r, p)) dayHasAnimal = true
     }
   }
 
@@ -404,9 +513,78 @@ function buildCtxFromMeals(
     prevDayFamiliesBySlot,
     dayEggCount,
     weekEggCount,
+    weekAnimalCount,
+    animalKindHist,
     proteinHist,
     cuisineHist,
     dayBreakfastFamily,
+    dayHasAnimal,
+  }
+}
+
+/** Omnivore : au moins MIN_ANIMAL_MAINS_PER_WEEK repas midi/soir viande ou poisson. */
+export function enforceAnimalMains(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[]): WeekPlan {
+  if (!wantsAnimalMains(prefs)) return plan
+  const recipes = pool ?? recipesForCountry(prefs.country)
+  const meals = plan.meals.map((m) => ({ ...m }))
+  let guard = 0
+
+  const countAnimal = () =>
+    meals.reduce((n, m) => {
+      if (!isMain(m.slot)) return n
+      const r = recipeByIdFromPool(recipes, m.recipeId)
+      return r && isAnimalMainProtein(r, prefs) ? n + 1 : n
+    }, 0)
+
+  while (countAnimal() < MIN_ANIMAL_MAINS_PER_WEEK && guard < 40) {
+    guard += 1
+    // Prefer replacing a vegetarian main on a day without animal yet
+    const daysWithout = new Set<DayKey>()
+    for (const day of DAYS) {
+      const dayMains = meals.filter((m) => m.day === day && isMain(m.slot))
+      const has = dayMains.some((m) => {
+        const r = recipeByIdFromPool(recipes, m.recipeId)
+        return r && isAnimalMainProtein(r, prefs)
+      })
+      if (!has) daysWithout.add(day)
+    }
+    const candidates = meals
+      .map((m, i) => ({ m, i }))
+      .filter(({ m }) => isMain(m.slot))
+      .filter(({ m }) => {
+        const r = recipeByIdFromPool(recipes, m.recipeId)
+        return r && !isAnimalMainProtein(r, prefs)
+      })
+      .sort((a, b) => {
+        const aNeed = daysWithout.has(a.m.day) ? 0 : 1
+        const bNeed = daysWithout.has(b.m.day) ? 0 : 1
+        return aNeed - bNeed
+      })
+    if (!candidates.length) break
+    const { m, i } = candidates[0]
+    const ctx = buildCtxFromMeals(meals, recipes, i, prefs)
+    const alt =
+      pick(recipes, m.slot, prefs, ctx, undefined, 'hard') ??
+      pick(recipes, m.slot, prefs, ctx, undefined, 'soft')
+    const animalAlt =
+      (alt && isAnimalMainProtein(alt, prefs) ? alt : null) ??
+      recipes
+        .filter(
+          (r) =>
+            r.slots.includes(m.slot) &&
+            matchesPrefs(r, prefs) &&
+            isAnimalMainProtein(r, prefs) &&
+            hardOk(r, m.slot, ctx),
+        )
+        .sort((a, b) => score(b, prefs, ctx, m.slot) - score(a, prefs, ctx, m.slot))[0]
+    if (!animalAlt) break
+    meals[i] = { ...m, recipeId: animalAlt.id, cost: recipeCost(animalAlt, prefs) }
+  }
+
+  return {
+    ...plan,
+    meals,
+    totalCost: meals.reduce((s, m) => s + m.cost, 0),
   }
 }
 
@@ -420,7 +598,7 @@ export function enforceVariety(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[]
     const m = meals[idx]
     const r = recipeByIdFromPool(recipes, m.recipeId)
     if (!r) return true
-    const ctx = buildCtxFromMeals(meals, recipes, idx)
+    const ctx = buildCtxFromMeals(meals, recipes, idx, prefs)
     return !hardOk(r, m.slot, ctx)
   }
 
@@ -429,7 +607,7 @@ export function enforceVariety(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[]
     const bad = meals.findIndex((_, i) => violates(i))
     if (bad < 0) break
     const current = meals[bad]
-    const ctx = buildCtxFromMeals(meals, recipes, bad)
+    const ctx = buildCtxFromMeals(meals, recipes, bad, prefs)
     const band = bandForSlot(current.slot, prefs)
     const alt =
       pick(recipes, current.slot, prefs, ctx, undefined, 'hard') ??
@@ -459,11 +637,12 @@ function altRespectsVariety(
   idx: number,
   alt: Recipe,
   pool: Recipe[],
+  prefs: UserPrefs,
 ): boolean {
   const probe = planMeals.map((m, i) =>
     i === idx ? { ...m, recipeId: alt.id, cost: m.cost } : m,
   )
-  const ctx = buildCtxFromMeals(probe, pool, idx)
+  const ctx = buildCtxFromMeals(probe, pool, idx, prefs)
   return hardOk(alt, planMeals[idx].slot, ctx)
 }
 
@@ -480,7 +659,7 @@ export function enforcePackBudget(plan: WeekPlan, prefs: UserPrefs, pool?: Recip
       .filter((r) => r.slots.includes(current.slot) && matchesPrefs(r, prefs) && r.id !== current.recipeId)
       .map((r) => ({ r, c: recipeCost(r, prefs) }))
       .filter((x) => x.c < current.cost - 0.2)
-      .filter((x) => altRespectsVariety(next.meals, idx, x.r, recipes))
+      .filter((x) => altRespectsVariety(next.meals, idx, x.r, recipes, prefs))
       .sort((a, b) => a.c - b.c)
     const pickAlt = cheaper[0]
     if (!pickAlt) break
@@ -499,7 +678,7 @@ export function enforcePriceBands(plan: WeekPlan, prefs: UserPrefs, pool?: Recip
     const m = meals[i]
     const band = bandForSlot(m.slot, prefs)
     if (inBand(m.cost, band, true)) continue
-    const ctx = buildCtxFromMeals(meals, recipes, i)
+    const ctx = buildCtxFromMeals(meals, recipes, i, prefs)
 
     const alts = recipes
       .filter((r) => r.slots.includes(m.slot) && matchesPrefs(r, prefs) && r.id !== m.recipeId)
@@ -537,7 +716,7 @@ export function enforceBudget(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[])
     const band = bandForSlot(current.slot, prefs)
     const cheaper = recipes
       .filter((r) => r.slots.includes(current.slot) && matchesPrefs(r, prefs) && r.id !== current.recipeId)
-      .filter((r) => altRespectsVariety(meals, idx, r, recipes))
+      .filter((r) => altRespectsVariety(meals, idx, r, recipes, prefs))
       .map((r) => ({ r, c: recipeCost(r, prefs) }))
       .filter((x) => x.c < current.cost - 0.3)
       .sort((a, b) => {
@@ -563,7 +742,7 @@ export function swapMeal(
   const idx = plan.meals.findIndex((m) => m.day === day && m.slot === slot)
   if (idx < 0) return plan
   const meals = plan.meals.map((m) => ({ ...m }))
-  const ctx = buildCtxFromMeals(meals, recipes, idx)
+  const ctx = buildCtxFromMeals(meals, recipes, idx, prefs)
   const band = bandForSlot(slot, prefs)
   const alts = recipes
     .filter((r) => r.slots.includes(slot) && matchesPrefs(r, prefs) && hardOk(r, slot, ctx))
@@ -583,7 +762,9 @@ export function swapMeal(
     totalCost: meals.reduce((s, m) => s + m.cost, 0),
   }
   next = enforceVariety(next, prefs, recipes)
+  next = enforceAnimalMains(next, prefs, recipes)
   next = enforcePriceBands(next, prefs, recipes)
   next = enforceBudget(next, prefs, recipes)
-  return enforcePackBudget(next, prefs, recipes)
+  next = enforcePackBudget(next, prefs, recipes)
+  return enforceAnimalMains(next, prefs, recipes)
 }
