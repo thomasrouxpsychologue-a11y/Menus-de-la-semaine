@@ -10,8 +10,33 @@
     <meta name="apple-mobile-web-app-title" content="Hebdo" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>Hebdo — Menus de la semaine</title>
+    <style>
+      html,body,#root{min-height:100%;margin:0}
+      body{font-family:system-ui,-apple-system,sans-serif;color:#1a2e24;background:#f4faf5}
+      .brand-lockup,.panel,.hero-setup,.meal-card,.field,.chips,.btn,.bottom-nav,.week-day{opacity:1!important;visibility:visible!important}
+    </style>
+    <script>
+      /* One-shot SW/cache bust for iOS white-screen recovery */
+      (function () {
+        var KEY = 'hebdo.cachebust.boot2';
+        try {
+          if (localStorage.getItem(KEY) === '1') return;
+          localStorage.setItem(KEY, '1');
+          if ('caches' in window) {
+            caches.keys().then(function (keys) {
+              keys.forEach(function (k) { caches.delete(k); });
+            });
+          }
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              regs.forEach(function (r) { r.unregister(); });
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-52671232.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-0125ZUYJ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-0125ZUYJ.css?v=boot2">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
