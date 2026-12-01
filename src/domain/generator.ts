@@ -16,6 +16,10 @@ import type {
 } from './types'
 import { DAYS, SLOTS } from './types'
 
+/** Max repas où l’œuf est la protéine principale. */
+const MAX_EGG_PER_DAY = 1
+const MAX_EGG_PER_WEEK = 3
+
 /** Snap maxCookMin vers un profil express/normal/posé. */
 export function normalizeCookSpeed(prefs: UserPrefs): UserPrefs {
   const speed = speedByMaxMin(prefs.maxCookMin)
@@ -62,27 +66,139 @@ function matchesPrefs(r: Recipe, prefs: UserPrefs): boolean {
   return true
 }
 
+/** Famille de plat pour anti-doublons (PDJ≠midi, pas 2 jours de suite). */
+export function dishFamily(r: Recipe): string {
+  const t = r.title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/œ/g, 'oe')
+  if (/omelette/.test(t)) return 'omelette'
+  if (/oeufs?\s*brouill|brouill/.test(t)) return 'oeufs-brouilles'
+  if (/cocotte/.test(t)) return 'oeufs-cocotte'
+  if (/oeufs?\s*au\s*plat|rosti.*oeuf|oeuf.*rosti/.test(t)) return 'oeufs-plat'
+  if (/crepe|crêpe|galette de sarrasin/.test(t)) return 'crepes'
+  if (/porridge|bol d.?avoine|flocons/.test(t) && r.slots.includes('breakfast')) return 'porridge'
+  if (/smoothie/.test(t)) return 'smoothie'
+  if (/yaourt|granola|fromage blanc/.test(t) && (r.slots.includes('breakfast') || r.slots.includes('snack')))
+    return 'laitage-bol'
+  if (/tartine/.test(t)) return 'tartines'
+  if (/wrap/.test(t)) return 'wraps'
+  if (/salade/.test(t)) return 'salade'
+  if (/soupe|veloute|velouté/.test(t)) return 'soupe'
+  if (/pate|pâtes|spaghetti|lasagne|gnocchi/.test(t)) return 'pates'
+  if (/riz|risotto|dahl|curry|tikka/.test(t)) return 'riz-epice'
+  if (/poulet/.test(t)) return 'poulet'
+  if (/boeuf|bœuf|steak|hachis|bourguignon|bolognaise|chili/.test(t)) return 'boeuf'
+  if (/saumon|cabillaud|thon|poisson/.test(t)) return 'poisson'
+  if (/quiche|pizza|croque/.test(t)) return 'patisserie-salee'
+  if (/compote|banane|cookie|cake|banana bread/.test(t)) return 'sucre-maison'
+  if (/houmous|crudit/.test(t)) return 'crudites'
+  if (/ratatouille|gratin|parmentier|puree|purée/.test(t)) return 'mijote-legume'
+  return `${r.protein ?? 'none'}-${r.cuisines?.[0] ?? 'x'}`
+}
+
+function isEggMain(r: Recipe): boolean {
+  return r.protein === 'oeuf'
+}
+
+function isBalancedMain(r: Recipe): boolean {
+  const hasP = !!(r.protein && r.protein !== 'none')
+  return hasP && !!r.hasCarbs && !!r.hasVeggies
+}
+
+type PickCtx = {
+  usedIds: Set<string>
+  usedFamilies: Set<string>
+  dayFamilies: Set<string>
+  prevDayFamiliesBySlot: Map<MealSlot, string>
+  dayEggCount: number
+  weekEggCount: number
+  proteinHist: string[]
+  cuisineHist: string[]
+  dayBreakfastFamily?: string
+}
+
+function hardOk(r: Recipe, slot: MealSlot, ctx: PickCtx): boolean {
+  if (ctx.usedIds.has(r.id)) return false
+  const fam = dishFamily(r)
+  if (ctx.usedFamilies.has(fam) && ctx.dayFamilies.has(fam)) return false
+  if (ctx.dayFamilies.has(fam)) return false
+  const prevFam = ctx.prevDayFamiliesBySlot.get(slot)
+  if (prevFam && prevFam === fam) return false
+  if (slot === 'lunch' && ctx.dayBreakfastFamily && ctx.dayBreakfastFamily === fam) return false
+  if (slot === 'breakfast' || slot === 'lunch') {
+    // PDJ ↔ midi : pas la même famille œuf / omelette
+    if (slot === 'lunch' && ctx.dayBreakfastFamily) {
+      const bf = ctx.dayBreakfastFamily
+      if (fam === bf) return false
+      if ((fam.startsWith('oeuf') || fam === 'omelette') && (bf.startsWith('oeuf') || bf === 'omelette'))
+        return false
+    }
+  }
+  if (isEggMain(r)) {
+    if (ctx.dayEggCount >= MAX_EGG_PER_DAY) return false
+    if (ctx.weekEggCount >= MAX_EGG_PER_WEEK) return false
+  }
+  return true
+}
+
 function score(
   r: Recipe,
   prefs: UserPrefs,
-  usedIds: Set<string>,
-  proteinHist: string[],
+  ctx: PickCtx,
   slot?: MealSlot,
 ): number {
   let s = 0
-  if (usedIds.has(r.id)) s -= 50
+  if (ctx.usedIds.has(r.id)) s -= 200
+  const fam = dishFamily(r)
+  if (ctx.dayFamilies.has(fam)) s -= 120
+  if (ctx.usedFamilies.has(fam)) s -= 40
+  if (slot && ctx.prevDayFamiliesBySlot.get(slot) === fam) s -= 90
+
   if (prefs.preferLocal && r.localBias) s += 8
   if (prefs.cuisines.length && r.cuisines.some((c) => prefs.cuisines.includes(c))) s += 10
   if (slot) s += themeScoreBoost(r, prefs.menuTheme, slot)
   const theme = themeById(prefs.menuTheme)
   if (theme.maxTimeSoft && r.timeMin > theme.maxTimeSoft) s -= 15
+
+  // Variété protéines / cuisines
+  const p = r.protein ?? 'none'
+  const recentP = ctx.proteinHist.slice(-4).filter((x) => x === p).length
+  s -= recentP * 10
+  const cuisine = r.cuisines?.[0] ?? ''
+  const recentC = ctx.cuisineHist.slice(-5).filter((x) => x === cuisine).length
+  s -= recentC * 6
+
+  if (isEggMain(r)) {
+    s -= 25 + ctx.weekEggCount * 12 + ctx.dayEggCount * 40
+    if (slot === 'dinner' && ctx.dayEggCount > 0) s -= 50
+  }
+
   if (prefs.balance) {
+    if (slot && isMain(slot)) {
+      if (isBalancedMain(r)) s += 28
+      else {
+        if (!r.hasVeggies) s -= 18
+        if (!r.hasCarbs) s -= 14
+        if (!r.protein || r.protein === 'none') s -= 20
+      }
+    }
+    if (slot === 'breakfast') {
+      if (isEggMain(r)) s -= 20
+      if (r.hasCarbs) s += 8
+      if (p === 'laitier' || p === 'legumineuse') s += 10
+      if (/fruit|pomme|banane|smoothie|compote|avoine|yaourt|fromage blanc/i.test(r.title)) s += 6
+    }
+    if (slot === 'snack') {
+      if (isEggMain(r)) s -= 15
+      if (r.protein === 'legumineuse' || r.hasVeggies) s += 12
+      if (/compote|fruit|houmous|fromage blanc|yaourt|crudit/i.test(r.title)) s += 10
+      if (/cookie|cake|banana bread|sucre/i.test(r.title)) s -= 8
+    }
     if (r.hasVeggies) s += 4
     if (r.hasCarbs) s += 2
     if (r.protein && r.protein !== 'none') s += 3
-    const p = r.protein ?? 'none'
-    const recent = proteinHist.slice(-3).filter((x) => x === p).length
-    s -= recent * 6
   }
 
   const cost = recipeCost(r, prefs)
@@ -105,61 +221,119 @@ function pick(
   pool: Recipe[],
   slot: MealSlot,
   prefs: UserPrefs,
-  usedIds: Set<string>,
-  proteinHist: string[],
+  ctx: PickCtx,
   maxCost?: number,
+  relax: 'hard' | 'soft' | 'any' = 'hard',
 ): Recipe | null {
   const band = bandForSlot(slot, prefs)
-  const candidates = pool.filter((r) => r.slots.includes(slot) && matchesPrefs(r, prefs))
+  let candidates = pool.filter((r) => r.slots.includes(slot) && matchesPrefs(r, prefs))
+  if (relax === 'hard') {
+    candidates = candidates.filter((r) => hardOk(r, slot, ctx))
+  } else if (relax === 'soft') {
+    candidates = candidates.filter((r) => {
+      if (ctx.usedIds.has(r.id)) return false
+      if (isEggMain(r) && (ctx.dayEggCount >= MAX_EGG_PER_DAY || ctx.weekEggCount >= MAX_EGG_PER_WEEK))
+        return false
+      if (slot === 'lunch' && ctx.dayBreakfastFamily && dishFamily(r) === ctx.dayBreakfastFamily)
+        return false
+      return true
+    })
+  }
+
   if (!candidates.length) return null
 
   const scored = [...candidates].sort(
-    (a, b) => score(b, prefs, usedIds, proteinHist, slot) - score(a, prefs, usedIds, proteinHist, slot),
+    (a, b) => score(b, prefs, ctx, slot) - score(a, prefs, ctx, slot),
   )
 
-  // 1) Prefer in-band + under maxCost
-  for (const r of scored) {
-    const c = recipeCost(r, prefs)
-    if (maxCost != null && c > maxCost) continue
-    if (inBand(c, band)) return r
+  const tryPick = (loose: boolean) => {
+    for (const r of scored) {
+      const c = recipeCost(r, prefs)
+      if (maxCost != null && c > maxCost) continue
+      if (slot && isMain(slot) && prefs.balance && !isBalancedMain(r) && !loose) continue
+      if (inBand(c, band) || (loose && inBand(c, band, true))) return r
+    }
+    return null
   }
-  // 2) Loose band
-  for (const r of scored) {
-    const c = recipeCost(r, prefs)
-    if (maxCost != null && c > maxCost) continue
-    if (inBand(c, band, true)) return r
-  }
-  // 3) Fallback — toujours dans les prefs (temps + maison)
-  for (const r of scored) {
-    const c = recipeCost(r, prefs)
-    if (maxCost != null && c > maxCost) continue
-    return r
-  }
-  return scored[0] ?? null
+
+  return (
+    tryPick(false) ??
+    tryPick(true) ??
+    scored.find((r) => maxCost == null || recipeCost(r, prefs) <= maxCost) ??
+    scored[0] ??
+    null
+  )
+}
+
+function recipeByIdFromPool(pool: Recipe[], id: string): Recipe | undefined {
+  return pool.find((r) => r.id === id)
 }
 
 export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
   const prefs = normalizeCookSpeed(rawPrefs)
   const pool = recipesForCountry(prefs.country as CountryCode).filter(isHomemadeRecipe)
-  const used = new Set<string>()
+  const usedIds = new Set<string>()
+  const usedFamilies = new Set<string>()
   const proteinHist: string[] = []
+  const cuisineHist: string[] = []
   const meals: PlannedMeal[] = []
   const slotBudget = prefs.budget / (DAYS.length * SLOTS.length)
+  let weekEggCount = 0
+  const prevDayFamiliesBySlot = new Map<MealSlot, string>()
 
   for (const day of DAYS) {
+    const dayFamilies = new Set<string>()
+    let dayEggCount = 0
+    let dayBreakfastFamily: string | undefined
+    const daySlotFamilies = new Map<MealSlot, string>()
+
     for (const slot of SLOTS) {
       const band = bandForSlot(slot, prefs)
       const softMax = Math.min(slotBudget * (isMain(slot) ? 1.8 : 0.9), band.max * 1.2)
-      let r = pick(pool, slot, prefs, used, proteinHist, softMax)
+      const ctx: PickCtx = {
+        usedIds,
+        usedFamilies,
+        dayFamilies,
+        prevDayFamiliesBySlot,
+        dayEggCount,
+        weekEggCount,
+        proteinHist,
+        cuisineHist,
+        dayBreakfastFamily,
+      }
+
+      let r =
+        pick(pool, slot, prefs, ctx, softMax, 'hard') ??
+        pick(pool, slot, prefs, ctx, softMax, 'soft') ??
+        pick(pool, slot, prefs, ctx, undefined, 'soft') ??
+        pick(pool, slot, prefs, ctx, undefined, 'any')
+
       if (!r) {
         r =
+          pool.find((x) => x.slots.includes(slot) && matchesPrefs(x, prefs) && !usedIds.has(x.id)) ??
           pool.find((x) => x.slots.includes(slot) && matchesPrefs(x, prefs)) ??
           pool.find((x) => x.slots.includes(slot) && x.timeMin <= prefs.maxCookMin) ??
           pool[0]
       }
-      used.add(r.id)
+
+      const fam = dishFamily(r)
+      usedIds.add(r.id)
+      usedFamilies.add(fam)
+      dayFamilies.add(fam)
+      daySlotFamilies.set(slot, fam)
+      if (slot === 'breakfast') dayBreakfastFamily = fam
+      if (isEggMain(r)) {
+        dayEggCount += 1
+        weekEggCount += 1
+      }
       if (r.protein) proteinHist.push(r.protein)
+      if (r.cuisines?.[0]) cuisineHist.push(r.cuisines[0])
       meals.push({ day, slot, recipeId: r.id, cost: recipeCost(r, prefs) })
+    }
+
+    for (const slot of SLOTS) {
+      const fam = daySlotFamilies.get(slot)
+      if (fam) prevDayFamiliesBySlot.set(slot, fam)
     }
   }
 
@@ -172,14 +346,125 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
     themeLabel: themeDisplayName(prefs.menuTheme),
   }
 
+  plan = enforceVariety(plan, prefs, pool)
   plan = enforcePriceBands(plan, prefs, pool)
   plan = enforceBudget(plan, prefs, pool)
   plan = enforcePackBudget(plan, prefs, pool)
+  plan = enforceVariety(plan, prefs, pool)
   return {
     ...plan,
     themeId: prefs.menuTheme,
     themeLabel: themeDisplayName(prefs.menuTheme),
   }
+}
+
+function buildCtxFromMeals(
+  meals: PlannedMeal[],
+  pool: Recipe[],
+  exceptIndex: number,
+): PickCtx {
+  const usedIds = new Set<string>()
+  const usedFamilies = new Set<string>()
+  const dayFamilies = new Set<string>()
+  const prevDayFamiliesBySlot = new Map<MealSlot, string>()
+  const proteinHist: string[] = []
+  const cuisineHist: string[] = []
+  let weekEggCount = 0
+  let dayEggCount = 0
+  let dayBreakfastFamily: string | undefined
+
+  const target = meals[exceptIndex]
+  const dayIndex = DAYS.indexOf(target.day)
+
+  for (let i = 0; i < meals.length; i++) {
+    if (i === exceptIndex) continue
+    const m = meals[i]
+    const r = recipeByIdFromPool(pool, m.recipeId)
+    if (!r) continue
+    const fam = dishFamily(r)
+    usedIds.add(r.id)
+    usedFamilies.add(fam)
+    if (r.protein) proteinHist.push(r.protein)
+    if (r.cuisines?.[0]) cuisineHist.push(r.cuisines[0])
+    if (isEggMain(r)) weekEggCount += 1
+
+    const mi = DAYS.indexOf(m.day)
+    if (mi === dayIndex - 1) prevDayFamiliesBySlot.set(m.slot, fam)
+    if (m.day === target.day) {
+      dayFamilies.add(fam)
+      if (isEggMain(r)) dayEggCount += 1
+      if (m.slot === 'breakfast') dayBreakfastFamily = fam
+    }
+  }
+
+  return {
+    usedIds,
+    usedFamilies,
+    dayFamilies,
+    prevDayFamiliesBySlot,
+    dayEggCount,
+    weekEggCount,
+    proteinHist,
+    cuisineHist,
+    dayBreakfastFamily,
+  }
+}
+
+/** Corrige doublons jour, œufs excessifs, PDJ=midi, même plat J/J-1. */
+export function enforceVariety(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[]): WeekPlan {
+  const recipes = pool ?? recipesForCountry(prefs.country)
+  const meals = plan.meals.map((m) => ({ ...m }))
+  let guard = 0
+
+  const violates = (idx: number): boolean => {
+    const m = meals[idx]
+    const r = recipeByIdFromPool(recipes, m.recipeId)
+    if (!r) return true
+    const ctx = buildCtxFromMeals(meals, recipes, idx)
+    return !hardOk(r, m.slot, ctx)
+  }
+
+  while (guard < 100) {
+    guard += 1
+    const bad = meals.findIndex((_, i) => violates(i))
+    if (bad < 0) break
+    const current = meals[bad]
+    const ctx = buildCtxFromMeals(meals, recipes, bad)
+    const band = bandForSlot(current.slot, prefs)
+    const alt =
+      pick(recipes, current.slot, prefs, ctx, undefined, 'hard') ??
+      pick(recipes, current.slot, prefs, ctx, undefined, 'soft')
+    if (!alt || alt.id === current.recipeId) {
+      // dernier recours : n’importe quelle recette non utilisée du slot
+      const fallback = recipes
+        .filter((r) => r.slots.includes(current.slot) && matchesPrefs(r, prefs) && !ctx.usedIds.has(r.id))
+        .sort((a, b) => score(b, prefs, ctx, current.slot) - score(a, prefs, ctx, current.slot))[0]
+      if (!fallback) break
+      meals[bad] = { ...current, recipeId: fallback.id, cost: recipeCost(fallback, prefs) }
+      continue
+    }
+    if (!inBand(recipeCost(alt, prefs), band, true) && alt.id === current.recipeId) break
+    meals[bad] = { ...current, recipeId: alt.id, cost: recipeCost(alt, prefs) }
+  }
+
+  return {
+    ...plan,
+    meals,
+    totalCost: meals.reduce((s, m) => s + m.cost, 0),
+  }
+}
+
+function altRespectsVariety(
+  planMeals: PlannedMeal[],
+  idx: number,
+  alt: Recipe,
+  pool: Recipe[],
+): boolean {
+  const probe = planMeals.map((m, i) =>
+    i === idx ? { ...m, recipeId: alt.id, cost: m.cost } : m,
+  )
+  const ctx = buildCtxFromMeals(probe, pool, idx)
+  return hardOk(alt, planMeals[idx].slot, ctx)
 }
 
 /** Recale la semaine pour que le total **packs entiers** tienne dans le budget. */
@@ -191,13 +476,13 @@ export function enforcePackBudget(plan: WeekPlan, prefs: UserPrefs, pool?: Recip
     guard += 1
     const idx = next.meals.reduce((maxi, m, i, arr) => (m.cost > arr[maxi].cost ? i : maxi), 0)
     const current = next.meals[idx]
-    const used = new Set(next.meals.map((m) => m.recipeId))
     const cheaper = recipes
       .filter((r) => r.slots.includes(current.slot) && matchesPrefs(r, prefs) && r.id !== current.recipeId)
       .map((r) => ({ r, c: recipeCost(r, prefs) }))
       .filter((x) => x.c < current.cost - 0.2)
+      .filter((x) => altRespectsVariety(next.meals, idx, x.r, recipes))
       .sort((a, b) => a.c - b.c)
-    const pickAlt = cheaper.find((x) => !used.has(x.r.id)) ?? cheaper[0]
+    const pickAlt = cheaper[0]
     if (!pickAlt) break
     next.meals[idx] = { ...current, recipeId: pickAlt.r.id, cost: pickAlt.c }
     next.totalCost = next.meals.reduce((s, m) => s + m.cost, 0)
@@ -209,27 +494,26 @@ export function enforcePackBudget(plan: WeekPlan, prefs: UserPrefs, pool?: Recip
 export function enforcePriceBands(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[]): WeekPlan {
   const recipes = pool ?? recipesForCountry(prefs.country)
   const meals = plan.meals.map((m) => ({ ...m }))
-  const used = new Set(meals.map((m) => m.recipeId))
 
   for (let i = 0; i < meals.length; i++) {
     const m = meals[i]
     const band = bandForSlot(m.slot, prefs)
     if (inBand(m.cost, band, true)) continue
+    const ctx = buildCtxFromMeals(meals, recipes, i)
 
     const alts = recipes
       .filter((r) => r.slots.includes(m.slot) && matchesPrefs(r, prefs) && r.id !== m.recipeId)
+      .filter((r) => hardOk(r, m.slot, ctx))
       .map((r) => ({ r, c: recipeCost(r, prefs) }))
       .filter((x) => inBand(x.c, band) || inBand(x.c, band, true))
       .sort(
         (a, b) =>
           Math.abs(a.c - band.target) - Math.abs(b.c - band.target) ||
-          score(b.r, prefs, used, [], m.slot) - score(a.r, prefs, used, [], m.slot),
+          score(b.r, prefs, ctx, m.slot) - score(a.r, prefs, ctx, m.slot),
       )
 
-    const pickAlt = alts.find((x) => !used.has(x.r.id)) ?? alts[0]
+    const pickAlt = alts[0]
     if (!pickAlt) continue
-    used.delete(m.recipeId)
-    used.add(pickAlt.r.id)
     meals[i] = { ...m, recipeId: pickAlt.r.id, cost: pickAlt.c }
   }
 
@@ -250,10 +534,10 @@ export function enforceBudget(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[])
     guard += 1
     const idx = meals.reduce((maxi, m, i, arr) => (m.cost > arr[maxi].cost ? i : maxi), 0)
     const current = meals[idx]
-    const used = new Set(meals.map((m) => m.recipeId))
     const band = bandForSlot(current.slot, prefs)
     const cheaper = recipes
       .filter((r) => r.slots.includes(current.slot) && matchesPrefs(r, prefs) && r.id !== current.recipeId)
+      .filter((r) => altRespectsVariety(meals, idx, r, recipes))
       .map((r) => ({ r, c: recipeCost(r, prefs) }))
       .filter((x) => x.c < current.cost - 0.3)
       .sort((a, b) => {
@@ -261,17 +545,9 @@ export function enforceBudget(plan: WeekPlan, prefs: UserPrefs, pool?: Recipe[])
         const bIn = inBand(b.c, band) ? 0 : 1
         return aIn - bIn || a.c - b.c
       })
-    const next = cheaper.find((x) => !used.has(x.r.id)) ?? cheaper[0]
-    if (!next) {
-      const fallback = recipes
-        .filter((r) => r.slots.includes(current.slot) && matchesPrefs(r, prefs))
-        .map((r) => ({ r, c: recipeCost(r, prefs) }))
-        .sort((a, b) => a.c - b.c)[0]
-      if (!fallback || fallback.c >= current.cost) break
-      meals[idx] = { ...current, recipeId: fallback.r.id, cost: fallback.c }
-    } else {
-      meals[idx] = { ...current, recipeId: next.r.id, cost: next.c }
-    }
+    const next = cheaper[0]
+    if (!next) break
+    meals[idx] = { ...current, recipeId: next.r.id, cost: next.c }
     total = meals.reduce((s, m) => s + m.cost, 0)
   }
   return { ...plan, meals, totalCost: total }
@@ -284,30 +560,29 @@ export function swapMeal(
   slot: MealSlot,
 ): WeekPlan {
   const recipes = recipesForCountry(prefs.country)
-  const used = new Set(plan.meals.map((m) => m.recipeId))
+  const idx = plan.meals.findIndex((m) => m.day === day && m.slot === slot)
+  if (idx < 0) return plan
+  const meals = plan.meals.map((m) => ({ ...m }))
+  const ctx = buildCtxFromMeals(meals, recipes, idx)
   const band = bandForSlot(slot, prefs)
-  const meals = plan.meals.map((m) => {
-    if (m.day !== day || m.slot !== slot) return m
-    const alts = recipes
-      .filter((r) => r.slots.includes(slot) && matchesPrefs(r, prefs) && !used.has(r.id))
-      .map((r) => ({ r, c: recipeCost(r, prefs) }))
-      .sort((a, b) => {
-        const aIn = inBand(a.c, band) ? 0 : inBand(a.c, band, true) ? 1 : 2
-        const bIn = inBand(b.c, band) ? 0 : inBand(b.c, band, true) ? 1 : 2
-        return (
-          aIn - bIn ||
-          score(b.r, prefs, used, [], slot) - score(a.r, prefs, used, [], slot)
-        )
-      })
-    const pickAlt = alts[Math.floor(Math.random() * Math.min(5, alts.length))] ?? alts[0]
-    if (!pickAlt) return m
-    return { ...m, recipeId: pickAlt.r.id, cost: pickAlt.c }
-  })
+  const alts = recipes
+    .filter((r) => r.slots.includes(slot) && matchesPrefs(r, prefs) && hardOk(r, slot, ctx))
+    .map((r) => ({ r, c: recipeCost(r, prefs) }))
+    .sort((a, b) => {
+      const aIn = inBand(a.c, band) ? 0 : inBand(a.c, band, true) ? 1 : 2
+      const bIn = inBand(b.c, band) ? 0 : inBand(b.c, band, true) ? 1 : 2
+      return aIn - bIn || score(b.r, prefs, ctx, slot) - score(a.r, prefs, ctx, slot)
+    })
+  const pickAlt = alts[Math.floor(Math.random() * Math.min(5, alts.length))] ?? alts[0]
+  if (pickAlt) {
+    meals[idx] = { ...meals[idx], recipeId: pickAlt.r.id, cost: pickAlt.c }
+  }
   let next = {
     ...plan,
     meals,
     totalCost: meals.reduce((s, m) => s + m.cost, 0),
   }
+  next = enforceVariety(next, prefs, recipes)
   next = enforcePriceBands(next, prefs, recipes)
   next = enforceBudget(next, prefs, recipes)
   return enforcePackBudget(next, prefs, recipes)

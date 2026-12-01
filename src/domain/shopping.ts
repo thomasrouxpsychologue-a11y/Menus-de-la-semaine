@@ -366,3 +366,10 @@ export function toDriveCartText(items: ShoppingItem[], storeName: string): strin
   })
   return `Panier équivalent Drive — ${storeName}\n\n${lines.join('\n')}\n\n(${active.length} articles / conditionnements)`
 }
+
+/**
+ * Meilleur prix / comparaison enseignes : implémenté dans le bundle live
+ * (`compareChainTotals`, `bestChainDeal`) — recalcule le total packs entiers
+ * pour chaque chaîne du pays et trie croissant.
+ */
+export type ChainDeal = { chainId: string; name: string; total: number; multiplier: number }

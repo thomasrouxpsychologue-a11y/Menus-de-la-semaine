@@ -33,8 +33,8 @@ const LOCAL_BE: Recipe[] = [
     ],
   }),
   recipe({
-    packId: P, title: 'Gaufres liégeoises maison', slots: ['snack', 'breakfast'], timeMin: 40,
-    hasCarbs: true, protein: 'oeuf', cuisines: ['belge'], allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'],
+    packId: P, title: 'Gaufres liégeoises maison', slots: ['snack'], timeMin: 40,
+    hasCarbs: true, protein: 'none', cuisines: ['belge'], allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'],
     ingredients: [
       ing('Farine', A.epi, 250, 'g', 0.4),
       ing('Beurre', A.cre, 100, 'g', 1.1),

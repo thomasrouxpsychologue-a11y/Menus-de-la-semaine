@@ -80,8 +80,8 @@ export const RECIPES_FR: Recipe[] = [
     ],
   }),
   recipe({
-    packId: P, title: 'Crêpes nature au sarrasin (blé noir)', slots: ['breakfast', 'snack'], timeMin: 35,
-    protein: 'oeuf', hasCarbs: true, allergens: ['oeuf', 'lait'], dietTags: ['vege'], 
+    packId: P, title: 'Crêpes nature au sarrasin (blé noir)', slots: ['snack'], timeMin: 35,
+    protein: 'laitier', hasCarbs: true, allergens: ['oeuf', 'lait'], dietTags: ['vege'], 
     ingredients: [
       ing('Farine de sarrasin', A.epi, 200, 'g', 1.2),
       ing('Œufs', A.cre, 2, 'pce', 0.6, true),
@@ -112,7 +112,7 @@ export const RECIPES_FR: Recipe[] = [
     ],
   }),
   recipe({
-    packId: P, title: 'Omelette fromage-fines herbes', slots: ['breakfast', 'lunch'], timeMin: 15,
+    packId: P, title: 'Omelette fromage-fines herbes', slots: ['breakfast'], timeMin: 15,
     protein: 'oeuf', localBias: true, allergens: ['oeuf', 'lait'], dietTags: ['vege'], 
     ingredients: [
       ing('Œufs', A.cre, 6, 'pce', 1.8, true),
@@ -128,7 +128,7 @@ export const RECIPES_FR: Recipe[] = [
   }),
   recipe({
     packId: P, title: 'Cake citron-yaourt maison', slots: ['snack'], timeMin: 50,
-    protein: 'oeuf', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'], 
+    protein: 'laitier', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'], 
     ingredients: [
       ing('Farine', A.epi, 250, 'g', 0.4),
       ing('Sucre', A.suc, 150, 'g', 0.3),
@@ -148,7 +148,7 @@ export const RECIPES_FR: Recipe[] = [
   }),
   recipe({
     packId: P, title: 'Cookies avoine-chocolat maison', slots: ['snack'], timeMin: 30,
-    protein: 'oeuf', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'], 
+    protein: 'none', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'], 
     ingredients: [
       ing('Flocons d’avoine', A.epi, 150, 'g', 0.6),
       ing('Farine', A.epi, 100, 'g', 0.2),
@@ -197,8 +197,8 @@ export const RECIPES_FR: Recipe[] = [
     ],
   }),
   recipe({
-    packId: P, title: 'Banana bread maison', slots: ['snack', 'breakfast'], timeMin: 55,
-    protein: 'oeuf', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'], 
+    packId: P, title: 'Banana bread maison', slots: ['snack'], timeMin: 55,
+    protein: 'none', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'], 
     ingredients: [
       ing('Banane', A.fl, 3, 'pce', 1),
       ing('Farine', A.epi, 200, 'g', 0.35),
@@ -344,8 +344,8 @@ export const RECIPES_FR: Recipe[] = [
     ],
   }),
   recipe({
-    packId: P, title: 'Omelette champignons et salade verte', slots: ['lunch', 'dinner'], timeMin: 20,
-    protein: 'oeuf', hasVeggies: true, localBias: true, cuisines: ['française'], allergens: ['oeuf'], dietTags: ['vege'], 
+    packId: P, title: 'Omelette champignons et salade verte', slots: ['lunch'], timeMin: 20,
+    protein: 'oeuf', hasVeggies: true, hasCarbs: true, localBias: true, cuisines: ['française'], allergens: ['oeuf', 'gluten'], dietTags: ['vege'], 
     ingredients: [
       ing('Œufs', A.cre, 8, 'pce', 2.4, true),
       ing('Champignons', A.fl, 400, 'g', 2.2, true),
@@ -809,8 +809,8 @@ export const RECIPES_FR: Recipe[] = [
     ],
   }),
   recipe({
-    packId: P, title: 'Œufs brouillés aux champignons', slots: ['lunch', 'dinner', 'breakfast'], timeMin: 15,
-    protein: 'oeuf', hasVeggies: true, localBias: true, allergens: ['oeuf', 'lait'], dietTags: ['vege'],
+    packId: P, title: 'Œufs brouillés aux champignons', slots: ['dinner'], timeMin: 15,
+    protein: 'oeuf', hasVeggies: true, hasCarbs: true, localBias: true, allergens: ['oeuf', 'lait', 'gluten'], dietTags: ['vege'],
     ingredients: [
       ing('Œufs', A.cre, 8, 'pce', 2.4, true),
       ing('Champignons', A.fl, 300, 'g', 1.8, true),
@@ -915,6 +915,145 @@ export const RECIPES_FR: Recipe[] = [
       { text: 'Couper les bananes en deux dans la longueur. Beurrer une poêle.' },
       { text: 'Faire dorer 3–4 min par face, napper de miel et cannelle en fin de cuisson.', timerMin: 8 },
       { text: 'Servir tiède en coupelles.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Pain perdu brioche et fruits', slots: ['breakfast'], timeMin: 20,
+    protein: 'laitier', hasCarbs: true, allergens: ['gluten', 'oeuf', 'lait'], dietTags: ['vege'],
+    ingredients: [
+      ing('Pain de campagne', A.boulang, 4, 'tr.', 1.5, true),
+      ing('Lait', A.cre, 20, 'cl', 0.25),
+      ing('Œufs', A.cre, 2, 'pce', 0.6, true),
+      ing('Banane', A.fl, 2, 'pce', 0.7),
+      ing('Cannelle', A.epi, 1, 'càc', 0.05),
+    ],
+    steps: [
+      { text: 'Battre lait, œufs et cannelle. Tremper les tranches 30 s de chaque côté.' },
+      { text: 'Cuire à la poêle beurrée 2–3 min/face jusqu’à doré.', timerMin: 6 },
+      { text: 'Servir avec banane en rondelles.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Bowl quinoa yaourt et fruits rouges', slots: ['breakfast'], timeMin: 15,
+    protein: 'laitier', hasCarbs: true, hasVeggies: true, dietTags: ['vege'], allergens: ['lait'],
+    ingredients: [
+      ing('Quinoa', A.epi, 120, 'g', 1.2),
+      ing('Yaourt nature', A.cre, 4, 'pot', 1.8),
+      ing('Pommes', A.fl, 2, 'pce', 0.8, true),
+      ing('Miel', A.suc, 2, 'càs', 0.5, true),
+      ing('Amandes', A.epi, 30, 'g', 0.7),
+    ],
+    steps: [
+      { text: 'Rincer le quinoa, le cuire 12 min dans 2 volumes d’eau, égoutter et laisser tiédir.', timerMin: 12 },
+      { text: 'Répartir quinoa et yaourt, ajouter pomme en dés, miel et amandes concassées.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Tartines avocat-citron et tomates', slots: ['breakfast', 'lunch'], timeMin: 12,
+    protein: 'none', hasVeggies: true, hasCarbs: true, dietTags: ['vege', 'vegan'], allergens: ['gluten'],
+    ingredients: [
+      ing('Pain de campagne', A.boulang, 4, 'tr.', 1.5, true),
+      ing('Avocats', A.fl, 2, 'pce', 2.6),
+      ing('Citron', A.fl, 1, 'pce', 0.4),
+      ing('Tomates cerises', A.fl, 250, 'g', 2.0, true),
+      ing('Huile d’olive', A.epi, 1, 'càs', 0.15),
+    ],
+    steps: [
+      { text: 'Toaster le pain. Écraser l’avocat avec jus de citron, sel et poivre.' },
+      { text: 'Tartiner, garnir de tomates cerises coupées, filet d’huile.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Salade pois chiches concombre-feta', slots: ['lunch', 'dinner'], timeMin: 20,
+    protein: 'legumineuse', hasVeggies: true, hasCarbs: true, cuisines: ['méditerranéenne'], allergens: ['lait'], dietTags: ['vege'],
+    ingredients: [
+      ing('Pois chiches', A.epi, 400, 'g', 1.5),
+      ing('Concombre', A.fl, 1, 'pce', 0.95, true),
+      ing('Tomates', A.fl, 3, 'pce', 1.65, true),
+      ing('Fromage râpé', A.cre, 100, 'g', 1.2),
+      ing('Huile d’olive', A.epi, 3, 'càs', 0.4),
+      ing('Citron', A.fl, 1, 'pce', 0.4),
+    ],
+    steps: [
+      { text: 'Égoutter et rincer les pois chiches (cuits). Couper concombre et tomates.' },
+      { text: 'Mélanger avec fromage, huile, jus de citron, sel, poivre. Servir frais.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Papillote saumon-courgette et riz', slots: ['lunch', 'dinner'], timeMin: 30,
+    protein: 'poisson', hasVeggies: true, hasCarbs: true, cuisines: ['française'], allergens: ['poisson'],
+    ingredients: [
+      ing('Pavés de saumon', A.poi, 4, 'pce', 12),
+      ing('Courgettes', A.fl, 2, 'pce', 1.6, true),
+      ing('Riz', A.epi, 300, 'g', 1.2),
+      ing('Citron', A.fl, 1, 'pce', 0.4),
+      ing('Huile d’olive', A.epi, 2, 'càs', 0.3),
+    ],
+    steps: [
+      { text: 'Préchauffer le four à 180 °C. Déposer chaque pavé sur papier cuisson avec courgette en rubans, huile, citron.' },
+      { text: 'Fermer les papillotes, enfourner 18 min. Cuire le riz pendant ce temps.', timerMin: 18 },
+      { text: 'Servir saumon et courgettes sur le riz.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Poêlée lentilles saucisses et carottes', slots: ['lunch', 'dinner'], timeMin: 35,
+    protein: 'viande', hasVeggies: true, hasCarbs: true, localBias: true, cuisines: ['française'],
+    ingredients: [
+      ing('Lentilles vertes', A.epi, 300, 'g', 1.5, true),
+      ing('Saucisses de Toulouse', A.bou, 4, 'pce', 5.5, true),
+      ing('Carottes', A.fl, 3, 'pce', 0.8, true),
+      ing('Oignons', A.fl, 1, 'pce', 0.35, true),
+      ing('Thym', A.epi, 1, 'càc', 0.1, true),
+    ],
+    steps: [
+      { text: 'Rincer les lentilles, les cuire 20–25 min avec carottes en rondelles, oignon et thym.', timerMin: 22 },
+      { text: 'Poêler les saucisses 10 min. Servir tranchées sur les lentilles.', timerMin: 10 },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Bâtonnets de légumes et dip yaourt-herbes', slots: ['snack'], timeMin: 12,
+    protein: 'laitier', hasVeggies: true, dietTags: ['vege'], allergens: ['lait'],
+    ingredients: [
+      ing('Carottes', A.fl, 3, 'pce', 0.8, true),
+      ing('Concombre', A.fl, 1, 'pce', 0.95, true),
+      ing('Yaourt nature', A.cre, 2, 'pot', 0.8),
+      ing('Ciboulette', A.fl, 1, 'botte', 0.9, true),
+      ing('Citron', A.fl, 0.5, 'pce', 0.2),
+    ],
+    steps: [
+      { text: 'Couper carottes et concombre en bâtonnets.' },
+      { text: 'Mélanger yaourt, ciboulette ciselée, jus de citron, sel, poivre. Servir en dip.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Toast ricotta-concombre et graines', slots: ['snack', 'breakfast'], timeMin: 10,
+    protein: 'laitier', hasVeggies: true, hasCarbs: true, dietTags: ['vege'], allergens: ['lait', 'gluten'],
+    ingredients: [
+      ing('Pain de campagne', A.boulang, 4, 'tr.', 1.5, true),
+      ing('Ricotta', A.cre, 200, 'g', 2.0),
+      ing('Concombre', A.fl, 0.5, 'pce', 0.5, true),
+      ing('Citron', A.fl, 0.5, 'pce', 0.2),
+      ing('Huile d’olive', A.epi, 1, 'càs', 0.15),
+    ],
+    steps: [
+      { text: 'Toaster le pain. Étaler la ricotta, disposer le concombre en fines tranches.' },
+      { text: 'Arroser de citron et d’un filet d’huile, poivrer.' },
+    ],
+  }),
+  recipe({
+    packId: P, title: 'Poulet basquaise et riz', slots: ['lunch', 'dinner'], timeMin: 40,
+    protein: 'viande', hasVeggies: true, hasCarbs: true, localBias: true, cuisines: ['française'],
+    ingredients: [
+      ing('Cuisses de poulet', A.bou, 800, 'g', 6.5, true),
+      ing('Poivrons', A.fl, 3, 'pce', 3.3, true),
+      ing('Tomates concassées', A.epi, 400, 'g', 1.05),
+      ing('Oignons', A.fl, 1, 'pce', 0.35, true),
+      ing('Riz', A.epi, 300, 'g', 1.2),
+    ],
+    steps: [
+      { text: 'Faire dorer les cuisses 5 min. Réserver. Faire revenir oignon et poivrons.', timerMin: 8 },
+      { text: 'Ajouter tomates, remettre le poulet, mijoter 25 min à couvert. Cuire le riz.', timerMin: 25 },
+      { text: 'Servir poulet et sauce sur le riz.' },
     ],
   }),
 ]

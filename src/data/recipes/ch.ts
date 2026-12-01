@@ -13,8 +13,8 @@ const A = {
 
 const LOCAL_CH: Recipe[] = [
   recipe({
-    packId: P, title: 'Rösti croustillants et œufs au plat', slots: ['lunch', 'dinner', 'breakfast'], timeMin: 35,
-    protein: 'oeuf', hasCarbs: true, cuisines: ['suisse'], allergens: ['oeuf'], dietTags: ['vege'],
+    packId: P, title: 'Rösti croustillants et œufs au plat', slots: ['dinner'], timeMin: 35,
+    protein: 'oeuf', hasCarbs: true, hasVeggies: true, cuisines: ['suisse'], allergens: ['oeuf'], dietTags: ['vege'],
     ingredients: [
       ing('Pommes de terre', A.fl, 800, 'g', 2.0, true),
       ing('Œufs', A.cre, 4, 'pce', 1.5, true),
