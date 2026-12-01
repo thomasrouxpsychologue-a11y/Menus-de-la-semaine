@@ -15,8 +15,13 @@ https://thomasrouxpsychologue-a11y.github.io/Menus-de-la-semaine/
 2. Tape **Partager** → **Sur l’écran d’accueil** → **Ajouter**
 3. Lance **Hebdo** depuis l’icône (plein écran, hors ligne via le service worker)
 
-Deploy Pages : workflow GitHub Actions (`.github/workflows/pages.yml`) publie le dossier `dist/`  
+Deploy Pages : branche `gh-pages` (contenu de `dist/`) + workflow Actions  
 (`vite.config.ts` → `base: '/Menus-de-la-semaine/'`).
+
+**Activer Pages une fois** (Safari iPhone, compte GitHub) :  
+https://github.com/thomasrouxpsychologue-a11y/Menus-de-la-semaine/settings/pages  
+→ Source **Deploy from a branch** → branche **`gh-pages`** / dossier **`/`** → Save  
+(ou Source **GitHub Actions**). Puis rouvre l’URL ci-dessus.
 
 ---
 

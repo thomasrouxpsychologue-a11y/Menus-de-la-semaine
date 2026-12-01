@@ -24,15 +24,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
       - name: Verify Vite base for Pages
         run: |
           test -f vite.config.ts
           grep -q "base: '/Menus-de-la-semaine/'" vite.config.ts
           test -f dist/index.html
           test -f dist/.nojekyll
+
+      # Needs Pages source = GitHub Actions (Settings → Pages).
+      # enablement requires admin token; Cursor token cannot flip it.
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
