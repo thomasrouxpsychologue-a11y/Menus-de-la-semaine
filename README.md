@@ -26,7 +26,7 @@ Ouvre le **Terminal** sur le Mac :
 ```bash
 # 1. Récupérer le projet
 git clone https://github.com/thomasrouxpsychologue-a11y/Menus-de-la-semaine.git
-cd hebdo-menus
+cd Menus-de-la-semaine
 
 # 2. Dépendances npm (Capacitor inclus)
 npm install
@@ -54,7 +54,7 @@ Dans **Xcode** :
 Raccourci après le premier clone :
 
 ```bash
-cd hebdo-menus
+cd Menus-de-la-semaine
 npm run ios
 ```
 
