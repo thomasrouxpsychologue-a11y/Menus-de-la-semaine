@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node scripts/ensure-dist.mjs",
     "preview": "npx --yes serve dist -l 4173",
+    "pages:base": "node -e \"console.log('Vite base=/Menus-de-la-semaine/ → https://thomasrouxpsychologue-a11y.github.io/Menus-de-la-semaine/')\"",
     "cap:sync": "npm run build && npx cap sync ios",
     "cap:open": "npx cap open ios",
     "ios": "npm run cap:sync && npx cap open ios"

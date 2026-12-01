@@ -1,12 +1,26 @@
 # Hebdo — Menus de la semaine
 
-Appli **native iPhone** (shell Capacitor) + **PWA** : menus semaine (28 slots), régimes, thèmes, packs courses, CP/magasins, liste agrégée, Drive assisté, recettes maison, rapidité & portions.
+Appli **PWA** (GitHub Pages) + shell Capacitor optionnel : menus semaine (28 slots), régimes, thèmes, packs courses, CP/magasins, liste agrégée, Drive assisté, recettes maison, rapidité & portions.
 
-Données en `localStorage`. Prix mock par enseigne. Pas de backend obligatoire. Pas de Netlify / Vercel imposé.
+Données en `localStorage`. Prix mock par enseigne. Pas de backend obligatoire. Pas de Netlify / Vercel.
+
+**URL HTTPS (iPhone, sans Mac) :**  
+https://thomasrouxpsychologue-a11y.github.io/Menus-de-la-semaine/
 
 ---
 
-## Installer sur iPhone (guide concret)
+## Installer sur iPhone (Safari → écran d’accueil)
+
+1. Ouvre https://thomasrouxpsychologue-a11y.github.io/Menus-de-la-semaine/ dans **Safari**
+2. Tape **Partager** → **Sur l’écran d’accueil** → **Ajouter**
+3. Lance **Hebdo** depuis l’icône (plein écran, hors ligne via le service worker)
+
+Deploy Pages : workflow GitHub Actions (`.github/workflows/pages.yml`) publie le dossier `dist/`  
+(`vite.config.ts` → `base: '/Menus-de-la-semaine/'`).
+
+---
+
+## Installer en natif iOS (optionnel — Mac + Xcode)
 
 ### Prérequis
 
