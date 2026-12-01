@@ -449,7 +449,26 @@ export function Onboarding() {
               </p>
             )}
           </div>
+          <p className="muted" style={{ margin: '0 0 8px' }}>
+            {i18n.onboarding.mealsHint}
+          </p>
           <div className="chips" style={{ marginBottom: 8 }}>
+            <button
+              type="button"
+              className={`chip ${prefs.includeBreakfast !== false ? 'on' : ''}`}
+              onClick={() =>
+                setPrefs((p) => ({ ...p, includeBreakfast: p.includeBreakfast === false }))
+              }
+            >
+              {i18n.onboarding.includeBreakfast}
+            </button>
+            <button
+              type="button"
+              className={`chip ${prefs.includeSnack !== false ? 'on' : ''}`}
+              onClick={() => setPrefs((p) => ({ ...p, includeSnack: p.includeSnack === false }))}
+            >
+              {i18n.onboarding.includeSnack}
+            </button>
             <button
               type="button"
               className={`chip ${prefs.balance ? 'on' : ''}`}

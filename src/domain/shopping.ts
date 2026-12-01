@@ -185,6 +185,12 @@ function chainMult(prefs: UserPrefs): number {
  * Agrège les besoins de la semaine, puis convertit en **packs entiers** magasin.
  * Prix = N packs × prix pack × multiplicateur enseigne (jamais un prorata de pack).
  */
+function mealIncluded(slot: string, prefs: UserPrefs): boolean {
+  if (slot === 'breakfast') return prefs.includeBreakfast !== false
+  if (slot === 'snack') return prefs.includeSnack !== false
+  return true
+}
+
 export function buildShoppingList(plan: WeekPlan, prefs: UserPrefs): ShoppingItem[] {
   const map = new Map<string, Agg>()
   const chain = chainById(prefs.chainId)
@@ -192,6 +198,7 @@ export function buildShoppingList(plan: WeekPlan, prefs: UserPrefs): ShoppingIte
   const mult = chainMult(prefs)
 
   for (const meal of plan.meals) {
+    if (!mealIncluded(meal.slot, prefs)) continue
     const r = recipeById(prefs.country, meal.recipeId)
     if (!r) continue
     const scale = prefs.people / r.baseServings

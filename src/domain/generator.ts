@@ -89,6 +89,15 @@ function isMain(slot: MealSlot) {
   return slot === 'lunch' || slot === 'dinner'
 }
 
+/** Créneaux actifs selon Prefs (PDJ / goûter indépendants). */
+export function slotsForPrefs(prefs: UserPrefs): MealSlot[] {
+  return SLOTS.filter((slot) => {
+    if (slot === 'breakfast') return prefs.includeBreakfast !== false
+    if (slot === 'snack') return prefs.includeSnack !== false
+    return true
+  })
+}
+
 function bandForSlot(slot: MealSlot, prefs: UserPrefs): { min: number; max: number; target: number } {
   const tier = tierById(prefs.priceTier)
   if (isMain(slot)) return { min: tier.min, max: tier.max, target: tier.target }
@@ -363,7 +372,8 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
   const proteinHist: string[] = []
   const cuisineHist: string[] = []
   const meals: PlannedMeal[] = []
-  const slotBudget = prefs.budget / (DAYS.length * SLOTS.length)
+  const activeSlots = slotsForPrefs(prefs)
+  const slotBudget = prefs.budget / (DAYS.length * Math.max(1, activeSlots.length))
   let weekEggCount = 0
   let weekAnimalCount = 0
   const animalKindHist: string[] = []
@@ -376,7 +386,7 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
     let dayBreakfastFamily: string | undefined
     const daySlotFamilies = new Map<MealSlot, string>()
 
-    for (const slot of SLOTS) {
+    for (const slot of activeSlots) {
       const band = bandForSlot(slot, prefs)
       const softMax = Math.min(slotBudget * (isMain(slot) ? 1.8 : 0.9), band.max * 1.2)
       const ctx: PickCtx = {
@@ -428,7 +438,7 @@ export function generateWeek(rawPrefs: UserPrefs): WeekPlan {
       meals.push({ day, slot, recipeId: r.id, cost: recipeCost(r, prefs) })
     }
 
-    for (const slot of SLOTS) {
+    for (const slot of activeSlots) {
       const fam = daySlotFamilies.get(slot)
       if (fam) prevDayFamiliesBySlot.set(slot, fam)
     }

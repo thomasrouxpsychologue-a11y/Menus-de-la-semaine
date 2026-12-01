@@ -21,6 +21,8 @@ export const defaultPrefs = (): UserPrefs => ({
   priceTier: 'confort',
   balance: true,
   preferLocal: false,
+  includeBreakfast: true,
+  includeSnack: true,
   menuTheme: 'mixte',
   cuisines: [],
   diets: [],
@@ -51,6 +53,8 @@ export function loadPrefs(): UserPrefs {
     diets: raw.diets ?? [],
     menuTheme: raw.menuTheme ?? 'mixte',
     priceTier: raw.priceTier ?? 'confort',
+    includeBreakfast: raw.includeBreakfast !== false,
+    includeSnack: raw.includeSnack !== false,
   }
   merged.maxCookMin = speedByMaxMin(merged.maxCookMin).maxMin
   merged.people = Math.min(12, Math.max(1, merged.people || 2))
