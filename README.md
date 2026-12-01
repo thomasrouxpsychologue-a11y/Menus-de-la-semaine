@@ -25,7 +25,7 @@ Ouvre le **Terminal** sur le Mac :
 
 ```bash
 # 1. Récupérer le projet
-git clone https://github.com/thomasrouxpsychologue-a11y/hebdo-menus.git
+git clone https://github.com/thomasrouxpsychologue-a11y/Menus-de-la-semaine.git
 cd hebdo-menus
 
 # 2. Dépendances npm (Capacitor inclus)
