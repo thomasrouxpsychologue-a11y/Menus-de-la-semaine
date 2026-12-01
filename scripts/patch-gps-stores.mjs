@@ -81,6 +81,15 @@ const newGeo = [
 
 mustReplace(oldGeoStart, newGeo, 'geo lookup + haversine safe names')
 
+// Critical: Onboarding still called Ve(postal) — must point to hebCp or iOS white-screens
+if (s.includes('()=>Ve(e.postalCode)')) {
+  mustReplace(
+    '()=>Ve(e.postalCode)',
+    '()=>hebCp(e.postalCode)',
+    'Ve→hebCp onboarding call site',
+  )
+}
+
 // 3) Defaults: CP 30210, radius 25
 mustReplace(
   'postalCode:`75012`,radiusKm:15,budget:',
