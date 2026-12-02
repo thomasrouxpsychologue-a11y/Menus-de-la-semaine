@@ -1,3 +1,9 @@
+/**
+ * Source generator (partial tree). Live coherence rules for courses / prefs
+ * are enforced in the shipped `dist/` bundle — see COHERENCE.md.
+ * Any edit here must preserve: mealStructure, midi≠soir, no course stripping
+ * in enforce*, diets/speed on every course, pack budget.
+ */
 import { fitsDiets } from '../data/diets'
 import { isHomemadeRecipe } from '../data/homemade'
 import { themeById, themeDisplayName, themeScoreBoost } from '../data/menuThemes'
@@ -7,7 +13,9 @@ import { speedByMaxMin } from '../data/cookSpeed'
 import { planPackShoppingTotal, recipeUsageCost } from './shopping'
 import type {
   CountryCode,
+  CourseRole,
   DayKey,
+  DayMealStructure,
   MealSlot,
   PlannedMeal,
   Recipe,
@@ -15,6 +23,30 @@ import type {
   WeekPlan,
 } from './types'
 import { DAYS, SLOTS } from './types'
+
+const FULL_STRUCT: DayMealStructure = { entree: true, plat: true, fromage: true, dessert: true }
+
+export function dayMealStructure(prefs: UserPrefs, day: DayKey): DayMealStructure {
+  const d = prefs.mealStructure?.[day]
+  if (!d || typeof d !== 'object') return { ...FULL_STRUCT }
+  return {
+    entree: d.entree !== false,
+    plat: true,
+    fromage: d.fromage !== false,
+    dessert: d.dessert !== false,
+  }
+}
+
+export function mealRecipeIds(m: PlannedMeal): string[] {
+  const c = m.courses
+  if (c && typeof c === 'object') {
+    const ids = (['entree', 'plat', 'fromage', 'dessert'] as CourseRole[])
+      .map((role) => c[role])
+      .filter((id): id is string => !!id)
+    if (ids.length) return ids
+  }
+  return m.recipeId ? [m.recipeId] : []
+}
 
 /** Max repas où l’œuf est la protéine principale. */
 const MAX_EGG_PER_DAY = 1
