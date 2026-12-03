@@ -11,3 +11,5 @@ The shipped PWA currently lives in `dist/` (Vite source tree is incomplete: no `
 7. Enforce helpers (`hebVar`, `hebAnimEnf`, price/budget) must call `hebRebuildMeal` — never `{...meal, recipeId}` alone.
 
 Key dist helpers: `hebDayStruct`, `hebFillCourses`, `hebRebuildMeal`, `hebPlanComplete`.
+
+8. **Hard per-meal balance** (midi/soir): protéine + légume + féculent on each meal (`hebMealBalanced`), not day-aggregated. Structure = Complet (entrée/plat/dessert) when pack budget allows, else balanced plat unique. Dist helpers: `hebUniquePlat`, `hebEnforceMealBalance`, `hebSquashPack`.
