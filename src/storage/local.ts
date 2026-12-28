@@ -29,6 +29,15 @@ export const defaultPrefs = (): UserPrefs => ({
   exclusions: [],
   allergens: [],
   pantryIds: [],
+  mealStructure: {
+    lundi: { entree: true, plat: true, fromage: true, dessert: true },
+    mardi: { entree: true, plat: true, fromage: true, dessert: true },
+    mercredi: { entree: true, plat: true, fromage: true, dessert: true },
+    jeudi: { entree: true, plat: true, fromage: true, dessert: true },
+    vendredi: { entree: true, plat: true, fromage: true, dessert: true },
+    samedi: { entree: true, plat: true, fromage: true, dessert: true },
+    dimanche: { entree: true, plat: true, fromage: true, dessert: true },
+  },
 })
 
 function read<T>(key: string, fallback: T): T {
@@ -55,6 +64,7 @@ export function loadPrefs(): UserPrefs {
     priceTier: raw.priceTier ?? 'confort',
     includeBreakfast: raw.includeBreakfast !== false,
     includeSnack: raw.includeSnack !== false,
+    mealStructure: raw.mealStructure ?? defaultPrefs().mealStructure,
   }
   merged.maxCookMin = speedByMaxMin(merged.maxCookMin).maxMin
   merged.people = Math.min(12, Math.max(1, merged.people || 2))
