@@ -50,3 +50,14 @@
   .recipe-hero{min-height:220px}
 }
 .coherence-limits{background:linear-gradient(180deg,#f7faf8,#fff)}.coherence-list{margin:0;padding-left:1.1rem;color:var(--ink-soft);font-size:.88rem;line-height:1.45}.coherence-list li{margin-bottom:6px}.coherence-list li:last-child{margin-bottom:0}
+
+.row-2>*{min-width:0}.field input,.field select{width:100%;min-width:0;box-sizing:border-box}
+.heb-budget-field input{font-size:1.15rem;font-weight:700}
+.heb-swap{display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:6px 10px;border-radius:999px;border:1px solid var(--brand-2,var(--brand));color:var(--brand);background:#fff;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.meal-card .meta{flex-wrap:wrap}
+.heb-aisle-head{display:flex;justify-content:space-between;gap:8px}
+.heb-course-detail .course-line{font-size:.9rem}
+.coherence-limits{margin-top:16px}
+.meal-card-service .course-line{display:block}.meal-card-service .course-role{display:block;margin:0}.meal-card-service .course-list{gap:5px}
+.heb-meal-nutri{align-self:flex-start}
+.btn:disabled{opacity:.5;cursor:not-allowed}

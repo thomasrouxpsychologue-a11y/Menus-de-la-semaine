@@ -1,15 +1,11 @@
 # Prefs ↔ menus coherence (HARD)
 
-The shipped PWA currently lives in `dist/` (Vite source tree is incomplete: no `main.tsx` / stores UI). Generator patches must keep these invariants:
+The shipped PWA lives in `dist/` (Vite source tree is incomplete: no `main.tsx` / stores UI). The generator and swap live in `scripts/pimzi-align/generator.js` and are injected into the bundle by `scripts/pimzi-align/apply.mjs`.
 
-1. **Every active slot** (respect `includeBreakfast` / `includeSnack`) exists for all 7 days.
-2. **Midi/soir** follow per-day `mealStructure` (entrée / plat / fromage / dessert / plat unique). No orphan course; plat always present.
-3. **midi ≠ soir** the same day: no shared recipe id across courses.
-4. **Diets / allergens / exclusions / maxCookMin** apply to every course via `pt` / `matchesPrefs` — never bypass.
-5. **Budget** uses pack shopping total; swaps must **rebuild courses**, never strip `courses`.
-6. **Price tier** bands apply to the **plat** cost for mains; sides stay cheap.
-7. Enforce helpers (`hebVar`, `hebAnimEnf`, price/budget) must call `hebRebuildMeal` — never `{...meal, recipeId}` alone.
-
-Key dist helpers: `hebDayStruct`, `hebFillCourses`, `hebRebuildMeal`, `hebPlanComplete`.
-
-8. **Hard per-meal balance** (midi/soir): protéine + légume + féculent on each meal (`hebMealBalanced`), not day-aggregated. Structure = Complet (entrée/plat/dessert) when pack budget allows, else balanced plat unique. Dist helpers: `hebUniquePlat`, `hebEnforceMealBalance`, `hebSquashPack`.
+1. **Every active slot** (respect `includeBreakfast` / `includeSnack` / `mealSkip`) exists.
+2. **Midi/soir** follow per-day `mealStructure` exactly (entrée / plat / fromage / dessert / plat unique). A course is only left out when the chosen diets leave no compatible recipe.
+3. **Every midi/soir has a real main dish** (`hebIsMain`): protein + vegetable + starch in its ingredients. Starters, cheese and desserts never stand alone; no street food.
+4. **Unique mains** across the week, and **midi ≠ soir** the same day: no shared recipe id across courses.
+5. **Diets / allergens / exclusions / maxCookMin** apply to every course.
+6. **Budget** is the pack shopping total, one line per ingredient. The generator aims slightly under it so a swap still fits.
+7. **Swap** (`bt`) replaces one dish and keeps all of the above.
