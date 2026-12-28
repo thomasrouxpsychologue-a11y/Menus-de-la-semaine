@@ -809,7 +809,7 @@ function hebCatalogMore(list) {
 
   // Budget-friendly dishes built on a shared core basket.
   En('Carottes râpées au citron', 8, 'carrot:3 lemon oil', 'Râper les carottes et assaisonner au citron.');
-  En('Salade de pommes de terre aux herbes', 20, 'potato:300 parsley mustard oil', 'Cuire les pommes de terre.@15 / Assaisonner avec moutarde et persil.');
+  En('Salade de navets aux herbes', 20, 'turnip:300 parsley mustard oil', 'Cuire les navets.@15 / Assaisonner avec moutarde et persil.');
   En('Chou blanc au citron', 8, 'cabbage:250 lemon oil', 'Émincer le chou blanc et assaisonner au citron.');
   En('Soupe de chou et carottes', 20, 'cabbage:200 carrot:2 onion oil', 'Faire revenir l’oignon.@3 / Cuire chou et carottes.@15');
   En('Tomates et oignons', 5, 'tomato:2 onion:0.5 oil', 'Couper tomates et oignon et arroser d’huile.');
