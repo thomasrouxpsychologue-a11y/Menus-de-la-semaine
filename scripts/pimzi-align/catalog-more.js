@@ -252,10 +252,10 @@ function hebCatalogMore(list) {
   M('Gratin savoyard aux lardons', 30, 'viande', 'française', 'bacon potato:600 cabbage:250 onion milk:15 grated:40', 'Précuire les pommes de terre.@12 / Monter avec lardons, chou et lait et gratiner.@15');
   M('Penne aux lardons et courgettes', 20, 'viande', 'française', 'bacon pasta zucchini:1 onion', 'Cuire les pâtes.@10 / Faire revenir lardons, oignon et courgette.@8');
   M('Fricassée de poulet et semoule', 30, 'viande', 'française', 'thighs semolina carrot onion thyme', 'Dorer le poulet.@8 / Mijoter avec les carottes.@20 / Servir sur la semoule.');
-  M('Riz espagnol au jambon', 20, 'viande', 'française', 'ham rice canned onion', 'Cuire le riz.@12 / Préparer la sauce tomate au jambon.@8');
-  M('Omelette au jambon et pommes de terre', 20, 'viande', 'française', 'ham egg:4 potato:500 lettuce', 'Faire sauter les pommes de terre.@12 / Cuire l’omelette au jambon.@6');
-  M('Penne à la saucisse', 20, 'viande', 'italienne', 'sausage:3 pasta canned onion', 'Cuire les pâtes.@10 / Mijoter les saucisses dans la tomate.@12');
-  M('Ragoût de porc et pâtes', 20, 'viande', 'française', 'pork:3 pasta canned onion', 'Cuire les pâtes.@10 / Saisir le porc et mijoter dans la tomate.@10');
+  M('Riz à l’espagnole au jambon', 20, 'viande', 'française', 'ham rice canned onion', 'Cuire le riz.@12 / Préparer la sauce tomate au jambon.@8');
+  M('Omelette au jambon et pommes de terre sautées', 20, 'viande', 'française', 'ham egg:4 potato:500 lettuce', 'Faire sauter les pommes de terre.@12 / Cuire l’omelette au jambon.@6');
+  M('Penne à la saucisse et tomate', 20, 'viande', 'italienne', 'sausage:3 pasta canned onion', 'Cuire les pâtes.@10 / Mijoter les saucisses dans la tomate.@12');
+  M('Ragoût de porc à la tomate et pâtes', 20, 'viande', 'française', 'pork:3 pasta canned onion', 'Cuire les pâtes.@10 / Saisir le porc et mijoter dans la tomate.@10');
   M('Dinde à la provençale et riz', 20, 'viande', 'française', 'turkey rice canned onion herbs', 'Cuire le riz.@12 / Mijoter la dinde dans la tomate.@10');
   M('Poulet yassa et riz', 25, 'viande', 'française', 'chicken rice onion:3 carrot:2 lemon mustard', 'Cuire le riz.@12 / Mijoter poulet, oignons et carottes au citron et à la moutarde.@15');
   M('Courgettes farcies au bœuf et riz', 30, 'viande', 'française', 'beef rice zucchini onion herbs', 'Farcir les courgettes de bœuf haché. / Enfourner.@20 / Servir avec le riz.');
@@ -279,30 +279,30 @@ function hebCatalogMore(list) {
   M('Sardines grillées et pommes de terre', 20, 'poisson', 'française', 'sardine potato tomato:2 lettuce lemon', 'Cuire les pommes de terre.@15 / Réchauffer les sardines. / Servir avec tomates et salade.');
   M('Nouilles sautées aux crevettes', 20, 'poisson', 'asiatique', 'shrimp noodles broccoli:0.5 carrot:2 garlic ginger soy', 'Cuire les nouilles.@6 / Sauter légumes, ail et gingembre.@6 / Ajouter crevettes et sauce soja.@4');
   M('Quiche au saumon et épinards', 45, 'poisson', 'française', 'salmon:3 spinach egg:3 cream:15 flour:200 butter:80', 'Préparer la pâte. / Garnir de saumon, épinards et appareil. / Cuire au four.@30');
-  M('Cabillaud à la tomate et semoule', 20, 'poisson', 'maghrebine', 'cod semolina canned zucchini:1 onion cumin', 'Préparer la sauce tomate au cumin.@8 / Pocher le cabillaud.@8 / Servir sur la semoule.');
+  M('Cabillaud à la chermoula et semoule', 20, 'poisson', 'maghrebine', 'cod semolina canned zucchini:1 onion cumin', 'Préparer la sauce tomate au cumin.@8 / Pocher le cabillaud.@8 / Servir sur la semoule.');
   M('Poisson au four et pommes de terre rôties', 35, 'poisson', 'française', 'hake potato zucchini:1 pepper:1 onion herbs', 'Rôtir les légumes.@20 / Ajouter le poisson et poursuivre.@12 / Servir aussitôt.');
   M('Riz pilaf au thon', 20, 'poisson', 'française', 'tuna rice peas carrot:2 onion', 'Faire revenir l’oignon et nacrer le riz.@4 / Cuire avec les carottes.@12 / Ajouter petits pois et thon.');
   M('Taboulé au thon', 15, 'poisson', 'maghrebine', 'tuna semolina tomato:2 cucumber:0.5 lemon parsley', 'Gonfler la semoule.@5 / Mélanger avec thon, crudités, citron et persil.');
   M('Colin au beurre citronné et riz', 20, 'poisson', 'française', 'hake rice greenbeans butter lemon', 'Cuire riz et haricots verts.@12 / Poêler le colin.@8 / Napper de beurre citronné.');
   M('Saumon teriyaki et riz', 20, 'poisson', 'asiatique', 'salmon rice broccoli soy honey ginger', 'Cuire le riz et le brocoli.@12 / Laquer le saumon sauce soja-miel.@8 / Servir ensemble.');
-  M('Pâtes aux sardines et tomate', 15, 'poisson', 'italienne', 'sardine pasta canned garlic parsley', 'Cuire les pâtes.@10 / Préparer la sauce tomate à l’ail.@8 / Ajouter les sardines.');
+  M('Spaghetti aux sardines', 15, 'poisson', 'italienne', 'sardine pasta canned garlic parsley', 'Cuire les pâtes.@10 / Préparer la sauce tomate à l’ail.@8 / Ajouter les sardines.');
 
-  M('Cabillaud au four et purée', 20, 'poisson', 'française', 'cod potato:700 spinach milk:10 lemon', 'Cuire la purée.@15 / Enfourner le cabillaud au citron.@12 / Servir avec les épinards.');
+  M('Cabillaud au four et purée maison', 20, 'poisson', 'française', 'cod potato:700 spinach milk:10 lemon', 'Cuire la purée.@15 / Enfourner le cabillaud au citron.@12 / Servir avec les épinards.');
   M('Saumon poêlé et semoule', 15, 'poisson', 'française', 'salmon semolina zucchini:1 lemon', 'Gonfler la semoule.@5 / Poêler saumon et courgette.@10 / Arroser de citron.');
   M('Colin meunière et coquillettes', 20, 'poisson', 'française', 'hake pasta peas butter lemon', 'Cuire les pâtes.@10 / Poêler le colin au beurre.@8 / Servir avec les petits pois.');
   M('Crevettes à l’ail et pâtes', 15, 'poisson', 'italienne', 'shrimp pasta zucchini:1 garlic parsley', 'Cuire les pâtes.@10 / Sauter crevettes et courgette à l’ail.@6 / Mélanger.');
-  M('Salade de pommes de terre au thon', 20, 'poisson', 'française', 'tuna potato greenbeans:250 tomato:2 mustard', 'Cuire pommes de terre et haricots verts.@15 / Mélanger avec thon, tomates et vinaigrette.');
+  M('Salade piémontaise au thon', 20, 'poisson', 'française', 'tuna potato greenbeans:250 tomato:2 mustard', 'Cuire pommes de terre et haricots verts.@15 / Mélanger avec thon, tomates et vinaigrette.');
   M('Curry de crevettes et riz', 20, 'poisson', 'indienne', 'shrimp rice peas coconut onion curry', 'Cuire le riz.@12 / Mijoter crevettes et petits pois au curry et lait de coco.@10');
   M('Maquereaux à la tomate et semoule', 15, 'poisson', 'française', 'mackerel semolina canned onion', 'Gonfler la semoule.@5 / Réchauffer les maquereaux dans la tomate.@8');
-  M('Riz à la tomate et sardines', 20, 'poisson', 'française', 'sardine rice canned onion garlic', 'Cuire le riz.@12 / Préparer la sauce tomate et y ajouter les sardines.@8');
+  M('Sardines à la tomate et riz', 20, 'poisson', 'française', 'sardine rice canned onion garlic', 'Cuire le riz.@12 / Préparer la sauce tomate et y ajouter les sardines.@8');
   M('Truite au four et riz', 20, 'poisson', 'française', 'trout rice carrot lemon', 'Cuire riz et carottes.@12 / Enfourner la truite au citron.@12');
   M('Tagliatelles au cabillaud et poireaux', 20, 'poisson', 'française', 'cod pasta leek cream', 'Cuire les pâtes.@10 / Faire fondre les poireaux, ajouter cabillaud et crème.@10');
 
   M('Spaghetti aux maquereaux', 15, 'poisson', 'française', 'mackerel pasta canned garlic', 'Cuire les pâtes.@10 / Réchauffer les maquereaux dans la tomate.@6');
   M('Sardines à la marocaine et semoule', 15, 'poisson', 'maghrebine', 'sardine semolina carrot:2 lemon cumin', 'Gonfler la semoule.@5 / Faire revenir les carottes au cumin.@8 / Servir avec les sardines.');
   M('Thon à la basquaise et pommes de terre', 20, 'poisson', 'française', 'tuna potato canned pepper:0.5 onion', 'Cuire les pommes de terre.@15 / Préparer la sauce basquaise au thon.@8');
-  M('Colin vapeur aux carottes et riz', 20, 'poisson', 'française', 'hake rice carrot lemon', 'Cuire riz et carottes.@12 / Poêler le colin.@8');
-  M('Maquereaux au citron et riz', 20, 'poisson', 'française', 'mackerel rice peas lemon', 'Cuire le riz.@12 / Servir avec maquereaux, petits pois et citron.');
+  M('Colin à la vapeur et riz', 20, 'poisson', 'française', 'hake rice carrot lemon', 'Cuire riz et carottes.@12 / Poêler le colin.@8');
+  M('Maquereaux grillés au citron et riz', 20, 'poisson', 'française', 'mackerel rice peas lemon', 'Cuire le riz.@12 / Servir avec maquereaux, petits pois et citron.');
   M('Pasta con le sarde', 15, 'poisson', 'italienne', 'sardine pasta zucchini:1 garlic', 'Cuire les pâtes.@10 / Poêler la courgette et ajouter les sardines.@6');
 
   // Egg
@@ -310,7 +310,7 @@ function hebCatalogMore(list) {
   M('Chakchouka et pain de campagne', 25, 'oeuf', 'maghrebine', 'egg canned pepper:1 onion bread cumin', 'Faire revenir oignon et poivron.@6 / Ajouter tomate et cumin.@10 / Casser les œufs et couvrir.@6');
   M('Frittata aux légumes et pommes de terre', 25, 'oeuf', 'italienne', 'egg potato:500 zucchini:1 pepper:1 onion', 'Faire revenir les légumes.@12 / Verser les œufs et cuire à feu doux.@10 / Servir en parts.');
   M('Œufs mimosa et pommes de terre', 20, 'oeuf', 'française', 'egg potato greenbeans mustard', 'Cuire œufs, pommes de terre et haricots verts.@15 / Garnir les œufs mimosa et servir.');
-  M('Galette complète de sarrasin', 30, 'oeuf', 'française', 'buckwheat:200 egg:4 mushroom grated', 'Préparer la pâte de sarrasin. / Cuire les galettes.@12 / Garnir d’œuf, champignons et fromage.');
+  M('Galette de sarrasin œuf-fromage', 30, 'oeuf', 'française', 'buckwheat:200 egg:4 mushroom grated', 'Préparer la pâte de sarrasin. / Cuire les galettes.@12 / Garnir d’œuf, champignons et fromage.');
   M('Riz cantonais végétarien', 20, 'oeuf', 'asiatique', 'egg:5 rice peas carrot:2 onion soy', 'Cuire le riz.@12 / Sauter les légumes.@6 / Ajouter œufs, riz et sauce soja.');
   M('Quiche aux poireaux', 45, 'oeuf', 'française', 'leek egg:4 cream:15 flour:200 butter:80 grated', 'Préparer la pâte. / Faire fondre les poireaux.@10 / Garnir et cuire.@30');
   M('Omelette aux courgettes et pommes de terre', 20, 'oeuf', 'française', 'egg zucchini potato:500 onion', 'Faire sauter pommes de terre et courgettes.@12 / Verser les œufs et cuire.@6');
@@ -318,13 +318,13 @@ function hebCatalogMore(list) {
   M('Clafoutis salé aux tomates et chèvre', 40, 'oeuf', 'française', 'tomato:4 goat egg:4 milk:20 flour:100', 'Mélanger œufs, lait et farine. / Garnir de tomates et chèvre. / Cuire au four.@30');
   M('Gratin de macaronis aux œufs', 30, 'oeuf', 'française', 'egg:5 pasta spinach milk:25 flour:25 grated', 'Précuire pâtes et œufs.@10 / Mélanger avec épinards et béchamel. / Gratiner.@15');
 
-  M('Œufs à la provençale et pâtes', 20, 'oeuf', 'française', 'egg pasta canned onion', 'Cuire les pâtes.@10 / Pocher les œufs dans la sauce tomate.@10');
+  M('Œufs pochés à la tomate et pâtes', 20, 'oeuf', 'française', 'egg pasta canned onion', 'Cuire les pâtes.@10 / Pocher les œufs dans la sauce tomate.@10');
   M('Pad thaï aux œufs', 15, 'oeuf', 'asiatique', 'egg:5 noodles carrot:2 cabbage:200 soy', 'Cuire les nouilles.@6 / Sauter légumes et œufs.@6 / Mélanger avec la sauce soja.');
   M('Pipérade aux œufs et semoule', 20, 'oeuf', 'méditerranéenne', 'egg semolina pepper:1 onion tomato:2', 'Faire revenir les légumes.@8 / Cuire l’omelette.@8 / Servir avec la semoule.');
   M('Œufs durs à la béchamel et pommes de terre', 20, 'oeuf', 'française', 'egg potato greenbeans milk:20 flour:20', 'Cuire œufs, pommes de terre et haricots verts.@15 / Napper les œufs de béchamel.');
   M('Risotto printanier aux œufs', 30, 'oeuf', 'italienne', 'egg:5 rice peas zucchini:1 onion broth parmesan', 'Faire revenir l’oignon et nacrer le riz.@5 / Ajouter le bouillon peu à peu.@18 / Servir avec les œufs.');
   M('Taboulé aux œufs durs', 15, 'oeuf', 'maghrebine', 'egg:5 semolina tomato:2 cucumber:0.5 lemon parsley', 'Cuire les œufs durs.@10 / Mélanger à la semoule et aux crudités.');
-  M('Gratin de pommes de terre aux œufs et épinards', 30, 'oeuf', 'française', 'egg:5 potato spinach milk:20 grated', 'Précuire pommes de terre et œufs.@12 / Monter avec épinards et lait, puis gratiner.@15');
+  M('Gratin de pommes de terre aux œufs', 30, 'oeuf', 'française', 'egg:5 potato spinach milk:20 grated', 'Précuire pommes de terre et œufs.@12 / Monter avec épinards et lait, puis gratiner.@15');
 
   // Legumes
   M('Couscous de légumes aux pois chiches', 35, 'legumineuse', 'maghrebine', 'chickpeas semolina carrot zucchini turnip:200 onion cumin broth', 'Faire revenir l’oignon et le cumin.@4 / Mijoter légumes et pois chiches.@25 / Servir sur la semoule.');
@@ -343,22 +343,22 @@ function hebCatalogMore(list) {
   M('Couscous minute aux pois chiches', 20, 'legumineuse', 'maghrebine', 'chickpeas semolina zucchini:1 carrot:2 lemon cumin', 'Faire revenir pois chiches et légumes au cumin.@10 / Arroser de citron et servir sur la semoule.');
   M('Risotto aux lentilles corail', 25, 'legumineuse', 'italienne', 'coral:200 rice:200 mushroom onion broth', 'Faire revenir oignon et champignons.@5 / Cuire riz et lentilles corail au bouillon.@18');
   M('Chili sin carne aux pommes de terre', 25, 'legumineuse', 'mexicane', 'redbeans potato canned pepper:1 onion cumin', 'Cuire les pommes de terre.@15 / Mijoter haricots, poivron et tomate.@15');
-  M('Khichdi de lentilles corail et riz', 20, 'legumineuse', 'française', 'coral rice:200 carrot:2 onion cumin', 'Faire revenir oignon et carottes.@4 / Cuire lentilles et riz.@15');
-  M('Pois chiches à la provençale et pâtes', 20, 'legumineuse', 'française', 'chickpeas pasta canned onion herbs', 'Cuire les pâtes.@10 / Mijoter pois chiches et tomate aux herbes.@10');
+  M('Khichdi de lentilles et riz', 20, 'legumineuse', 'française', 'coral rice:200 carrot:2 onion cumin', 'Faire revenir oignon et carottes.@4 / Cuire lentilles et riz.@15');
+  M('Pâtes à la provençale aux pois chiches', 20, 'legumineuse', 'française', 'chickpeas pasta canned onion herbs', 'Cuire les pâtes.@10 / Mijoter pois chiches et tomate aux herbes.@10');
   M('Gratin de haricots blancs et pommes de terre', 30, 'legumineuse', 'française', 'whitebeans potato:500 canned onion garlic', 'Précuire les pommes de terre.@12 / Monter avec haricots et tomate et gratiner.@15');
-  M('Wok de pois chiches et nouilles', 15, 'legumineuse', 'asiatique', 'chickpeas noodles broccoli:0.7 carrot:2 soy ginger', 'Cuire les nouilles.@6 / Sauter pois chiches et légumes.@8 / Mélanger.');
-  M('Boulgour pilaf aux haricots rouges', 20, 'legumineuse', 'française', 'redbeans bulgur zucchini:1 onion cumin', 'Faire revenir oignon et courgette.@5 / Cuire le boulgour avec les haricots.@12');
-  M('Polenta crémeuse aux lentilles', 30, 'legumineuse', 'italienne', 'lentils polenta canned onion', 'Cuire les lentilles.@20 / Préparer la polenta et la sauce tomate.@8');
+  M('Wok de pois chiches aux nouilles', 15, 'legumineuse', 'asiatique', 'chickpeas noodles broccoli:0.7 carrot:2 soy ginger', 'Cuire les nouilles.@6 / Sauter pois chiches et légumes.@8 / Mélanger.');
+  M('Pilaf de boulgour aux haricots rouges', 20, 'legumineuse', 'française', 'redbeans bulgur zucchini:1 onion cumin', 'Faire revenir oignon et courgette.@5 / Cuire le boulgour avec les haricots.@12');
+  M('Polenta aux lentilles', 30, 'legumineuse', 'italienne', 'lentils polenta canned onion', 'Cuire les lentilles.@20 / Préparer la polenta et la sauce tomate.@8');
   M('Salade de quinoa aux pois chiches', 20, 'legumineuse', 'healthy', 'chickpeas quinoa zucchini:1 carrot:2 lemon', 'Cuire le quinoa.@15 / Faire revenir les légumes.@8 / Mélanger avec les pois chiches.');
   M('Curry de haricots blancs et riz', 20, 'legumineuse', 'indienne', 'whitebeans rice spinach coconut onion curry', 'Cuire le riz.@12 / Mijoter haricots et épinards au curry.@10');
   M('Ragoût de lentilles aux pommes de terre', 30, 'legumineuse', 'française', 'lentils potato:500 carrot onion thyme', 'Faire revenir l’oignon.@4 / Mijoter lentilles, pommes de terre et carottes.@25');
-  M('Penne à la mexicaine', 20, 'legumineuse', 'italienne', 'redbeans pasta canned pepper:1 cumin', 'Cuire les penne.@10 / Mijoter haricots, poivron et tomate au cumin.@10');
+  M('Penne mexicaines aux haricots rouges', 20, 'legumineuse', 'italienne', 'redbeans pasta canned pepper:1 cumin', 'Cuire les penne.@10 / Mijoter haricots, poivron et tomate au cumin.@10');
   M('Couscous aux lentilles corail', 20, 'legumineuse', 'maghrebine', 'coral semolina carrot:2 zucchini:1 onion cumin', 'Mijoter lentilles corail et légumes au cumin.@15 / Servir sur la semoule.');
-  M('Falafels et riz pilaf', 20, 'legumineuse', 'healthy', 'chickpeas rice carrot onion cumin flour:30', 'Cuire le riz.@12 / Former des galettes de pois chiches et dorer.@8 / Servir avec les carottes.');
+  M('Falafels maison et riz pilaf', 20, 'legumineuse', 'healthy', 'chickpeas rice carrot onion cumin flour:30', 'Cuire le riz.@12 / Former des galettes de pois chiches et dorer.@8 / Servir avec les carottes.');
   M('Pasta e fagioli', 20, 'legumineuse', 'italienne', 'whitebeans pasta canned spinach garlic', 'Cuire les pâtes.@10 / Mijoter haricots, tomate et épinards.@10');
   M('Purée de pois cassés et pommes de terre', 35, 'legumineuse', 'française', 'splitpeas potato:400 carrot onion thyme', 'Faire revenir l’oignon.@4 / Mijoter pois cassés et légumes.@30');
-  M('Arroz con frijoles', 20, 'legumineuse', 'mexicane', 'redbeans rice pepper:1 corn onion cumin', 'Cuire le riz.@12 / Sauter haricots et légumes au cumin.@8');
-  M('Tajine express de haricots blancs et semoule', 20, 'legumineuse', 'maghrebine', 'whitebeans semolina zucchini:1 carrot:2 cumin', 'Faire revenir légumes et haricots au cumin.@12 / Servir sur la semoule.');
+  M('Riz mexicain aux haricots rouges', 20, 'legumineuse', 'mexicane', 'redbeans rice pepper:1 corn onion cumin', 'Cuire le riz.@12 / Sauter haricots et légumes au cumin.@8');
+  M('Tajine de haricots blancs et semoule', 20, 'legumineuse', 'maghrebine', 'whitebeans semolina zucchini:1 carrot:2 cumin', 'Faire revenir légumes et haricots au cumin.@12 / Servir sur la semoule.');
   M('Pilaf de boulgour aux lentilles corail', 20, 'legumineuse', 'healthy', 'coral bulgur spinach onion cumin', 'Faire revenir l’oignon.@4 / Cuire boulgour et lentilles.@12 / Ajouter les épinards.');
   alt = true;
   M('Poulet rôti au quinoa', 25, 'viande', 'healthy', 'chicken quinoa zucchini:1 carrot:2 herbs', 'Cuire le quinoa.@15 / Rôtir le poulet avec les légumes.@15');
@@ -689,7 +689,7 @@ function hebCatalogMore(list) {
     r.timeMin = 35;
     r.steps = steps.split(' / ').map((x) => { const m = x.match(/^(.*)@(\d+)$/); return m ? { text: m[1], timerMin: Number(m[2]) } : { text: x }; });
   }
-  const classics = ['Poulet rôti aux pommes de terre et carottes', 'Hachis parmentier maison et salade verte', 'Blanquette de veau et riz', 'Cabillaud en papillote et riz', 'Ratatouille provençale aux pois chiches et semoule', 'Gratin dauphinois aux saucisses et haricots verts', 'Chili con carne et riz', 'Risotto au poulet et champignons', 'Curry de poulet et riz', 'Quiche lorraine maison et salade verte', 'Couscous au poulet', 'Lasagnes maison', 'Spaghetti bolognaise maison', 'Poulet basquaise et riz', 'Tomates farcies et riz', 'Endives au jambon gratinées et pommes de terre', 'Salade niçoise au thon et pommes de terre', 'Carbonara aux courgettes', 'Tartiflette et salade verte', 'Paëlla au poulet', 'Brandade de cabillaud et salade verte', 'Saumon en papillote et riz', 'Cabillaud meunière et riz', 'Parmentier de poisson', 'Tortilla espagnole et salade', 'Chakchouka et pain de campagne', 'Couscous de légumes aux pois chiches', 'Dahl de lentilles corail et riz'];
+  const classics = ['Poulet rôti aux pommes de terre et carottes', 'Hachis parmentier maison et salade verte', 'Blanquette de veau et riz', 'Cabillaud en papillote et riz', 'Ratatouille provençale aux pois chiches et semoule', 'Gratin dauphinois aux saucisses et haricots verts', 'Chili con carne et riz', 'Risotto au poulet et champignons', 'Curry de poulet et riz', 'Quiche lorraine maison et salade verte', 'Couscous au poulet', 'Lasagnes maison', 'Spaghetti bolognaise maison', 'Poulet basquaise et riz', 'Tomates farcies et riz', 'Endives au jambon gratinées et pommes de terre', 'Salade niçoise au thon et pommes de terre', 'Carbonara aux courgettes', 'Tartiflette et salade verte', 'Paëlla au poulet', 'Brandade de cabillaud et salade verte', 'Saumon en papillote et riz', 'Cabillaud meunière et riz', 'Parmentier de poisson', 'Tortilla espagnole et salade', 'Chakchouka et pain de campagne', 'Couscous de légumes aux pois chiches', 'Dahl de lentilles corail et riz', 'Omelette aux champignons et pommes de terre sautées', 'Galette de sarrasin œuf-fromage', 'Œufs à la florentine et riz', 'Quiche aux poireaux', 'Frittata aux légumes et pommes de terre', 'Chili sin carne et riz', 'Minestrone aux haricots blancs', 'Curry de pois chiches aux épinards et riz', 'Falafels maison et taboulé', 'Pâtes à la bolognaise de lentilles', 'Tajine de légumes aux pois chiches et semoule', 'Risotto aux crevettes', 'Curry de poisson et riz', 'Colin à la provençale et riz', 'Truite meunière et pommes de terre', 'Saumon au four et pommes de terre', 'Poulet chasseur et pâtes', 'Côtes de porc à la moutarde et purée', 'Boulettes de bœuf à la tomate et spaghetti', 'Rôti de porc et pommes de terre aux carottes', 'Choucroute garnie maison', 'Tajine de poulet aux abricots et semoule', 'Escalope de dinde à la crème et riz', 'Steak haché et purée maison', 'Riz cantonais au poulet'];
   for (const t of classics) {
     const r = list.find((x) => x.title === t);
     if (!r) throw new Error('missing classic ' + t);

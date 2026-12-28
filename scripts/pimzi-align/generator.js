@@ -455,7 +455,7 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
   const bonus = new Map(pools.mains.map((r) => {
     const k = hebKinds(r);
     const canned = k.prot === 'sardine' || k.prot === 'maquereau' ? 3 * comfort : k.prot === 'thon' ? 1 * comfort : 0;
-    return [r.id, hebPrefBonus(r, prefs, 'lunch', usage.get(r.id)) + (r.hebClassic ? Math.random() * (2.5 + 3 * comfort) : 0) - canned - (r.hebAlt ? 1 : 0)];
+    return [r.id, hebPrefBonus(r, prefs, 'lunch', usage.get(r.id)) + (r.hebClassic ? (0.4 + Math.random()) * (2 + 3 * comfort) : 0) - canned - (r.hebAlt ? 1 : 0)];
   }));
   // Fill the scarcest families first.
   const order = schedule ? hebShuffle(mains) : mains;
@@ -728,6 +728,7 @@ function bt(plan, input, day, slot) {
     s -= hebPrefBonus(r, prefs, slot, nt(r.id, prefs)) * 0.6;
     if (cur && hebFam(r) === hebFam(cur)) s += 2;
     if (ut(slot) && cur && hebKinds(r).prot === hebKinds(cur).prot) s += 3;
+    if (ut(slot) && cur && hebKinds(r).style === hebKinds(cur).style) s += 4;
     if (ut(slot) && hebWantAnim(prefs) && hebAnim(r, prefs)) s -= 1;
     return { r, s };
   }).sort((a, b) => a.s - b.s);
