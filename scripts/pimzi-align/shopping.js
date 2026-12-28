@@ -64,7 +64,9 @@ function hebPackFix() {
     ['coriandre', 'Coriandre', 'Fruits & légumes', 1, 'other', 'botte', 1],
   ];
   for (const m of more) put(...m);
+  put('roti de porc', 'Rôti de porc', 'Boucherie', 500, 'mass', 'rôti 500 g', 5.5);
   Ke['olives noires'] = 'olives';
+  Ke['pates a lasagnes'] = 'pates';
   Ke.curry = 'epices curry';
   Ke.pain = 'pain de campagne';
   Ke['emmental en bloc'] = 'emmental en bloc';

@@ -12,3 +12,7 @@ The shipped PWA lives in `dist/` (Vite source tree is incomplete: no `main.tsx` 
 8. **Main vegetables** (`hebVegs`) are not repeated within a meal or between lunch and dinner of the same day.
 9. **Croque and street food** are never served (`hebStreet`).
 10. **Too-low budget**: the week stays unique and structured, and the app states the minimum budget needed.
+11. **Recognizable homemade dishes**: the catalog (`scripts/pimzi-align/catalog-more.js`) holds named dishes, each main with protein, vegetable and starch. Breakfasts and snacks are ordinary French homemade ones; diet-specific alternatives (`hebAlt`) only appear for restrictive diets.
+12. **Protein families**: lunch and dinner of a day use different families (meat, fish, legume, egg). On a default profile the week has 6 meat, 4 fish, 2 legume and 2 egg mains out of 14. A tight budget steps the meat quota down. Vegetarian and vegan profiles vary the legume kind instead.
+13. **Tofu and soy** (tofu, soy yogurt, soy drink) only appear on vegetarian, vegan and lactose-free profiles.
+14. **No near-duplicate mains**: two mains of the same dish style (`hebStyle`) are not served in the same week.

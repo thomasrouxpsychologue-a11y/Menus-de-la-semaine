@@ -122,7 +122,7 @@ rep('u=Math.min(1,e.totalCost/Math.max(1,t.budget)),d=e.totalCost>t.budget+.5,f=
   'u=Math.min(1,hebTot/Math.max(1,t.budget)),d=hebTot>t.budget+.01,f=hebTot/Math.max(1,t.people)')
 rep('children:M(e.totalCost,t.country)', 'children:M(hebTot,t.country)')
 rep('children:d?o.week.overBudget:o.week.underBudget', 'role:d?`alert`:void 0,children:d?`Budget trop bas pour une semaine sans répétition avec la structure choisie : il faut au moins ${M(Math.ceil(hebTot),t.country)}. Aucun plat n’a été répété. Augmentez le budget ou allégez la structure des repas.`:o.week.underBudget')
-rep('(0,j.jsx)(`li`,{children:`Jamais le même repas (plat unique ou entrée/plat/fromage/dessert) sur la semaine.`})', '(0,j.jsx)(`li`,{children:`Chaque entrée, plat, fromage, dessert, petit-déjeuner et goûter n’apparaît qu’une fois dans la semaine.`}),(0,j.jsx)(`li`,{children:`Protéines, féculents et légumes varient d’un repas à l’autre.`})')
+rep('(0,j.jsx)(`li`,{children:`Jamais le même repas (plat unique ou entrée/plat/fromage/dessert) sur la semaine.`})', '(0,j.jsx)(`li`,{children:`Chaque entrée, plat, fromage, dessert, petit-déjeuner et goûter n’apparaît qu’une fois dans la semaine.`}),(0,j.jsx)(`li`,{children:`Midi et soir d’un même jour ont des familles de protéines différentes (viande, poisson, légumineuses, œuf) ; féculents et légumes varient aussi.`})')
 {
   const a = s.indexOf('(0,j.jsxs)(`div`,{className:`panel coherence-limits`')
   const b = s.indexOf('(()=>{let W=hebWeekNutri(e,t.country);return[', a)
@@ -166,7 +166,7 @@ const newCss = `index-${hash(css)}.css`
 for (const f of readdirSync(assets)) if (f.startsWith('index-')) unlinkSync(join(assets, f))
 writeFileSync(join(assets, newJs), s)
 writeFileSync(join(assets, newCss), css)
-html = html.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss).replaceAll('gen2m', 'pimzi3')
+html = html.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss).replaceAll('gen2m', 'pimzi4')
 writeFileSync(join(dist, 'index.html'), html)
 sw = sw.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss)
   .replace(/\{url:"index.html",revision:"[a-f0-9]+"\}/, `{url:"index.html",revision:"${createHash('md5').update(html).digest('hex')}"}`)

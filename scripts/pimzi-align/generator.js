@@ -13,12 +13,36 @@ function hebIsMain(rec) {
   return protein && veg && carb;
 }
 
+// Tofu and soy products are reserved for vegetarian, vegan and lactose-free profiles.
+var hebSoyCache = new Map();
+function hebSoy(rec) {
+  let v = hebSoyCache.get(rec.id);
+  if (v === undefined) {
+    v = rec.ingredients.some((i) => /tofu|soja/.test(Je(i.name)) && !/sauce soja/.test(Je(i.name)));
+    hebSoyCache.set(rec.id, v);
+  }
+  return v;
+}
+function hebSoyOk(prefs) {
+  const d = prefs.diets || [];
+  return d.includes('vegetarien') || d.includes('vegan') || d.includes('sans_lactose');
+}
+function hebAltOk(prefs) {
+  const d = (prefs.diets || []).filter((x) => !['sans_porc', 'halal', 'sans_arachide', 'sans_fruits_coque', 'riche_proteines', 'pescetarien'].includes(x));
+  return d.length > 0 || (prefs.allergens || []).some((a) => /gluten|lait|oeuf|œuf/i.test(a));
+}
+function hebProfileOk(rec, prefs) {
+  if (hebSoy(rec) && !hebSoyOk(prefs)) return false;
+  if (rec.hebAlt && !hebAltOk(prefs)) return false;
+  return true;
+}
+
 function hebMainOk(rec, prefs) {
-  return hebIsMain(rec) && pt(rec, prefs);
+  return hebIsMain(rec) && hebProfileOk(rec, prefs) && pt(rec, prefs);
 }
 
 function hebSideOk(rec, prefs) {
-  if (!rec || hebStreet(rec)) return false;
+  if (!rec || hebStreet(rec) || !hebProfileOk(rec, prefs)) return false;
   // High-protein applies to the main dish; starters, cheese and dessert stay available.
   const diets = (prefs.diets || []).filter((d) => d !== 'riche_proteines');
   return pt(rec, diets.length === (prefs.diets || []).length ? prefs : { ...prefs, diets });
@@ -137,6 +161,58 @@ var hebCarbKinds = [
   ['boulgour', /^boulgour$/], ['polenta', /^polenta$/], ['quinoa', /^quinoa$/], ['nouilles', /^nouilles/],
   ['pain', /^pain|^baguette$/], ['sarrasin', /^farine de sarrasin$/], ['farine', /^farine$/],
 ];
+var hebFamilyOf = {};
+for (const k of ['poulet', 'dinde', 'boeuf', 'jambon', 'lardons', 'porc', 'saucisse', 'veau', 'agneau', 'canard']) hebFamilyOf[k] = 'viande';
+for (const k of ['saumon', 'cabillaud', 'colin', 'thon', 'sardine', 'maquereau', 'truite', 'crevette']) hebFamilyOf[k] = 'poisson';
+for (const k of ['tofu', 'lentilles', 'pois chiches', 'haricots rouges', 'haricots blancs', 'pois casses']) hebFamilyOf[k] = 'legumineuse';
+hebFamilyOf.oeuf = 'oeuf';
+
+// Dish styles: two mains of the same style would read as near-duplicates.
+var hebStyles = [
+  ['parmentier', /parmentier/], ['quiche', /quiche/], ['lasagne', /lasagne/], ['couscous', /couscous/], ['curry', /curry/],
+  ['risotto', /risotto/], ['chili', /chili/], ['tajine', /tajine/], ['carbonara', /carbonara/], ['bolognaise', /bolognaise/],
+  ['taboule', /taboule/], ['omelette', /omelette|frittata|tortilla/], ['papillote', /papillote/], ['meuniere', /meuniere/],
+  ['pane', /\bpane/], ['boulettes', /boulettes|kefta/], ['stroganoff', /stroganoff/], ['laque', /teriyaki|laque|yakitori/],
+  ['cantonais', /cantonais|riz saute/], ['wok', /wok|pad thai|nouilles sautees/], ['falafel', /falafel/], ['pilaf', /pilaf/],
+  ['soupe', /soupe|minestrone/], ['salade', /^salade/], ['steak', /steak hache/], ['gratin pates', /gratin de (pates|macaronis|coquillettes)/],
+  ['roti', /\broti\b/], ['dahl', /dahl|khichdi/], ['cassoulet', /cassoulet/], ['paella', /paella/], ['blanquette', /blanquette/],
+  ['tartiflette', /tartiflette/], ['ratatouille', /ratatouille/], ['brandade', /brandade/], ['galette', /galette/],
+  ['clafoutis', /clafoutis/], ['oeufs tomate', /chakchouka|piperade|oeufs a la provencale/], ['escalope', /escalope/],
+  ['cotes', /cotes de porc/], ['saucisses', /^saucisses/], ['coquillettes', /coquillettes/], ['endives', /endives/],
+  ['farcies', /farcies/], ['chou', /choucroute|potee/], ['mijote', /pot au feu|navarin|bourguignon|boeuf carottes|osso buco|marengo/],
+  ['basquaise', /basquaise/], ['indien', /tikka|tandoori/], ['oeufs', /^oeufs/], ['provencale', /provencale/],
+  ['moutarde', /moutarde/], ['citron', /citron/], ['paprika', /paprika/], ['creme', /a la creme/], ['tomate', /a la tomate/],
+  ['four', /au four/], ['saute', /saute|emince/], ['poelee', /poelee/], ['ragout', /ragout/], ['gratin', /gratin/],
+  ['pates', /^pates|tagliatelles|penne|pasta/],
+];
+function hebTitle(rec) { return hebTitleKey({ title: String(rec.title).replace(/œ/gi, 'oe') }); }
+function hebStyle(rec) {
+  const t = hebTitle(rec);
+  const f = hebStyles.find((x) => x[1].test(t));
+  return f ? f[0] : t;
+}
+
+// Everyday breakfast, snack and dessert kinds, kept apart across the week.
+var hebKinds2 = [
+  ['crepe', /crepe/], ['gaufre', /gaufre/], ['pancake', /pancake/], ['pain perdu', /pain perdu/], ['porridge', /porridge/],
+  ['muesli', /muesli/], ['smoothie', /smoothie/], ['omelette', /omelette/], ['oeufs', /oeufs/], ['confiture', /confiture/],
+  ['riz au lait', /riz au lait/], ['semoule au lait', /semoule/], ['chocolat', /chocolat/], ['compote', /compote/],
+  ['salade de fruits', /salade de fruits|salade d|salade de (kiwis|bananes|poires|ananas)/], ['crumble', /crumble/],
+  ['yaourt', /yaourt/], ['fromage blanc', /fromage blanc/], ['tartine', /tartine/], ['cake', /cake|gateau|quatre quarts|muffins|brownie/],
+  ['biscuit', /cookies|sables|madeleines|financiers|tuiles|scones/], ['creme', /creme|flan|ile flottante|mousse/],
+  ['chia', /chia/], ['clafoutis', /clafoutis|far breton/], ['tarte', /tarte/],
+];
+var hebKind2Cache = new Map();
+function hebKind2(rec) {
+  let k = hebKind2Cache.get(rec.id);
+  if (!k) {
+    const t = hebTitle(rec);
+    const f = hebKinds2.find((x) => x[1].test(t));
+    k = f ? f[0] : t;
+    hebKind2Cache.set(rec.id, k);
+  }
+  return k;
+}
 var hebKindCache = new Map();
 function hebKinds(rec) {
   let k = hebKindCache.get(rec.id);
@@ -144,10 +220,12 @@ function hebKinds(rec) {
   const names = rec.ingredients.map((i) => Je(i.name));
   const prot = (hebProtKinds.find(([, re]) => names.some((n) => re.test(n))) || [rec.protein])[0];
   const carb = (hebCarbKinds.find(([, re]) => names.some((n) => re.test(n))) || ['autre'])[0];
-  k = { prot, carb };
+  const fam = hebFamilyOf[prot] || rec.protein;
+  k = { prot, carb, fam, style: hebStyle(rec) };
   hebKindCache.set(rec.id, k);
   return k;
 }
+function hebCanned(k) { return k.prot === 'sardine' || k.prot === 'maquereau'; }
 function hebKindOf(rec) { return hebKinds(rec).prot; }
 
 var hebVegKinds = [
@@ -222,16 +300,21 @@ function hebSideFits(meals, prefs, meal, role, rec) {
 // A main may join the week only if its protein and starch pairing is new and neither is overused.
 function hebMainFits(meals, prefs, meal, rec, caps) {
   const k = hebKinds(rec);
-  let np = 0, nc = 0;
+  let np = 0, nc = 0, nf = 0;
   for (const x of meals) {
     if (x === meal || !ut(x.slot) || !x.courses || !x.courses.plat) continue;
     const o = hebKinds(ke(prefs.country, x.courses.plat));
     if (o.prot === k.prot && o.carb === k.carb) return false;
+    if (o.style === k.style && !caps.looseStyle) return false;
+    if (caps.fresh && hebCanned(k) && hebCanned(o)) return false;
     if (o.prot === k.prot) np++;
     if (o.carb === k.carb) nc++;
-    if (x.day === meal.day && (o.prot === k.prot || o.carb === k.carb)) return false;
+    if (o.fam === k.fam) nf++;
+    if (x.day === meal.day && (o.prot === k.prot || o.carb === k.carb || (caps.fams && o.fam === k.fam))) return false;
   }
-  if (np >= caps.prot || nc >= caps.carb) return false;
+  const pc = caps.plan && caps.plan[k.fam] && k.prot === 'oeuf' ? Math.max(caps.prot, caps.plan.oeuf) : caps.prot;
+  if (np >= pc || nc >= caps.carb) return false;
+  if (caps.max && caps.max[k.fam] !== undefined && nf >= caps.max[k.fam]) return false;
   return hebVegFree(rec, hebDayVegs(meals, prefs, meal, 'plat'));
 }
 
@@ -240,10 +323,71 @@ function hebBaseOf(rec) {
   return i ? Je(i.name) : rec.id;
 }
 
-function hebCaps(pools, n) {
+function hebCaps(pools, n, prefs) {
   const prots = new Set(pools.mains.map((r) => hebKinds(r).prot)).size;
   const carbs = new Set(pools.mains.map((r) => hebKinds(r).carb)).size;
-  return { prot: Math.max(2, Math.ceil(n / Math.max(1, prots))), carb: Math.max(3, Math.ceil(n / Math.max(1, carbs))) };
+  const caps = { v: 2, prot: Math.max(2, Math.ceil(n / Math.max(1, prots))), carb: Math.max(3, Math.ceil(n / Math.max(1, carbs))) };
+  const count = { viande: 0, poisson: 0, legumineuse: 0, oeuf: 0 };
+  for (const r of pools.mains) count[hebKinds(r).fam]++;
+  const fams = Object.keys(count).filter((f) => count[f] > 0);
+  const days = ot.filter((d) => hebDaySlots(prefs, d).some(ut)).length;
+  caps.fams = fams.length >= 2;
+  if (count.viande && count.poisson && count.legumineuse && count.oeuf) {
+    const share = (x) => Math.round((x / 14) * n);
+    const meat = Math.min(days, share(6));
+    const fish = Math.min(days, share(4));
+    const leg = Math.max(0, Math.min(share(3), Math.floor((n - meat - fish) / 2) + ((n - meat - fish) % 2)));
+    const egg = Math.max(0, n - meat - fish - leg);
+    caps.plan = { viande: meat, poisson: fish, legumineuse: leg, oeuf: egg };
+    caps.min = { viande: meat };
+    if (prefs.budget / Math.max(1, prefs.people) / Math.max(1, n) >= 3.8) caps.fresh = true;
+    caps.max = { legumineuse: Math.max(leg, share(3)), oeuf: Math.max(egg, share(2)) };
+  } else if (count.viande && count.poisson && (count.legumineuse || count.oeuf)) {
+    const other = count.legumineuse ? 'legumineuse' : 'oeuf';
+    const meat = Math.min(days, Math.round((6 / 14) * n));
+    const fish = Math.min(days, Math.round((5 / 14) * n));
+    const rest = n - meat - fish;
+    if (rest >= 0 && rest <= days) caps.plan = { viande: meat, poisson: fish, [other]: rest };
+  } else if (count.poisson && !count.viande && fams.length >= 2) {
+    const fish = Math.min(days, Math.ceil(n / 2));
+    const rest = n - fish;
+    const leg = count.legumineuse ? (count.oeuf ? Math.ceil(rest / 2) : rest) : 0;
+    caps.plan = { poisson: fish, legumineuse: leg, oeuf: rest - leg };
+  } else if (fams.length === 2 && count.legumineuse && count.oeuf) {
+    // Vegetarian weeks only have two families; keep eggs occasional and vary the legumes instead.
+    caps.fams = false;
+    caps.max = { oeuf: Math.max(1, Math.round((3 / 14) * n)) };
+  }
+  return caps;
+}
+
+// Assign a protein family to each main so that lunch and dinner of a day differ.
+function hebSchedule(mains, caps) {
+  if (!caps.plan) return null;
+  const left = { ...caps.plan };
+  const out = new Map();
+  const byDay = new Map();
+  for (const m of mains) { if (!byDay.has(m.day)) byDay.set(m.day, []); byDay.get(m.day).push(m); }
+  const days = hebShuffle([...byDay.values()]).sort((a, b) => b.length - a.length);
+  for (const ms of days) {
+    const taken = new Set();
+    for (const m of hebShuffle(ms)) {
+      const opts = Object.keys(left).filter((f) => left[f] > 0 && !taken.has(f)).sort((a, b) => left[b] - left[a] || Math.random() - 0.5);
+      if (!opts.length) return null;
+      const f = opts[0];
+      left[f]--;
+      taken.add(f);
+      out.set(m, f);
+    }
+  }
+  return out;
+}
+
+function hebQuotaOk(meals, prefs, caps) {
+  if (!caps.min) return true;
+  const c = {};
+  for (const m of meals) if (ut(m.slot) && m.courses && m.courses.plat) { const f = hebKinds(ke(prefs.country, m.courses.plat)).fam; c[f] = (c[f] || 0) + 1; }
+  return Object.keys(caps.min).every((f) => (c[f] || 0) >= caps.min[f]);
 }
 
 function hebPrefBonus(rec, prefs, slot, usage) {
@@ -295,28 +439,41 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
   const meals = [];
   for (const day of ot) for (const slot of hebDaySlots(prefs, day)) meals.push({ day, slot, recipeId: null, cost: 0 });
   const mains = meals.filter((m) => ut(m.slot));
-  const costW = 0.8 + pressure * 1.5;
+  const perMain = prefs.budget / Math.max(1, prefs.people) / Math.max(1, mains.length);
+  const comfort = Math.max(0, Math.min(1, (perMain - 3) / 1.2));
+  const costW = (0.8 - 0.5 * comfort) + pressure * 1.5;
   const used = new Set();
   const noise = new Map(pools.all.map((r) => [r.id, Math.random()]));
 
   for (const m of mains) m.courses = { plat: null };
+  const schedule = hebSchedule(mains, caps);
+  if (caps.plan && !schedule) return null;
   const animal = hebWantAnim(prefs);
-  const targetAnimal = animal ? Math.ceil(mains.length * 0.55) : 0;
+  const targetAnimal = animal ? Math.ceil(mains.length * 0.6) : 0;
   const prots = new Map(), carbs = new Map(), vegs = new Map();
   let animalN = 0, eggN = 0;
-  const bonus = new Map(pools.mains.map((r) => [r.id, hebPrefBonus(r, prefs, 'lunch', usage.get(r.id))]));
-  for (let mi = 0; mi < mains.length; mi++) {
-    const m = mains[mi];
-    const wantAnimal = animal && animalN < Math.ceil(((mi + 1) / mains.length) * targetAnimal);
+  const bonus = new Map(pools.mains.map((r) => {
+    const k = hebKinds(r);
+    const canned = k.prot === 'sardine' || k.prot === 'maquereau' ? 3 * comfort : k.prot === 'thon' ? 1 * comfort : 0;
+    return [r.id, hebPrefBonus(r, prefs, 'lunch', usage.get(r.id)) + (r.hebClassic ? Math.random() * (2.5 + 3 * comfort) : 0) - canned - (r.hebAlt ? 1 : 0)];
+  }));
+  // Fill the scarcest families first.
+  const order = schedule ? hebShuffle(mains) : mains;
+  for (let mi = 0; mi < order.length; mi++) {
+    const m = order[mi];
+    const want = schedule && schedule.get(m);
+    const wantAnimal = !schedule && animal && animalN < Math.ceil(((mi + 1) / mains.length) * targetAnimal);
     let best = null, bs = 1e18;
     for (const r of pools.mains) {
-      if (used.has(r.id) || !hebMainFits(meals, prefs, m, r, caps)) continue;
+      if (used.has(r.id)) continue;
       const k = hebKinds(r);
-      let s = basket.smooth(r.id) * costW + noise.get(r.id) * 1.6;
+      if (want && k.fam !== want) continue;
+      if (!hebMainFits(meals, prefs, m, r, caps)) continue;
+      let s = basket.smooth(r.id) * costW + noise.get(r.id) * (1.6 + 2.4 * comfort);
       if (pressure >= 6) s = basket.smooth(r.id) + basket.delta(r.id) * 0.5 + noise.get(r.id) * 0.4;
       s -= bonus.get(r.id) * (pressure > 1.5 ? 0.3 : 0.8);
-      s += (prots.get(k.prot) || 0) * 1.2 + (carbs.get(k.carb) || 0) * 0.7 + (vegs.get(hebVegOf(r)) || 0) * 0.4;
-      if (hebEgg(r)) s += 0.8 + eggN * 1.4 + (eggN >= 2 ? 15 : 0);
+      s += (prots.get(k.prot) || 0) * 1.2 + (carbs.get(k.carb) || 0) * (0.7 - 0.4 * comfort) + (vegs.get(hebVegOf(r)) || 0) * 0.4;
+      if (!schedule && hebEgg(r)) s += 0.8 + eggN * 1.4 + (eggN >= 2 ? 15 : 0);
       if (wantAnimal && hebAnim(r, prefs)) s -= pressure > 2 ? 2.5 : 5;
       if (s < bs) { bs = s; best = r; }
     }
@@ -333,6 +490,8 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
     basket.add(best.id);
   }
 
+  const kinds = new Map();
+  const noteKind = (r) => kinds.set(hebKind2(r), (kinds.get(hebKind2(r)) || 0) + 1);
   for (const role of hebSideRoles) {
     const bases = new Map();
     for (const m of mains) {
@@ -347,9 +506,12 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
         const base = hebBaseOf(r);
         let s = basket.smooth(r.id) * costW + (pressure >= 6 ? basket.delta(r.id) * costW * 0.5 : 0) + noise.get(r.id) * 0.8;
         s += (bases.get(base) || 0) * (pressure > 1.5 ? 0.3 : 1.2) + (base === otherBase ? 3 : 0) + (ownBases.has(base) ? 3 : 0);
+        if (role === 'dessert') s += (kinds.get(hebKind2(r)) || 0) * 0.8;
+        if (r.hebAlt) s += 1;
         if (s < bs) { bs = s; best = r; }
       }
       if (!best) return null;
+      if (role === 'dessert') noteKind(best);
       bases.set(hebBaseOf(best), (bases.get(hebBaseOf(best)) || 0) + 1);
       m.courses[role] = best.id;
       used.add(best.id);
@@ -358,6 +520,7 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
   }
 
   for (const slot of ['breakfast', 'snack']) {
+    const slotKinds = new Map();
     for (const m of meals) {
       if (m.slot !== slot) continue;
       const dayRecs = meals.filter((x) => x.day === m.day && x.recipeId).map((x) => ke(prefs.country, x.recipeId));
@@ -367,9 +530,14 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
         let s = basket.smooth(r.id) * costW + (pressure >= 6 ? basket.delta(r.id) * costW * 0.5 : 0) + noise.get(r.id) * 0.8;
         if (hebEgg(r) && dayRecs.some(hebEgg)) s += 4;
         if (dayRecs.some((d) => hebFam(d) === hebFam(r))) s += 1.5;
+        const kk = hebKind2(r);
+        s += (slotKinds.get(kk) || 0) * 3 + (kinds.get(kk) || 0) * 1.2;
+        if (r.hebAlt) s += 1.5;
         if (s < bs) { bs = s; best = r; }
       }
       if (!best) return null;
+      slotKinds.set(hebKind2(best), (slotKinds.get(hebKind2(best)) || 0) + 1);
+      noteKind(best);
       m.recipeId = best.id;
       used.add(best.id);
       basket.add(best.id);
@@ -396,8 +564,10 @@ function hebTighten(meals, prefs, pools, basket, caps) {
         const dayVeg = hebDayVegs(meals, prefs, m, role);
         basket.add(id, -1);
         let best = id, bd = basket.delta(id) - 0.05;
+        const other = mains.find((x) => x.day === m.day && x !== m && x.courses[role]);
+        const otherBase = other && hebBaseOf(ke(prefs.country, other.courses[role]));
         for (const r of pools.sides[role]) {
-          if (used.has(r.id) || !hebVegFree(r, dayVeg)) continue;
+          if (used.has(r.id) || !hebVegFree(r, dayVeg) || hebBaseOf(r) === otherBase) continue;
           const d = basket.delta(r.id);
           if (d < bd) { bd = d; best = r.id; }
         }
@@ -431,7 +601,8 @@ function hebTighten(meals, prefs, pools, basket, caps) {
         if (used.has(r.id)) continue;
         const d = basket.delta(r.id);
         if (d >= bd) continue;
-        if (hebEgg(r) && restEgg >= 2) continue;
+        if (caps.plan) { if (hebKinds(r).fam !== hebKinds(cur).fam) continue; }
+        else if (hebEgg(r) && restEgg >= 2) continue;
         if (animal && hebAnim(cur, prefs) && !hebAnim(r, prefs) && restAnimal < minAnimal && pass < 5) continue;
         if (!hebMainFits(meals, prefs, m, r, caps)) continue;
         bd = d; best = r;
@@ -458,16 +629,67 @@ function gt(input) {
   const pools = hebPools(prefs);
   const need = hebCheckSupply(prefs, pools);
   const usage = new Map(pools.all.map((r) => [r.id, nt(r.id, prefs)]));
-  let caps = hebCaps(pools, need.plat);
+  let caps = hebCaps(pools, need.plat, prefs);
   let best = null;
-  for (let relax = 0; relax < 4 && !best; relax++) {
+  const search = (c) => {
+    let found = null;
     for (const pressure of [0.2, 0.6, 1, 1.5, 2.2, 3, 4, 6, 6, 8]) {
-      const cand = hebBuild(prefs, pools, usage, pressure, caps);
+      const cand = hebBuild(prefs, pools, usage, pressure, c);
       if (!cand) continue;
-      if (!best || cand.total < best.total) best = cand;
+      if (!found || cand.total < found.total) found = cand;
       if (cand.total <= hebTarget(prefs)) break;
     }
-    if (!best) caps = { prot: caps.prot + 1, carb: caps.carb + 1 };
+    return found;
+  };
+  const base = caps;
+  for (let relax = 0; relax < 4 && !best; relax++) {
+    best = search(caps);
+    if (!best) caps = { ...caps, prot: caps.prot + 1, carb: caps.carb + 1, looseStyle: relax >= 1 };
+  }
+  if (best && best.total > prefs.budget && caps !== base) {
+    const loose = { ...caps, looseStyle: true };
+    delete loose.plan; delete loose.min; delete loose.max; delete loose.fresh;
+    const alt = search(loose);
+    if (alt && alt.total < best.total) { best = alt; caps = loose; }
+  }
+  // A tight budget may need fewer meat mains; the default profile keeps the full quota whenever it fits.
+  const roomy = prefs.budget - Math.min(1.5, prefs.budget * 0.02);
+  if (best && best.total > roomy && caps.min) {
+    const n = need.plat;
+    const days = ot.filter((d) => hebDaySlots(prefs, d).some(ut)).length;
+    for (const [mm, ff, ll] of [[5, 4, 3], [4, 4, 4], [3, 4, 5], [2, 4, 6]]) {
+      const sh = (x) => Math.round((x / 14) * n);
+      const plan = { viande: Math.min(days, sh(mm)), poisson: Math.min(days, sh(ff)), legumineuse: Math.min(days, sh(ll)) };
+      plan.oeuf = n - plan.viande - plan.poisson - plan.legumineuse;
+      if (plan.oeuf < 0 || plan.oeuf > days) continue;
+      const c = { ...caps, fresh: false, plan, min: { viande: plan.viande }, max: { legumineuse: plan.legumineuse, oeuf: plan.oeuf } };
+      const alt = search(c);
+      if (alt && alt.total < best.total) { best = alt; caps = c; }
+      if (best.total <= roomy) break;
+    }
+    if (best.total > prefs.budget) {
+      const loose = { ...caps };
+      delete loose.plan; delete loose.min; delete loose.max; delete loose.fresh;
+      let alt = search(loose);
+      let lc = loose;
+      for (let i = 0; i < 2 && (!alt || alt.total > prefs.budget); i++) {
+        const c2 = { ...lc, prot: lc.prot + 1, carb: lc.carb + 1, looseStyle: true };
+        const a2 = search(c2);
+        if (a2 && (!alt || a2.total < alt.total)) { alt = a2; lc = c2; }
+      }
+      if (alt && alt.total < best.total) { best = alt; caps = lc; }
+    }
+  }
+  if (best && best.total > prefs.budget && caps.plan && !caps.min) {
+    const loose = { ...caps };
+    delete loose.plan;
+    const alt = search(loose);
+    if (alt && alt.total < best.total) { best = alt; caps = loose; }
+  }
+  if (!best) {
+    caps = { v: 2, prot: base.prot + 3, carb: base.carb + 3, looseStyle: true, fams: base.fams };
+    best = search(caps);
+    if (!best && caps.fams) { caps = { ...caps, fams: false }; best = search(caps); }
   }
   if (!best) throw hebFail('Pas assez de plats variés avec ces préférences. Augmentez le temps de cuisson, retirez un filtre ou désactivez un repas.');
   const plan = hebFinalize({ meals: best.meals, caps }, prefs);
@@ -491,9 +713,10 @@ function bt(plan, input, day, slot) {
   const before = basket.total();
   basket.add(m.recipeId, -1);
   const limit = Math.max(prefs.budget, before);
-  const caps = plan.caps || hebCaps(pools, meals.filter((x) => ut(x.slot)).length);
+  const caps = plan.caps || hebCaps(pools, meals.filter((x) => ut(x.slot)).length, prefs);
+  const sameFam = ut(slot) && caps.plan && cur ? hebKinds(cur).fam : null;
   const cands = ut(slot)
-    ? pools.mains.filter((r) => !used.has(r.id) && hebMainFits(meals, prefs, m, r, caps))
+    ? pools.mains.filter((r) => !used.has(r.id) && (!sameFam || hebKinds(r).fam === sameFam) && hebMainFits(meals, prefs, m, r, caps))
     : pools[slot].filter((r) => !used.has(r.id));
   const fits = cands.filter((r) => basket.total() + basket.delta(r.id) <= limit + 0.001);
   if (!fits.length) return { ...plan, swapNote: 'Aucun autre plat compatible ne tient dans le budget pour ce repas.' };
@@ -504,6 +727,7 @@ function bt(plan, input, day, slot) {
     let s = basket.delta(r.id) * 2 + Math.random() * 1.2;
     s -= hebPrefBonus(r, prefs, slot, nt(r.id, prefs)) * 0.6;
     if (cur && hebFam(r) === hebFam(cur)) s += 2;
+    if (ut(slot) && cur && hebKinds(r).prot === hebKinds(cur).prot) s += 3;
     if (ut(slot) && hebWantAnim(prefs) && hebAnim(r, prefs)) s -= 1;
     return { r, s };
   }).sort((a, b) => a.s - b.s);
@@ -517,7 +741,7 @@ function bt(plan, input, day, slot) {
 }
 
 function hebPlanComplete(plan, prefs) {
-  if (!plan || !Array.isArray(plan.meals) || !plan.caps) return false;
+  if (!plan || !Array.isArray(plan.meals) || !plan.caps || plan.caps.v !== 2) return false;
   const pools = hebPools(prefs);
   let count = 0;
   const ids = new Set(), titles = new Set();
@@ -556,5 +780,5 @@ function hebPlanComplete(plan, prefs) {
       }
     }
   }
-  return count === plan.meals.length;
+  return count === plan.meals.length && hebQuotaOk(plan.meals, prefs, plan.caps);
 }

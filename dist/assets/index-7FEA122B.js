@@ -28,10 +28,10 @@ function hebCatalogFix(list) {
 
   add('Ratatouille provençale et semoule', { title: 'Ratatouille provençale aux pois chiches et semoule', protein: 'legumineuse' },
     [ing('Pois chiches', 'epi', 200, 'g', 0.8)], 'Ajouter les pois chiches cuits dans la ratatouille pour les 10 dernières minutes de mijotage.');
-  add('Wok de légumes et nouilles de riz', { title: 'Wok de légumes au tofu et nouilles de riz', protein: 'legumineuse' },
-    [ing('Tofu nature', 'epi', 400, 'g', 2.8)], 'Faire dorer le tofu coupé en dés dans le wok, puis le mélanger aux légumes et aux nouilles.');
-  add('Sauté de courgettes à l’ail et semoule', { title: 'Sauté de courgettes aux pois chiches et semoule', protein: 'legumineuse' },
-    [ing('Pois chiches', 'epi', 200, 'g', 0.8)], 'Réchauffer les pois chiches cuits avec les courgettes et le cumin avant de servir sur la semoule.');
+  add('Wok de légumes et nouilles de riz', { title: 'Wok de poulet aux légumes et nouilles de riz', protein: 'viande', dietTags: [] },
+    [ing('Blancs de poulet', 'bou', 400, 'g', 4.8)], 'Faire sauter le poulet en lanières dans le wok, puis le mélanger aux légumes et aux nouilles.');
+  add('Sauté de courgettes à l’ail et semoule', { title: 'Couscous minute au poulet', protein: 'viande', dietTags: [] },
+    [ing('Blancs de poulet', 'bou', 400, 'g', 4.8)], 'Faire dorer le poulet en dés avec les courgettes et le cumin avant de servir sur la semoule.');
   add('Gnocchis pomme de terre sauce tomate basilic', { protein: 'none' });
   add('Omelette champignons et salade verte', { course: 'plat', slots: ['lunch', 'dinner'], allergens: ['oeuf', 'lait'] },
     [ing('Pommes de terre', 'fl', 500, 'g', 0.8, true)], 'Servir l’omelette avec des pommes de terre sautées dorées à la poêle.');
@@ -75,8 +75,8 @@ function hebCatalogFix(list) {
   add('Bowl quinoa yaourt et fruits', { title: 'Yaourt quinoa et fruits frais', allergens: ['lait', 'fruits à coque'] });
   add('Pâtes aglio e olio au persil', { dietTags: ['vege'], allergens: ['gluten', 'lait'] });
   add('Bœuf bourguignon express', { allergens: ['gluten'] });
-  add('Risotto crémeux aux champignons', { title: 'Risotto aux champignons et petits pois', protein: 'legumineuse' },
-    [ing('Pois chiches', 'epi', 150, 'g', 0.5), ing('Petits pois', 'epi', 200, 'g', 0.7)], 'Incorporer pois chiches et petits pois au risotto en fin de cuisson.');
+  add('Risotto crémeux aux champignons', { title: 'Risotto au poulet et champignons', protein: 'viande', dietTags: [] },
+    [ing('Blancs de poulet', 'bou', 350, 'g', 4.2), ing('Petits pois', 'epi', 200, 'g', 0.7)], 'Faire dorer le poulet en dés et l’incorporer au risotto avec les petits pois en fin de cuisson.');
 
   // Realistic course portions for 4 people.
   qty('Carottes râpées vinaigrette maison', 'Carottes', 300);
@@ -140,8 +140,8 @@ function hebCatalogFix(list) {
   qty('Salade pois chiches, semoule et feta', 'Fromage râpé', 80);
   qty('Chili sin carne aux haricots rouges', 'Haricots rouges (conserve)', 250);
   qty('Chili sin carne aux haricots rouges', 'Poivron', 1);
-  qty('Wok de légumes au tofu et nouilles de riz', 'Poivron', 1);
-  qty('Sauté de courgettes aux pois chiches et semoule', 'Courgettes', 2);
+  qty('Wok de poulet aux légumes et nouilles de riz', 'Poivron', 1);
+  qty('Couscous minute au poulet', 'Courgettes', 2);
   qty('Ratatouille provençale aux pois chiches et semoule', 'Poivrons', 1);
   qty('Poulet basquaise et riz', 'Poivrons', 2);
   qty('Poulet basquaise et riz', 'Cuisses de poulet', 600);
@@ -164,323 +164,40 @@ function hebCatalogFix(list) {
   qty('Œufs brouillés aux champignons', 'Champignons', 250);
   qty('Croque-monsieur gratiné et salade', 'Salade verte', 0.5);
   qty('Croque-monsieur gratiné et salade', 'Fromage râpé', 100);
-  qty('Risotto aux champignons et petits pois', 'Champignons', 300);
-  qty('Risotto aux champignons et petits pois', 'Parmesan', 60);
+  qty('Risotto au poulet et champignons', 'Champignons', 300);
+  qty('Risotto au poulet et champignons', 'Parmesan', 60);
   qty('Salade de tomates mozzarella basilic', 'Basilic', 0.25);
   qty('Gnocchis pomme de terre sauce tomate basilic', 'Basilic', 0.25);
   qty('Pâtes aglio e olio au persil', 'Persil', 0.5);
   qty('Carottes râpées vinaigrette maison', 'Persil', 0.25);
   qty('Œufs brouillés aux champignons', 'Persil', 0.25);
 
-  const oil = () => ing('Huile d’olive', 'epi', 2, 'càs', 0.3);
-  const onion = () => ing('Oignon', 'fl', 1, 'pce', 0.35, true);
-  const garlic = () => ing('Ail', 'fl', 2, 'gousses', 0.15, true);
-  const rice = () => ing('Riz', 'epi', 250, 'g', 0.8);
-  const pasta = () => ing('Pâtes', 'epi', 300, 'g', 0.6);
-  const potato = (g = 600) => ing('Pommes de terre', 'fl', g, 'g', 1.1, true);
-  const semolina = () => ing('Semoule', 'epi', 250, 'g', 0.65);
-  const carrots = (n = 3) => ing('Carottes', 'fl', n, 'pce', 0.6, true);
-  const zucchini = (n = 2) => ing('Courgettes', 'fl', n, 'pce', 1.6, true);
-  const beans = () => ing('Haricots verts', 'fl', 400, 'g', 2, true);
-  const peas = () => ing('Petits pois', 'epi', 300, 'g', 1.1);
-  const canned = () => ing('Tomates concassées', 'epi', 400, 'g', 1.05);
-  const tomato = (n = 3) => ing('Tomates', 'fl', n, 'pce', 1.6, true);
-  const salad = () => ing('Salade', 'fl', 0.4, 'pce', 0.6, true);
-  const cabbage = () => ing('Chou blanc', 'fl', 400, 'g', 0.8, true);
-  const spinach = () => ing('Épinards frais', 'fl', 200, 'g', 1.8, true);
-  const chicken = () => ing('Blancs de poulet', 'bou', 400, 'g', 4.8);
-  const thighs = () => ing('Cuisses de poulet', 'bou', 500, 'g', 3.25, true);
-  const turkey = () => ing('Escalopes de dinde', 'bou', 400, 'g', 4);
-  const beef = () => ing('Bœuf haché', 'bou', 400, 'g', 5.5);
-  const halfBeef = () => ing('Bœuf haché', 'bou', 300, 'g', 4.1);
-  const ham = () => ing('Jambon blanc', 'bou', 4, 'tr.', 2.8);
-  const bacon = () => ing('Lardons', 'bou', 200, 'g', 2.5);
-  const pork = () => ing('Côtes de porc', 'bou', 4, 'pce', 4.8);
-  const sausage = () => ing('Saucisses de Toulouse', 'bou', 4, 'pce', 5.5);
-  const tuna = () => ing('Thon au naturel (boîte)', 'epi', 2, 'boîtes', 3.4);
-  const hake = () => ing('Filets de colin', 'poi', 400, 'g', 4.8);
-  const sardines = () => ing('Sardines à l’huile', 'epi', 3, 'boîtes', 3.6);
-  const eggs = (n = 8) => ing('Œufs', 'cre', n, 'pce', 2.9, true);
-  const lentils = () => ing('Lentilles vertes', 'epi', 250, 'g', 1.1, true);
-  const coral = () => ing('Lentilles corail', 'epi', 250, 'g', 1);
-  const chickpeas = () => ing('Pois chiches', 'epi', 200, 'g', 0.7);
-  const redbeans = () => ing('Haricots rouges', 'epi', 200, 'g', 0.8);
-  const tofu = () => ing('Tofu nature', 'epi', 400, 'g', 2.8);
-  const cream = () => ing('Crème fraîche', 'cre', 10, 'cl', 0.7);
-  const cheese = () => ing('Fromage râpé', 'cre', 80, 'g', 0.85);
-  const yogurt = (n = 2) => ing('Yaourt nature', 'cre', n, 'pot', 0.9);
-  const lemon = () => ing('Citron', 'fl', 0.5, 'pce', 0.2);
-  const spice = (n) => ing(n, 'epi', 1, 'càc', 0.1);
-  const soy = () => ing('Sauce soja', 'epi', 3, 'càs', 0.4);
-
-  const plat = (title, timeMin, protein, cuisine, allergens, dietTags, ingredients, steps) =>
-    w({ packId: T, title, slots: ['lunch', 'dinner'], course: 'plat', timeMin, protein, hasVeggies: true, hasCarbs: true,
-      cuisines: [cuisine], allergens, dietTags, localBias: cuisine === 'française', ingredients,
-      steps: steps.map((s) => (Array.isArray(s) ? { text: s[0], timerMin: s[1] } : { text: s })) });
-  const course = (role, title, timeMin, protein, flags, allergens, dietTags, ingredients, steps, slots = ['lunch', 'dinner']) =>
-    w({ packId: T, title, slots, course: role, timeMin, protein, hasVeggies: !!flags.v, hasCarbs: !!flags.c,
-      cuisines: ['française'], allergens, dietTags, ingredients,
-      steps: steps.map((s) => (Array.isArray(s) ? { text: s[0], timerMin: s[1] } : { text: s })) });
-  const side = (slot, title, timeMin, protein, flags, allergens, dietTags, ingredients, steps) =>
-    w({ packId: T, title, slots: [slot], timeMin, protein, hasVeggies: !!flags.v, hasCarbs: !!flags.c,
-      cuisines: ['française'], allergens, dietTags, ingredients,
-      steps: steps.map((s) => (Array.isArray(s) ? { text: s[0], timerMin: s[1] } : { text: s })) });
-  const V = ['vege'], VG = ['vege', 'vegan'];
-
-  const extra = [
-    plat('Émincé de dinde aux carottes et semoule', 20, 'viande', 'française', ['gluten'], [],
-      [turkey(), carrots(), onion(), semolina(), spice('Cumin'), oil()],
-      ['Couper la dinde en lanières et les carottes en fines rondelles.', ['Faire revenir l’oignon, les carottes et la dinde 12 min avec le cumin.', 12], 'Gonfler la semoule à l’eau bouillante et servir avec l’émincé.']),
-    plat('Riz sauté au poulet et petits pois', 20, 'viande', 'asiatique', ['soja'], [],
-      [chicken(), peas(), carrots(2), onion(), rice(), soy(), oil()],
-      [['Cuire le riz 12 min.', 12], ['Saisir le poulet en dés avec l’oignon et les carottes râpées.', 8], 'Ajouter le riz, les petits pois et la sauce soja, puis faire sauter 3 min.']),
-    plat('Pâtes au jambon, courgettes et crème', 20, 'viande', 'italienne', ['gluten', 'lait'], [],
-      [ham(), zucchini(), onion(), pasta(), cream(), oil()],
-      [['Cuire les pâtes dans l’eau salée.', 10], ['Faire revenir l’oignon et les courgettes en dés.', 8], 'Ajouter le jambon et la crème, puis mélanger aux pâtes.']),
-    plat('Poulet au paprika, pommes de terre et chou', 30, 'viande', 'française', [], [],
-      [thighs(), potato(), cabbage(), onion(), spice('Paprika'), oil()],
-      [['Dorer les morceaux de poulet avec l’oignon et le paprika.', 8], ['Ajouter pommes de terre en dés, chou émincé et un verre d’eau, couvrir 20 min.', 20], 'Rectifier l’assaisonnement et servir bien chaud.']),
-    plat('Boulettes de bœuf à la tomate et semoule', 30, 'viande', 'maghrebine', ['gluten'], [],
-      [halfBeef(), canned(), zucchini(1), onion(), semolina(), spice('Cumin'), oil()],
-      ['Façonner des boulettes de bœuf avec l’oignon haché et le cumin.', ['Les dorer puis mijoter 15 min avec la tomate et la courgette.', 15], 'Servir sur la semoule gonflée.']),
-    plat('Côtes de porc, purée et carottes', 30, 'viande', 'française', ['lait'], [],
-      [pork(), potato(800), carrots(), ing('Lait', 'cre', 10, 'cl', 0.1), ing('Beurre', 'cre', 20, 'g', 0.2), oil()],
-      [['Cuire pommes de terre et carottes 20 min.', 20], ['Poêler les côtes de porc 5 min par face.', 10], 'Écraser les pommes de terre avec lait et beurre et servir avec les carottes.']),
-    plat('Poêlée de pommes de terre, lardons et chou', 25, 'viande', 'française', [], [],
-      [bacon(), potato(800), cabbage(), onion(), oil()],
-      [['Faire sauter les pommes de terre en dés 15 min.', 15], ['Ajouter lardons, oignon et chou émincé et poursuivre 10 min.', 10], 'Poivrer et servir aussitôt.']),
-    plat('Saucisses rôties aux pommes de terre et carottes', 35, 'viande', 'française', [], [],
-      [sausage(), potato(), carrots(), onion(), spice('Thym'), oil()],
-      ['Préchauffer le four à 200 °C.', ['Enfourner saucisses, pommes de terre et carottes en morceaux 30 min.', 30], 'Arroser du jus de cuisson avant de servir.']),
-    plat('Dinde à la crème, riz et haricots verts', 25, 'viande', 'française', ['lait'], [],
-      [turkey(), rice(), beans(), onion(), cream(), oil()],
-      [['Cuire le riz et les haricots verts.', 12], ['Dorer la dinde avec l’oignon puis lier à la crème.', 10], 'Dresser la dinde avec le riz et les haricots.']),
-    plat('Pâtes au thon, tomate et courgette', 20, 'poisson', 'italienne', ['gluten', 'poisson'], [],
-      [tuna(), pasta(), canned(), zucchini(1), garlic(), oil()],
-      [['Cuire les pâtes al dente.', 10], ['Faire revenir l’ail et la courgette puis ajouter la tomate.', 8], 'Incorporer le thon émietté et mélanger aux pâtes.']),
-    plat('Colin poêlé, riz et carottes glacées', 20, 'poisson', 'française', ['poisson'], [],
-      [hake(), rice(), carrots(), lemon(), oil()],
-      [['Cuire le riz et les carottes en fines rondelles.', 12], ['Poêler le colin 4 min par face.', 8], 'Arroser de jus de citron et servir.']),
-    plat('Salade de pommes de terre aux sardines', 20, 'poisson', 'française', ['poisson'], [],
-      [sardines(), potato(600), tomato(), salad(), onion(), ing('Moutarde', 'epi', 1, 'càc', 0.1), oil()],
-      [['Cuire les pommes de terre en dés 15 min.', 15], 'Préparer une vinaigrette à la moutarde.', 'Mélanger pommes de terre, tomates, oignon, salade et sardines.']),
-    plat('Riz pilaf au thon et petits pois', 20, 'poisson', 'française', ['poisson'], [],
-      [tuna(), rice(), peas(), carrots(2), onion(), oil()],
-      [['Faire revenir l’oignon, nacrer le riz et cuire 15 min avec les carottes.', 15], 'Ajouter les petits pois et le thon émietté.', 'Laisser reposer 2 min avant de servir.']),
-    plat('Colin à la tomate et semoule', 20, 'poisson', 'maghrebine', ['poisson', 'gluten'], [],
-      [hake(), canned(), zucchini(1), onion(), semolina(), spice('Cumin'), oil()],
-      [['Faire mijoter oignon, courgette et tomate au cumin.', 8], ['Pocher le colin dans la sauce 8 min.', 8], 'Servir avec la semoule.']),
-    plat('Tortilla de pommes de terre et salade', 30, 'oeuf', 'française', ['oeuf'], V,
-      [eggs(), potato(600), onion(), salad(), tomato(2), oil()],
-      [['Faire fondre pommes de terre et oignon à la poêle.', 15], ['Verser les œufs battus et cuire la tortilla des deux côtés.', 10], 'Servir avec salade et tomates.']),
-    plat('Riz cantonais maison aux œufs et légumes', 20, 'oeuf', 'asiatique', ['oeuf', 'soja'], V,
-      [eggs(6), rice(), peas(), carrots(2), onion(), soy(), oil()],
-      [['Cuire le riz.', 12], ['Sauter oignon, carottes et petits pois.', 6], 'Ajouter les œufs brouillés, le riz et la sauce soja.']),
-    plat('Lentilles corail à la tomate et riz', 25, 'legumineuse', 'indienne', [], VG,
-      [coral(), canned(), carrots(2), onion(), garlic(), rice(), spice('Curry (épices mélangées)'), oil()],
-      [['Faire revenir oignon, ail et carottes avec le curry.', 5], ['Ajouter lentilles corail, tomate et eau, mijoter 15 min.', 15], 'Servir avec le riz.']),
-    plat('Couscous de légumes aux pois chiches', 35, 'legumineuse', 'maghrebine', ['gluten'], VG,
-      [chickpeas(), carrots(3), zucchini(), onion(), canned(), semolina(), spice('Cumin'), oil()],
-      [['Faire revenir l’oignon et le cumin.', 4], ['Mijoter carottes, courgettes, tomate et pois chiches 25 min.', 25], 'Servir sur la semoule.']),
-    plat('Pâtes aux lentilles et légumes', 25, 'legumineuse', 'italienne', ['gluten'], VG,
-      [lentils(), ing('Pâtes', 'epi', 250, 'g', 0.5), canned(), carrots(2), onion(), garlic(), oil()],
-      [['Cuire les lentilles 20 min.', 20], ['Préparer une sauce tomate avec oignon, ail et carottes.', 10], 'Mélanger pâtes cuites, lentilles et sauce.']),
-    plat('Tofu sauté, riz et chou', 20, 'legumineuse', 'asiatique', ['soja'], VG,
-      [tofu(), rice(), cabbage(), carrots(2), garlic(), soy(), oil()],
-      [['Cuire le riz.', 12], ['Dorer le tofu en dés.', 6], ['Sauter chou, carottes et ail puis ajouter le tofu et la sauce soja.', 6]]),
-    plat('Haricots rouges mijotés, pommes de terre et carottes', 25, 'legumineuse', 'française', [], VG,
-      [redbeans(), potato(600), carrots(3), onion(), canned(), spice('Thym'), oil()],
-      [['Faire revenir l’oignon.', 4], ['Ajouter pommes de terre, carottes, tomate et thym, cuire 20 min.', 20], 'Incorporer les haricots rouges cuits et réchauffer.']),
-    plat('Pois chiches rôtis, semoule et courgettes', 20, 'legumineuse', 'maghrebine', ['gluten'], VG,
-      [chickpeas(), zucchini(), tomato(2), semolina(), spice('Paprika'), lemon(), oil()],
-      [['Faire sauter pois chiches et courgettes au paprika.', 10], 'Gonfler la semoule.', 'Mélanger avec les tomates et le citron.']),
-    plat('Galettes de lentilles corail et salade de carottes', 30, 'legumineuse', 'healthy', ['oeuf'], V,
-      [coral(), eggs(2), ing('Pommes de terre', 'fl', 400, 'g', 0.6, true), carrots(4), onion(), lemon(), oil()],
-      [['Cuire lentilles corail et pommes de terre puis écraser.', 15], ['Lier avec les œufs et l’oignon, former des galettes et dorer.', 8], 'Servir avec les carottes râpées au citron.']),
-    plat('Poulet au curry doux, riz et petits pois', 25, 'viande', 'indienne', ['lait'], [],
-      [chicken(), rice(), peas(), onion(), canned(), yogurt(1), spice('Curry (épices mélangées)'), oil()],
-      [['Faire revenir oignon, poulet et curry.', 8], ['Ajouter la tomate et les petits pois, mijoter 10 min.', 10], 'Lier au yaourt hors du feu et servir avec le riz.']),
-    plat('Haché de bœuf aux courgettes et riz', 20, 'viande', 'française', [], [],
-      [halfBeef(), zucchini(), onion(), rice(), garlic(), spice('Herbes de Provence'), oil()],
-      [['Cuire le riz.', 12], ['Faire revenir bœuf, oignon, ail et courgettes 10 min.', 10], 'Assaisonner aux herbes et servir.']),
-    plat('Salade de pâtes au poulet et crudités', 20, 'viande', 'healthy', ['gluten', 'lait'], [],
-      [chicken(), pasta(), tomato(), ing('Concombre', 'fl', 1, 'pce', 0.95, true), salad(), yogurt(1), lemon(), oil()],
-      [['Cuire les pâtes et poêler le poulet.', 10], 'Préparer une sauce yaourt-citron.', 'Mélanger pâtes, poulet et crudités.']),
-    plat('Gratin de pâtes au jambon et épinards', 30, 'viande', 'française', ['gluten', 'lait'], [],
-      [ham(), pasta(), spinach(), ing('Lait', 'cre', 30, 'cl', 0.3), ing('Farine', 'epi', 30, 'g', 0.05), cheese(), ing('Beurre', 'cre', 20, 'g', 0.2)],
-      [['Précuire les pâtes et faire tomber les épinards.', 8], 'Préparer une béchamel légère.', ['Mélanger avec le jambon, couvrir de fromage et gratiner 15 min.', 15]]),
-    plat('Poulet à la moutarde, pommes de terre et petits pois', 30, 'viande', 'française', ['lait'], [],
-      [thighs(), potato(), peas(), onion(), ing('Moutarde', 'epi', 2, 'càs', 0.2), cream(), oil()],
-      [['Dorer le poulet et l’oignon.', 8], ['Ajouter pommes de terre, moutarde et un fond d’eau, cuire 18 min.', 18], 'Finir avec les petits pois et la crème.']),
-    plat('Dinde façon basquaise et semoule', 25, 'viande', 'française', ['gluten'], [],
-      [turkey(), ing('Poivron', 'fl', 1, 'pce', 1.1, true), canned(), onion(), semolina(), spice('Paprika'), oil()],
-      [['Faire revenir oignon et poivron.', 6], ['Ajouter la dinde, la tomate et le paprika, mijoter 12 min.', 12], 'Servir avec la semoule.']),
-    plat('Colin, purée de pommes de terre et épinards', 25, 'poisson', 'française', ['poisson', 'lait'], [],
-      [hake(), potato(800), spinach(), ing('Lait', 'cre', 10, 'cl', 0.1), lemon(), oil()],
-      [['Cuire les pommes de terre et les écraser au lait.', 18], ['Poêler le colin et faire tomber les épinards.', 8], 'Servir avec un filet de citron.']),
-    plat('Omelette aux courgettes et pommes de terre', 20, 'oeuf', 'française', ['oeuf'], V,
-      [eggs(), zucchini(), potato(500), onion(), oil()],
-      [['Faire sauter pommes de terre en petits dés et courgettes.', 12], ['Verser les œufs battus et cuire à feu doux.', 6], 'Plier l’omelette et servir.']),
-    plat('Lentilles vertes mijotées aux carottes et pommes de terre', 30, 'legumineuse', 'française', [], VG,
-      [lentils(), carrots(4), potato(400), onion(), spice('Thym'), oil()],
-      [['Faire revenir l’oignon.', 4], ['Ajouter lentilles, carottes, pommes de terre, thym et eau, cuire 25 min.', 25], 'Servir bien chaud.']),
-    plat('Pâtes au tofu, tomate et courgette', 20, 'legumineuse', 'italienne', ['gluten', 'soja'], VG,
-      [tofu(), pasta(), canned(), zucchini(1), garlic(), oil()],
-      [['Cuire les pâtes.', 10], ['Dorer le tofu émietté avec l’ail et la courgette puis ajouter la tomate.', 10], 'Mélanger aux pâtes.']),
-    plat('Pois chiches au curry, riz et épinards', 20, 'legumineuse', 'indienne', [], VG,
-      [chickpeas(), rice(), spinach(), canned(), onion(), spice('Curry (épices mélangées)'), oil()],
-      [['Cuire le riz.', 12], ['Faire revenir oignon et curry, ajouter tomate et pois chiches.', 10], 'Ajouter les épinards en fin de cuisson.']),
-    plat('Thon, semoule et carottes au cumin', 15, 'poisson', 'maghrebine', ['poisson', 'gluten'], [],
-      [tuna(), semolina(), carrots(), lemon(), spice('Cumin'), oil()],
-      ['Gonfler la semoule à l’eau bouillante.', 'Râper les carottes et les assaisonner au citron et au cumin.', 'Mélanger avec le thon émietté.']),
-    plat('Jambon, coquillettes et petits pois', 15, 'viande', 'française', ['gluten', 'lait'], [],
-      [ham(), pasta(), peas(), ing('Beurre', 'cre', 20, 'g', 0.2), cheese()],
-      [['Cuire les coquillettes.', 9], ['Réchauffer les petits pois au beurre.', 3], 'Mélanger avec le jambon en dés et le fromage râpé.']),
-    plat('Escalope de dinde, pâtes et haricots verts', 20, 'viande', 'française', ['gluten'], [],
-      [turkey(), pasta(), beans(), garlic(), spice('Herbes de Provence'), oil()],
-      [['Cuire pâtes et haricots verts.', 10], ['Poêler la dinde aux herbes.', 8], 'Faire revenir les haricots à l’ail et servir.']),
-    plat('Poulet au soja, riz et carottes', 20, 'viande', 'asiatique', ['soja'], [],
-      [chicken(), rice(), carrots(), garlic(), soy(), oil()],
-      [['Cuire le riz.', 12], ['Saisir le poulet avec l’ail et les carottes émincées.', 10], 'Déglacer à la sauce soja et servir.']),
-    plat('Chili con carne et riz', 30, 'viande', 'mexicane', [], [],
-      [ing('Bœuf haché', 'bou', 300, 'g', 4.1), ing('Haricots rouges', 'epi', 150, 'g', 0.6), canned(), onion(), rice(), spice('Cumin'), oil()],
-      [['Faire revenir bœuf et oignon.', 6], ['Ajouter tomate, haricots rouges et cumin, mijoter 20 min.', 20], 'Servir avec le riz.']),
-    plat('Tofu au curry, pommes de terre et petits pois', 25, 'legumineuse', 'indienne', ['soja'], VG,
-      [tofu(), potato(600), peas(), onion(), canned(), spice('Curry (épices mélangées)'), oil()],
-      [['Faire revenir oignon et curry.', 4], ['Cuire pommes de terre et tomate 15 min.', 15], 'Ajouter tofu doré et petits pois.']),
-    plat('Œufs à la tomate et pain de campagne', 20, 'oeuf', 'maghrebine', ['oeuf', 'gluten'], V,
-      [eggs(8), canned(), ing('Poivron', 'fl', 1, 'pce', 1.1, true), onion(), ing('Pain de campagne', 'boulang', 0.5, 'pce', 1.1, true), spice('Cumin'), oil()],
-      [['Faire revenir oignon et poivron puis ajouter tomate et cumin.', 10], ['Casser les œufs dans la sauce et couvrir 6 min.', 6], 'Servir avec le pain de campagne.']),
-    plat('Colin au paprika, semoule et petits pois', 20, 'poisson', 'française', ['poisson', 'gluten'], [],
-      [hake(), semolina(), peas(), carrots(2), spice('Paprika'), oil()],
-      [['Cuire carottes et petits pois.', 10], ['Poêler le colin au paprika.', 8], 'Servir sur la semoule.']),
-    plat('Porc sauté au chou et riz', 20, 'viande', 'asiatique', ['soja'], [],
-      [pork(), rice(), cabbage(), carrots(2), garlic(), soy(), oil()],
-      [['Cuire le riz.', 12], ['Sauter le porc en lanières avec l’ail.', 6], ['Ajouter chou, carottes et sauce soja.', 6]]),
-    plat('Haricots rouges à la mexicaine, riz et maïs', 20, 'legumineuse', 'mexicane', [], VG,
-      [redbeans(), rice(), ing('Maïs en grains (conserve nature)', 'epi', 140, 'g', 0.95), canned(), onion(), spice('Cumin'), oil()],
-      [['Cuire le riz.', 12], ['Faire revenir l’oignon, ajouter tomate, haricots, maïs et cumin.', 10], 'Servir le mélange sur le riz.']),
-    plat('Pâtes aux œufs, petits pois et parmesan', 20, 'oeuf', 'italienne', ['gluten', 'oeuf', 'lait'], V,
-      [eggs(6), pasta(), peas(), zucchini(1), ing('Parmesan', 'cre', 40, 'g', 0.8), oil()],
-      [['Cuire les pâtes avec les petits pois.', 10], ['Faire revenir la courgette.', 6], 'Hors du feu, lier avec les œufs battus et le parmesan.']),
-
-    plat('Poulet mijoté aux carottes et riz', 20, 'viande', 'française', [], [],
-      [thighs(), carrots(), onion(), rice(), spice('Thym'), oil()],
-      [['Dorer le poulet désossé en morceaux avec l’oignon.', 6], ['Ajouter carottes en rondelles, thym et un fond d’eau, cuire 12 min.', 12], 'Servir avec le riz cuit en parallèle.']),
-    plat('Semoule au poulet et courgettes', 20, 'viande', 'maghrebine', ['gluten'], [],
-      [thighs(), zucchini(), onion(), semolina(), spice('Cumin'), oil()],
-      [['Faire revenir le poulet en dés avec l’oignon et le cumin.', 8], ['Ajouter les courgettes et cuire 8 min.', 8], 'Servir sur la semoule.']),
-    plat('Pâtes au poulet et petits pois', 20, 'viande', 'italienne', ['gluten', 'lait'], [],
-      [thighs(), pasta(), peas(), onion(), cream(), oil()],
-      [['Cuire les pâtes.', 10], ['Saisir le poulet en dés avec l’oignon et les petits pois.', 10], 'Lier à la crème et mélanger aux pâtes.']),
-    plat('Poulet à la tomate et pommes de terre', 30, 'viande', 'française', [], [],
-      [thighs(), potato(), canned(), onion(), garlic(), spice('Herbes de Provence'), oil()],
-      [['Dorer le poulet avec l’oignon et l’ail.', 8], ['Ajouter pommes de terre en dés et tomate, mijoter 20 min.', 20], 'Parsemer d’herbes et servir.']),
-    plat('Poulet sauté au chou et pâtes', 20, 'viande', 'asiatique', ['gluten', 'soja'], [],
-      [thighs(), pasta(), cabbage(), carrots(2), soy(), oil()],
-      [['Cuire les pâtes.', 10], ['Sauter le poulet, le chou et les carottes.', 10], 'Ajouter les pâtes et la sauce soja.']),
-    plat('Dinde aux lardons, riz et carottes', 20, 'viande', 'française', [], [],
-      [ing('Escalopes de dinde', 'bou', 300, 'g', 3), ing('Lardons', 'bou', 100, 'g', 1.25), rice(), carrots(), onion(), oil()],
-      [['Cuire le riz et les carottes.', 12], ['Faire revenir lardons, oignon et dinde.', 10], 'Mélanger et servir.']),
-    plat('Lardons, pommes de terre et petits pois', 20, 'viande', 'française', ['oeuf'], [],
-      [bacon(), eggs(4), potato(), peas(), onion()],
-      [['Faire sauter les pommes de terre en petits dés.', 12], ['Ajouter lardons, oignon et petits pois.', 5], 'Casser les œufs dessus et laisser prendre.']),
-    plat('Jambon, riz et courgettes sautées', 20, 'viande', 'française', [], [],
-      [ham(), rice(), zucchini(), onion(), garlic(), oil()],
-      [['Cuire le riz.', 12], ['Sauter oignon, ail et courgettes.', 8], 'Ajouter le jambon en lanières et le riz.']),
-    plat('Saucisses, lentilles et pommes de terre', 30, 'viande', 'française', [], [],
-      [ing('Saucisses de Toulouse', 'bou', 2, 'pce', 2.75), ing('Lentilles vertes', 'epi', 200, 'g', 0.9, true), potato(400), carrots(), onion(), spice('Thym'), oil()],
-      [['Dorer les saucisses en tronçons avec l’oignon.', 6], ['Ajouter lentilles, pommes de terre, carottes et eau, cuire 22 min.', 22], 'Servir bien chaud.']),
-    plat('Bœuf haché aux lentilles et riz', 25, 'viande', 'française', [], [],
-      [ing('Bœuf haché', 'bou', 250, 'g', 3.4), ing('Lentilles corail', 'epi', 150, 'g', 0.6), canned(), onion(), rice(), spice('Cumin'), oil()],
-      [['Faire revenir bœuf et oignon.', 6], ['Ajouter lentilles corail, tomate, cumin et eau, mijoter 15 min.', 15], 'Servir avec le riz.']),
-    plat('Maquereau, pommes de terre et salade', 20, 'poisson', 'française', ['poisson'], [],
-      [ing('Filets de maquereau', 'epi', 3, 'boîtes', 3.6), potato(), salad(), tomato(2), ing('Moutarde', 'epi', 1, 'càc', 0.1), oil()],
-      [['Cuire les pommes de terre.', 15], 'Préparer une vinaigrette moutarde.', 'Servir avec le maquereau, la salade et les tomates.']),
-    plat('Sardines, riz et courgettes', 20, 'poisson', 'française', ['poisson'], [],
-      [sardines(), rice(), zucchini(), canned(), garlic(), oil()],
-      [['Cuire le riz.', 12], ['Faire revenir ail, courgettes et tomate.', 8], 'Ajouter les sardines et servir avec le riz.']),
-    plat('Maquereau, pâtes et tomate', 15, 'poisson', 'italienne', ['poisson', 'gluten'], [],
-      [ing('Filets de maquereau', 'epi', 3, 'boîtes', 3.6), pasta(), canned(), zucchini(1), garlic(), oil()],
-      [['Cuire les pâtes.', 10], ['Faire revenir ail et courgette puis la tomate.', 8], 'Ajouter le maquereau émietté et les pâtes.']),
-    plat('Œufs durs, pommes de terre et haricots verts', 20, 'oeuf', 'française', ['oeuf'], V,
-      [eggs(), potato(), beans(), ing('Moutarde', 'epi', 1, 'càc', 0.1), oil()],
-      [['Cuire pommes de terre, haricots verts et œufs.', 15], 'Assaisonner d’une vinaigrette moutarde.']),
-    plat('Dinde, pommes de terre et petits pois', 25, 'viande', 'française', [], [],
-      [turkey(), potato(), peas(), onion(), spice('Thym'), oil()],
-      [['Cuire les pommes de terre en dés.', 15], ['Poêler la dinde avec l’oignon et les petits pois.', 8], 'Servir ensemble.']),
-    plat('Poulet, pommes de terre et haricots verts', 25, 'viande', 'française', [], [],
-      [thighs(), potato(), beans(), garlic(), spice('Thym'), oil()],
-      [['Cuire pommes de terre et haricots verts.', 15], ['Poêler le poulet à l’ail et au thym.', 12], 'Dresser et servir.']),
-    plat('Tofu, pommes de terre et chou', 25, 'legumineuse', 'asiatique', ['soja'], VG,
-      [tofu(), potato(), cabbage(), garlic(), soy(), oil()],
-      [['Cuire les pommes de terre.', 15], ['Sauter tofu, chou et ail.', 8], 'Assaisonner à la sauce soja.']),
-
-    course('entree', 'Tomates à la vinaigrette', 8, 'none', { v: 1 }, [], VG, [tomato(2), ing('Oignon', 'fl', 0.5, 'pce', 0.2, true), oil(), lemon()], ['Couper les tomates en rondelles.', 'Assaisonner d’oignon, citron et huile.']),
-    course('entree', 'Salade de chou blanc râpé', 10, 'none', { v: 1 }, [], VG, [ing('Chou blanc', 'fl', 300, 'g', 0.6, true), carrots(1), ing('Moutarde', 'epi', 1, 'càc', 0.1), lemon(), oil()], ['Émincer finement le chou et râper la carotte.', 'Mélanger avec la vinaigrette moutarde-citron.']),
-    course('entree', 'Soupe de carottes au cumin', 20, 'none', { v: 1 }, [], VG, [carrots(4), onion(), spice('Cumin'), oil()], [['Faire revenir oignon et carottes.', 4], ['Couvrir d’eau, cuire 15 min puis mixer.', 15]]),
-    course('entree', 'Radis et concombre croquants', 8, 'none', { v: 1 }, [], VG, [ing('Radis', 'fl', 1, 'botte', 1.2, true), ing('Concombre', 'fl', 0.5, 'pce', 0.5, true), lemon(), oil()], ['Laver les radis et couper le concombre.', 'Assaisonner au citron et à l’huile.']),
-    course('entree', 'Velouté de courgettes', 20, 'none', { v: 1 }, [], VG, [zucchini(1.5), onion(), potato(150), oil()], [['Faire revenir l’oignon.', 3], ['Cuire courgettes et pomme de terre 15 min puis mixer.', 15]]),
-    course('entree', 'Salade de maïs et tomates', 8, 'none', { v: 1, c: 1 }, [], VG, [ing('Maïs en grains (conserve nature)', 'epi', 140, 'g', 0.95), tomato(2), lemon(), oil()], ['Égoutter le maïs et couper les tomates.', 'Assaisonner au citron.']),
-    course('fromage', 'Emmental et pain de campagne', 5, 'laitier', { c: 1 }, ['lait', 'gluten'], V, [ing('Emmental en bloc', 'cre', 100, 'g', 1.1), ing('Pain de campagne', 'boulang', 0.15, 'pce', 0.35, true)], ['Couper l’emmental en tranches et servir avec le pain.']),
-    course('fromage', 'Brie et baguette', 5, 'laitier', { c: 1 }, ['lait', 'gluten'], V, [ing('Brie', 'cre', 100, 'g', 1.15), ing('Baguette', 'boulang', 0.3, 'pce', 0.35)], ['Sortir le brie à l’avance et servir avec la baguette.']),
-    course('fromage', 'Fromage frais aux herbes', 5, 'laitier', {}, ['lait'], V, [ing('Fromage blanc', 'cre', 300, 'g', 1), ing('Ciboulette', 'fl', 0.25, 'botte', 0.2, true)], ['Mélanger le fromage blanc avec la ciboulette, saler et poivrer.']),
-    course('fromage', 'Comté et pomme', 5, 'laitier', {}, ['lait'], V, [ing('Comté', 'cre', 100, 'g', 2.1), ing('Pommes', 'fl', 1, 'pce', 0.35, true)], ['Servir le comté en lamelles avec la pomme en quartiers.']),
-    course('fromage', 'Brie et salade verte', 5, 'laitier', { v: 1 }, ['lait'], V, [ing('Brie', 'cre', 100, 'g', 1.15), ing('Salade', 'fl', 0.25, 'pce', 0.4, true), oil()], ['Servir le brie avec quelques feuilles de salade assaisonnées.']),
-    course('dessert', 'Salade de fruits frais' , 10, 'none', {}, [], VG, [ing('Pommes', 'fl', 2, 'pce', 0.7, true), ing('Banane', 'fl', 1, 'pce', 0.35), lemon()], ['Couper les fruits en morceaux.', 'Arroser de jus de citron.'], ['lunch', 'dinner', 'snack']),
-    course('dessert', 'Orange à la cannelle', 5, 'none', {}, [], VG, [ing('Oranges', 'fl', 2, 'pce', 0.8), spice('Cannelle')], ['Peler les oranges à vif et les couper en tranches.', 'Saupoudrer de cannelle.'], ['lunch', 'dinner', 'snack']),
-    course('dessert', 'Riz au lait maison', 30, 'laitier', {}, ['lait'], V, [ing('Riz', 'epi', 100, 'g', 0.3), ing('Lait', 'cre', 60, 'cl', 0.6), ing('Sucre', 'suc', 40, 'g', 0.05)], [['Cuire le riz dans le lait sucré à feu doux.', 25], 'Laisser tiédir avant de servir.']),
-    course('dessert', 'Banane au chocolat fondu', 8, 'none', {}, ['lait'], V, [ing('Banane', 'fl', 3, 'pce', 1.05), ing('Chocolat noir', 'suc', 40, 'g', 0.65)], ['Faire fondre le chocolat.', 'Napper les bananes en rondelles.'], ['lunch', 'dinner', 'snack']),
-    course('dessert', 'Yaourt à la pomme râpée', 5, 'laitier', {}, ['lait'], V, [yogurt(3), ing('Pommes', 'fl', 1, 'pce', 0.35, true), spice('Cannelle')], ['Râper la pomme et la mélanger au yaourt avec la cannelle.'], ['lunch', 'dinner', 'snack']),
-    course('dessert', 'Poêlée de pommes caramélisées', 12, 'none', {}, [], VG, [ing('Pommes', 'fl', 3, 'pce', 1, true), ing('Sucre', 'suc', 20, 'g', 0.03), spice('Cannelle')], [['Faire revenir les pommes en quartiers avec le sucre et la cannelle.', 10]], ['lunch', 'dinner', 'snack']),
-
-    side('breakfast', 'Tartines beurre-confiture maison et lait', 8, 'laitier', { c: 1 }, ['gluten', 'lait'], V,
-      [ing('Pain de campagne', 'boulang', 0.5, 'pce', 1.1, true), ing('Beurre', 'cre', 20, 'g', 0.2), ing('Pommes', 'fl', 1, 'pce', 0.35, true), ing('Sucre', 'suc', 15, 'g', 0.02), ing('Lait', 'cre', 60, 'cl', 0.6)],
-      [['Faire compoter la pomme râpée avec le sucre.', 5], 'Tartiner le pain beurré et servir avec un bol de lait.']),
-    side('breakfast', 'Porridge banane-cacao', 10, 'laitier', { c: 1 }, ['gluten', 'lait'], V,
-      [ing('Flocons d’avoine', 'epi', 200, 'g', 0.6), ing('Lait', 'cre', 70, 'cl', 0.7), ing('Banane', 'fl', 2, 'pce', 0.7), ing('Chocolat noir', 'suc', 20, 'g', 0.3)],
-      [['Cuire les flocons dans le lait.', 6], 'Ajouter banane et copeaux de chocolat.']),
-    side('breakfast', 'Porridge pomme-cannelle au lait d’avoine', 10, 'none', { c: 1 }, ['gluten'], VG,
-      [ing('Flocons d’avoine', 'epi', 200, 'g', 0.6), ing('Boisson d’avoine', 'epi', 70, 'cl', 1), ing('Pommes', 'fl', 2, 'pce', 0.7, true), spice('Cannelle')],
-      [['Cuire les flocons dans la boisson d’avoine.', 6], 'Ajouter la pomme râpée et la cannelle.']),
-    side('breakfast', 'Pain grillé, fromage blanc et orange', 8, 'laitier', { c: 1 }, ['gluten', 'lait'], V,
-      [ing('Pain de campagne', 'boulang', 0.5, 'pce', 1.1, true), ing('Fromage blanc', 'cre', 300, 'g', 1), ing('Oranges', 'fl', 2, 'pce', 0.8)],
-      ['Griller le pain.', 'Servir avec le fromage blanc et l’orange en quartiers.']),
-    side('breakfast', 'Tartines purée de cacahuète et banane', 6, 'legumineuse', { c: 1 }, ['gluten', 'arachide'], VG,
-      [ing('Pain de campagne', 'boulang', 0.5, 'pce', 1.1, true), ing('Purée de cacahuète', 'epi', 60, 'g', 0.6), ing('Banane', 'fl', 2, 'pce', 0.7)],
-      ['Tartiner le pain de purée de cacahuète.', 'Ajouter des rondelles de banane.']),
-    side('snack', 'Pomme et carré de chocolat', 3, 'none', {}, ['lait'], V, [ing('Pommes', 'fl', 3, 'pce', 1, true), ing('Chocolat noir', 'suc', 40, 'g', 0.65)], ['Couper les pommes en quartiers et servir avec un carré de chocolat.']),
-    side('snack', 'Pain et chocolat noir', 3, 'none', { c: 1 }, ['gluten', 'lait'], V, [ing('Pain de campagne', 'boulang', 0.25, 'pce', 0.55, true), ing('Chocolat noir', 'suc', 40, 'g', 0.65)], ['Glisser le chocolat dans le pain.']),
-    side('snack', 'Banane et purée de cacahuète', 3, 'legumineuse', {}, ['arachide'], VG, [ing('Banane', 'fl', 3, 'pce', 1.05), ing('Purée de cacahuète', 'epi', 40, 'g', 0.4)], ['Servir les bananes avec une cuillère de purée de cacahuète.']),
-    side('snack', 'Galettes d’avoine à la banane', 20, 'none', { c: 1 }, ['gluten'], VG, [ing('Flocons d’avoine', 'epi', 150, 'g', 0.45), ing('Banane', 'fl', 2, 'pce', 0.7), spice('Cannelle')], ['Écraser les bananes et mélanger aux flocons.', ['Cuire les galettes 15 min au four.', 15]]),
-  ];
-  list.push(...extra);
   hebCatalogMore(list);
   const tag = (r, a) => { if (!r.allergens.includes(a)) r.allergens = [...r.allergens, a]; };
   for (const r of list) {
     const n = r.ingredients.map((i) => i.name.toLowerCase()).join('|');
     if (/pâtes|semoule|pain|farine(?! de sarrasin)|baguette|avoine/.test(n)) tag(r, 'gluten');
-    if (/lait(?! de coco)|fromage|yaourt|beurre|crème|emmental|mozzarella|parmesan|ricotta|chèvre|camembert|comté|brie/.test(n)) tag(r, 'lait');
+    if (/lait(?! de coco)|fromage|yaourt(?! au soja)|beurre|crème|emmental|mozzarella|parmesan|ricotta|chèvre|camembert|comté|brie/.test(n)) tag(r, 'lait');
     if (/œuf|oeuf/.test(n)) tag(r, 'oeuf');
   }
   return list;
 }
 
-/* Enough homemade recipes per course for a week with no repeated dish. */
+/* Recognizable homemade dishes for every course of the week. */
 function hebCatalogMore(list) {
   const I = {
     oil: ['Huile d’olive', 'epi', 2, 'càs'], onion: ['Oignon', 'fl', 1, 'pce'], garlic: ['Ail', 'fl', 2, 'gousses'],
     lemon: ['Citron', 'fl', 0.5, 'pce'], mustard: ['Moutarde', 'epi', 1, 'càc'], soy: ['Sauce soja', 'epi', 2, 'càs'],
-    rice: ['Riz', 'epi', 250, 'g'], pasta: ['Pâtes', 'epi', 300, 'g'], potato: ['Pommes de terre', 'fl', 600, 'g'],
-    semolina: ['Semoule', 'epi', 250, 'g'], bulgur: ['Boulgour', 'epi', 250, 'g'], polenta: ['Polenta', 'epi', 200, 'g'],
-    quinoa: ['Quinoa', 'epi', 220, 'g'], noodles: ['Nouilles de riz', 'epi', 250, 'g'], bread: ['Pain de campagne', 'boulang', 0.5, 'pce'],
+    rice: ['Riz', 'epi', 220, 'g'], pasta: ['Pâtes', 'epi', 280, 'g'], potato: ['Pommes de terre', 'fl', 500, 'g'],
+    semolina: ['Semoule', 'epi', 220, 'g'], bulgur: ['Boulgour', 'epi', 250, 'g'], polenta: ['Polenta', 'epi', 200, 'g'],
+    quinoa: ['Quinoa', 'epi', 220, 'g'], noodles: ['Nouilles de riz', 'epi', 250, 'g'], bread: ['Pain de campagne', 'boulang', 0.4, 'pce'],
     baguette: ['Baguette', 'boulang', 0.5, 'pce'], oats: ['Flocons d’avoine', 'epi', 180, 'g'], flour: ['Farine', 'epi', 150, 'g'],
     buckwheat: ['Farine de sarrasin', 'epi', 150, 'g'], corn: ['Maïs en grains (conserve nature)', 'epi', 140, 'g'],
     carrot: ['Carottes', 'fl', 3, 'pce'], zucchini: ['Courgettes', 'fl', 2, 'pce'], greenbeans: ['Haricots verts', 'fl', 400, 'g'],
-    peas: ['Petits pois', 'epi', 300, 'g'], canned: ['Tomates concassées', 'epi', 400, 'g'], tomato: ['Tomates', 'fl', 3, 'pce'],
+    peas: ['Petits pois', 'epi', 300, 'g'], canned: ['Tomates concassées', 'epi', 300, 'g'], tomato: ['Tomates', 'fl', 3, 'pce'],
     lettuce: ['Salade', 'fl', 0.4, 'pce'], cabbage: ['Chou blanc', 'fl', 400, 'g'], redcabbage: ['Chou rouge', 'fl', 400, 'g'],
     spinach: ['Épinards frais', 'fl', 200, 'g'], mushroom: ['Champignons', 'fl', 300, 'g'], broccoli: ['Brocoli', 'fl', 1, 'pce'],
-    cauliflower: ['Chou-fleur', 'fl', 1, 'pce'], leek: ['Poireau', 'fl', 2, 'pce'], pepper: ['Poivron', 'fl', 1, 'pce'],
+    cauliflower: ['Chou-fleur', 'fl', 1, 'pce'], leek: ['Poireau', 'fl', 1.5, 'pce'], pepper: ['Poivron', 'fl', 1, 'pce'],
     eggplant: ['Aubergine', 'fl', 1, 'pce'], cucumber: ['Concombre', 'fl', 1, 'pce'], squash: ['Courge butternut', 'fl', 0.5, 'pce'],
     beet: ['Betteraves cuites', 'fl', 300, 'g'], radish: ['Radis', 'fl', 1, 'botte'], celery: ['Céleri-rave', 'fl', 300, 'g'],
     endive: ['Endives', 'fl', 4, 'pce'], fennel: ['Fenouil', 'fl', 1, 'pce'], turnip: ['Navets', 'fl', 400, 'g'],
@@ -488,15 +205,15 @@ function hebCatalogMore(list) {
     chicken: ['Blancs de poulet', 'bou', 400, 'g'], thighs: ['Cuisses de poulet', 'bou', 500, 'g'], turkey: ['Escalopes de dinde', 'bou', 400, 'g'],
     beef: ['Bœuf haché', 'bou', 350, 'g'], steak: ['Steaks hachés', 'bou', 4, 'pce'], ham: ['Jambon blanc', 'bou', 4, 'tr.'],
     bacon: ['Lardons', 'bou', 200, 'g'], pork: ['Côtes de porc', 'bou', 4, 'pce'], sausage: ['Saucisses de Toulouse', 'bou', 4, 'pce'],
-    veal: ['Sauté de veau', 'bou', 400, 'g'], lamb: ['Épaule d’agneau', 'bou', 400, 'g'], duck: ['Aiguillettes de canard', 'bou', 400, 'g'],
+    veal: ['Sauté de veau', 'bou', 400, 'g'], stewbeef: ['Bœuf à mijoter', 'bou', 450, 'g'], roastpork: ['Rôti de porc', 'bou', 500, 'g'], lasagna: ['Pâtes à lasagnes', 'epi', 250, 'g'], lamb: ['Épaule d’agneau', 'bou', 400, 'g'], duck: ['Aiguillettes de canard', 'bou', 400, 'g'],
     tuna: ['Thon au naturel (boîte)', 'epi', 2, 'boîtes'], hake: ['Filets de colin', 'poi', 400, 'g'], salmon: ['Pavés de saumon', 'poi', 4, 'pce'],
-    cod: ['Filets de cabillaud', 'poi', 400, 'g'], sardine: ['Sardines à l’huile', 'epi', 3, 'boîtes'], mackerel: ['Filets de maquereau', 'epi', 3, 'boîtes'],
+    cod: ['Filets de cabillaud', 'poi', 400, 'g'], sardine: ['Sardines à l’huile', 'epi', 2, 'boîtes'], mackerel: ['Filets de maquereau', 'epi', 2, 'boîtes'],
     trout: ['Filets de truite', 'poi', 400, 'g'], shrimp: ['Crevettes décortiquées', 'poi', 300, 'g'],
-    egg: ['Œufs', 'cre', 8, 'pce'], lentils: ['Lentilles vertes', 'epi', 250, 'g'], coral: ['Lentilles corail', 'epi', 250, 'g'],
+    egg: ['Œufs', 'cre', 6, 'pce'], lentils: ['Lentilles vertes', 'epi', 220, 'g'], coral: ['Lentilles corail', 'epi', 220, 'g'],
     chickpeas: ['Pois chiches', 'epi', 200, 'g'], redbeans: ['Haricots rouges', 'epi', 200, 'g'], whitebeans: ['Haricots blancs', 'epi', 200, 'g'],
     splitpeas: ['Pois cassés', 'epi', 250, 'g'], tofu: ['Tofu nature', 'epi', 400, 'g'],
-    milk: ['Lait', 'cre', 50, 'cl'], oatmilk: ['Boisson d’avoine', 'epi', 50, 'cl'], soymilk: ['Boisson de soja', 'epi', 50, 'cl'],
-    yogurt: ['Yaourt nature', 'cre', 3, 'pot'], soyyogurt: ['Yaourt au soja', 'cre', 3, 'pot'], fromageblanc: ['Fromage blanc', 'cre', 300, 'g'],
+    milk: ['Lait', 'cre', 40, 'cl'], oatmilk: ['Boisson d’avoine', 'epi', 50, 'cl'], soymilk: ['Boisson de soja', 'epi', 50, 'cl'],
+    yogurt: ['Yaourt nature', 'cre', 2, 'pot'], soyyogurt: ['Yaourt au soja', 'cre', 3, 'pot'], fromageblanc: ['Fromage blanc', 'cre', 250, 'g'],
     cream: ['Crème fraîche', 'cre', 10, 'cl'], butter: ['Beurre', 'cre', 20, 'g'], grated: ['Fromage râpé', 'cre', 60, 'g'],
     parmesan: ['Parmesan', 'cre', 40, 'g'], mozzarella: ['Mozzarella', 'cre', 125, 'g'], feta: ['Feta', 'cre', 100, 'g'],
     ricotta: ['Ricotta', 'cre', 125, 'g'], goat: ['Bûche de chèvre', 'cre', 100, 'g'], camembert: ['Camembert', 'cre', 100, 'g'],
@@ -547,363 +264,622 @@ function hebCatalogMore(list) {
   const make = (o) => {
     const ingredients = parse(o.ing);
     const allergens = allergenOf(ingredients);
-    list.push(w({ packId: T, title: o.t, slots: o.slots, course: o.course, timeMin: o.min, protein: o.p || 'none',
+    const rec = w({ packId: T, title: o.t, slots: o.slots, course: o.course, timeMin: o.min, protein: o.p || 'none',
       hasVeggies: !!o.v, hasCarbs: !!o.c, cuisines: [o.cu || 'française'], allergens, dietTags: dietOf(ingredients, allergens),
       localBias: (o.cu || 'française') === 'française', ingredients,
-      steps: o.s.split(' / ').map((x) => { const m = x.match(/^(.*)@(\d+)$/); return m ? { text: m[1], timerMin: Number(m[2]) } : { text: x }; }) }));
+      steps: o.s.split(' / ').map((x) => { const m = x.match(/^(.*)@(\d+)$/); return m ? { text: m[1], timerMin: Number(m[2]) } : { text: x }; }) });
+    if (alt) rec.hebAlt = true;
+    list.push(rec);
   };
+  let alt = false;
 
-  // Make the starch of existing mains visible in their titles.
   const rename = {
-    'Œufs brouillés aux champignons': 'Œufs brouillés aux champignons et pain de campagne',
-    'Chili sin carne aux haricots rouges': 'Chili sin carne aux haricots rouges et riz',
-    'Omelette champignons et salade verte': 'Omelette aux champignons, pommes de terre et salade',
-    'Salade lentilles tièdes au chèvre': 'Salade tiède de lentilles, pommes de terre et chèvre',
-    'Poêlée lentilles saucisses et carottes': 'Poêlée de lentilles, saucisses, pommes de terre et carottes',
-    'Soupe de lentilles vertes du Puy': 'Soupe de lentilles vertes du Puy et pain de campagne',
-    'Salade niçoise au thon naturel': 'Salade niçoise au thon et pommes de terre',
-    'Dahl de lentilles corail au lait de coco': 'Dahl de lentilles corail, épinards et riz',
-    'Curry de pois chiches épinards': 'Curry de pois chiches, épinards et riz',
-    'Cabillaud pané maison et légumes rôtis': 'Cabillaud pané maison, pommes de terre et courgettes',
-    'Bœuf bourguignon express': 'Bœuf bourguignon express et pommes de terre',
-    'Salade pois chiches, semoule et feta': 'Salade de pois chiches, semoule, concombre et feta',
-    'Saucisses, lentilles et pommes de terre': 'Saucisses, lentilles, pommes de terre et carottes',
-    'Bœuf haché aux lentilles et riz': 'Bœuf haché aux lentilles, tomate et riz',
-    'Chili con carne et riz': 'Chili con carne à la tomate et riz',
     'Quiche lorraine et salade verte': 'Quiche lorraine maison et salade verte',
-    'Hachis Parmentier et salade verte': 'Hachis Parmentier de bœuf et salade verte',
+    'Hachis Parmentier et salade verte': 'Hachis parmentier maison et salade verte',
+    'Gratin dauphinois, saucisses et haricots verts': 'Gratin dauphinois aux saucisses et haricots verts',
+    'Papillote saumon-courgette et riz': 'Saumon en papillote et riz',
+    'Filet mignon miel-moutarde, riz et haricots': 'Filet mignon à la moutarde et riz',
+    'Poulet citron-thym, riz et haricots verts': 'Poulet au citron et thym, riz et haricots verts',
+    'Cabillaud meunière, riz et haricots verts': 'Cabillaud meunière et riz',
+    'Pavé de saumon, riz et brocoli vapeur': 'Pavé de saumon au riz et brocoli',
+    'Steak haché, purée maison et haricots verts': 'Steak haché et purée maison',
+    'Lasagnes épinards-ricotta maison': 'Lasagnes aux épinards et ricotta',
+    'Poulet tikka, épinards et riz': 'Poulet tikka masala et riz',
+    'Tajine poulet-abricots à la semoule': 'Tajine de poulet aux abricots et semoule',
+    'Œufs brouillés aux champignons': 'Œufs brouillés aux champignons et pain de campagne',
+    'Chili sin carne aux haricots rouges': 'Chili sin carne et riz',
+    'Omelette champignons et salade verte': 'Omelette aux champignons et pommes de terre sautées',
+    'Salade lentilles tièdes au chèvre': 'Salade tiède de lentilles au chèvre et pommes de terre',
+    'Poêlée lentilles saucisses et carottes': 'Saucisses aux lentilles et pommes de terre',
+    'Soupe de lentilles vertes du Puy': 'Soupe de lentilles du Puy et pain de campagne',
+    'Salade niçoise au thon naturel': 'Salade niçoise au thon et pommes de terre',
+    'Dahl de lentilles corail au lait de coco': 'Dahl de lentilles corail et riz',
+    'Curry de pois chiches épinards': 'Curry de pois chiches aux épinards et riz',
+    'Cabillaud pané maison et légumes rôtis': 'Cabillaud pané maison et pommes de terre rôties',
+    'Bœuf bourguignon express': 'Bœuf bourguignon et pommes de terre',
+    'Salade pois chiches, semoule et feta': 'Taboulé de pois chiches à la feta',
   };
-  for (const r of list) if (rename[r.title]) r.title = rename[r.title];
-  const feta = list.find((r) => r.title.startsWith('Salade de pois chiches, semoule'));
+  for (const [from, to] of Object.entries(rename)) {
+    const r = list.find((x) => x.title === from);
+    if (!r) throw new Error('missing rename ' + from);
+    r.title = to;
+  }
+  const feta = list.find((r) => r.title === 'Taboulé de pois chiches à la feta');
   if (feta) { const x = feta.ingredients.find((i) => i.name === 'Fromage râpé'); if (x) x.name = 'Feta'; }
+  const lasagne = list.find((r) => r.title === 'Lasagnes aux épinards et ricotta');
+  if (lasagne) lasagne.protein = 'oeuf';
+
+  // Drop breakfasts and snacks that are not ordinary homemade ones, and mains without a protein.
+  const drop = new Set(['Yaourt quinoa et fruits frais', 'Tartines avocat-citron et tomates', 'Toast ricotta-concombre', 'Houmous maison et bâtonnets de légumes', 'Bâtonnets de légumes et dip yaourt-herbes', 'Smoothie épinards-banane-lait', 'Tartines ricotta-miel-noix', 'Yaourt nature maison-style granola d’avoine',
+    'Crêpes nature au sarrasin (blé noir)', 'Buddha bowl quinoa, pois chiches et avocat', 'Pizza margherita pâte maison', 'Tacos poulet maison (tortillas farine)', 'Croque-monsieur gratiné et salade', 'Wraps thon-crudités (galettes farine maison)', 'Wraps crudités-thon yaourt', 'Pâtes aglio e olio au persil', 'Gnocchis pomme de terre sauce tomate basilic']);
+  for (let i = list.length - 1; i >= 0; i--) if (drop.has(list[i].title)) list.splice(i, 1);
+  const renameSide = {
+    'Bol d’avoine pomme-cannelle': 'Porridge à la pomme et à la cannelle',
+    'Cookies avoine-chocolat maison': 'Cookies maison au chocolat',
+    'Banana bread maison': 'Cake à la banane',
+    'Cake citron-yaourt maison': 'Gâteau au yaourt et citron',
+    'Pain perdu brioche et fruits': 'Pain perdu maison',
+    'Omelette fromage-fines herbes': 'Omelette au fromage',
+    'Œufs cocotte aux herbes': 'Œufs cocotte et mouillettes',
+    'Concombre au yaourt-aneth': 'Concombre au yaourt',
+    'Velouté de potiron express': 'Velouté de potiron',
+    'Soupe courge-carotte au lait de coco': 'Soupe de courge et carottes',
+    'Salade verte vinaigrette maison': 'Salade verte vinaigrette',
+    'Carottes râpées vinaigrette maison': 'Carottes râpées',
+    'Betteraves vinaigrette maison': 'Betteraves vinaigrette',
+    'Tartine chèvre-miel et salade': 'Salade de chèvre chaud',
+    'Salade de tomates mozzarella basilic': 'Tomates mozzarella',
+    'Plateau fromages & pain': 'Plateau de fromages',
+    'Chèvre frais & pain grillé': 'Chèvre frais et pain grillé',
+    'Comté & noix': 'Comté et noix',
+    'Camembert & salade': 'Camembert et salade',
+    'Compote de pommes maison': 'Compote de pommes',
+    'Compote de poires maison': 'Compote de poires',
+    'Fromage blanc fruits frais et miel': 'Fromage blanc aux fruits',
+    'Bananes rôties miel-cannelle': 'Bananes rôties au miel',
+    'Pommes au four cannelle': 'Pommes au four',
+    'Yaourt nature miel-noix': 'Yaourt au miel et aux noix',
+    'Mousse chocolat yaourt maison': 'Mousse au chocolat',
+  };
+  for (const [from, to] of Object.entries(renameSide)) {
+    const r = list.find((x) => x.title === from);
+    if (!r) throw new Error('missing rename ' + from);
+    r.title = to;
+  }
+  for (const r of list) {
+    if (r.course === 'dessert') r.slots = ['lunch', 'dinner'];
+    if (r.title === 'Omelette au fromage') r.ingredients.push(...parse('bread:0.4'));
+    if (r.title === 'Omelette au fromage') { r.hasCarbs = true; r.steps.push({ text: 'Servir avec du pain de campagne.' }); }
+  }
+  for (const r of list) if (r.slots.every((s) => s === 'breakfast' || s === 'snack') && r.course == null) r.course = 'plat';
 
   const M = (t, min, p, cu, ing, s) => make({ t, min, p, cu, ing: ing + ' oil', s, slots: ['lunch', 'dinner'], course: 'plat', v: 1, c: 1 });
-  M('Poulet rôti au four, boulgour et brocoli', 35, 'viande', 'française', 'thighs bulgur broccoli lemon herbs', 'Enfourner le poulet aux herbes.@25 / Cuire le boulgour et le brocoli.@12 / Servir avec un filet de citron.');
-  M('Escalope de veau à la crème, polenta et champignons', 30, 'viande', 'italienne', 'veal polenta mushroom onion cream', 'Cuire la polenta.@10 / Faire revenir le veau, l’oignon et les champignons puis lier à la crème.@15 / Servir ensemble.');
-  M('Agneau mijoté, semoule et navets', 50, 'viande', 'maghrebine', 'lamb semolina turnip carrot:2 onion cumin', 'Dorer l’agneau avec l’oignon et le cumin.@10 / Mijoter avec navets et carottes.@35 / Servir sur la semoule.');
-  M('Aiguillettes de canard, pommes de terre et chou rouge', 30, 'viande', 'française', 'duck potato redcabbage apple:1 onion', 'Faire fondre le chou rouge avec l’oignon et la pomme.@20 / Cuire les pommes de terre.@15 / Saisir le canard.@6');
-  M('Truite au four, riz et poireaux', 25, 'poisson', 'française', 'trout rice leek lemon', 'Faire fondre les poireaux.@12 / Cuire le riz et enfourner la truite.@12 / Arroser de citron.');
-  M('Crevettes à l’ail, nouilles de riz et brocoli', 20, 'poisson', 'asiatique', 'shrimp noodles broccoli garlic soy ginger', 'Cuire les nouilles de riz.@6 / Sauter le brocoli, l’ail et le gingembre.@6 / Ajouter les crevettes et la sauce soja.@4');
-  M('Saumon au four, quinoa et épinards', 25, 'poisson', 'healthy', 'salmon quinoa spinach lemon', 'Cuire le quinoa.@15 / Enfourner le saumon.@12 / Faire tomber les épinards et servir.');
-  M('Haricots blancs à la tomate et polenta', 25, 'legumineuse', 'italienne', 'whitebeans canned polenta onion garlic herbs', 'Faire revenir oignon et ail.@4 / Mijoter les haricots blancs dans la tomate.@15 / Servir avec la polenta.');
-  M('Purée de pois cassés, boulgour et carottes', 40, 'legumineuse', 'française', 'splitpeas bulgur carrot onion thyme', 'Cuire les pois cassés avec l’oignon et le thym.@30 / Cuire le boulgour et les carottes.@12 / Servir la purée avec les légumes.');
-  M('Dinde au curry, boulgour et chou-fleur', 30, 'viande', 'indienne', 'turkey bulgur cauliflower onion curry canned:200', 'Faire revenir oignon, dinde et curry.@8 / Ajouter chou-fleur et tomate, mijoter.@15 / Servir avec le boulgour.');
-  M('Bœuf sauté au brocoli et nouilles de riz', 20, 'viande', 'asiatique', 'beef noodles broccoli garlic soy ginger', 'Cuire les nouilles.@6 / Sauter le bœuf avec ail et gingembre.@6 / Ajouter le brocoli et la sauce soja.@6');
-  M('Porc au paprika, boulgour et poireaux', 30, 'viande', 'française', 'pork bulgur leek onion paprika', 'Dorer le porc en morceaux.@8 / Faire fondre les poireaux avec le paprika.@12 / Servir avec le boulgour.');
-  M('Poulet aux champignons et polenta', 25, 'viande', 'italienne', 'chicken polenta mushroom onion cream', 'Cuire la polenta.@10 / Faire revenir poulet, oignon et champignons.@12 / Lier à la crème.');
-  M('Colin au four, boulgour et fenouil', 30, 'poisson', 'française', 'hake bulgur fennel lemon herbs', 'Émincer le fenouil et l’enfourner.@15 / Ajouter le colin.@12 / Servir avec le boulgour.');
-  M('Maquereau, boulgour et betteraves', 20, 'poisson', 'française', 'mackerel bulgur beet onion lemon', 'Cuire le boulgour.@12 / Couper betteraves et oignon. / Mélanger avec le maquereau et le citron.');
-  M('Sardines, pommes de terre et chou-fleur', 25, 'poisson', 'française', 'sardine potato cauliflower garlic parsley', 'Cuire pommes de terre et chou-fleur.@18 / Faire revenir à l’ail. / Ajouter les sardines et le persil.');
-  M('Thon, quinoa et poivrons', 20, 'poisson', 'healthy', 'tuna quinoa pepper:2 tomato:2 lemon', 'Cuire le quinoa.@15 / Faire revenir les poivrons.@8 / Mélanger avec le thon et les tomates.');
-  M('Tofu au gingembre, quinoa et brocoli', 20, 'legumineuse', 'asiatique', 'tofu quinoa broccoli ginger soy garlic', 'Cuire le quinoa.@15 / Dorer le tofu avec gingembre et ail.@8 / Ajouter le brocoli et la sauce soja.@5');
-  M('Lentilles vertes, boulgour et poireaux', 30, 'legumineuse', 'française', 'lentils bulgur:200 leek onion thyme', 'Cuire les lentilles.@20 / Faire fondre les poireaux.@12 / Mélanger avec le boulgour cuit.');
-  M('Pois chiches, polenta et épinards', 20, 'legumineuse', 'italienne', 'chickpeas polenta spinach garlic canned:200', 'Cuire la polenta.@10 / Faire revenir ail, pois chiches et tomate.@8 / Ajouter les épinards.');
-  M('Haricots blancs, pâtes et chou', 25, 'legumineuse', 'italienne', 'whitebeans pasta:250 cabbage garlic herbs', 'Cuire les pâtes.@10 / Faire revenir chou et ail.@10 / Ajouter les haricots blancs et mélanger.');
-  M('Lentilles corail, quinoa et courge', 30, 'legumineuse', 'healthy', 'coral quinoa:180 squash onion cumin', 'Faire revenir l’oignon et le cumin.@4 / Mijoter courge et lentilles corail.@20 / Servir avec le quinoa.');
-  M('Œufs cocotte, pommes de terre et poireaux', 25, 'oeuf', 'française', 'egg:6 potato leek cream', 'Cuire les pommes de terre.@15 / Faire fondre les poireaux.@10 / Cuire les œufs en cocotte sur les poireaux.@10');
-  M('Galettes de sarrasin aux œufs et champignons', 30, 'oeuf', 'française', 'buckwheat:200 egg:6 mushroom onion', 'Préparer la pâte de sarrasin. / Cuire les galettes.@12 / Garnir de champignons et d’un œuf.');
-  M('Frittata aux poivrons et pommes de terre', 25, 'oeuf', 'italienne', 'egg potato pepper:2 onion', 'Faire revenir pommes de terre, oignon et poivrons.@15 / Verser les œufs battus et cuire.@8 / Servir en parts.');
-  M('Poulet, quinoa et courgettes', 20, 'viande', 'healthy', 'chicken quinoa zucchini garlic lemon', 'Cuire le quinoa.@15 / Poêler le poulet et les courgettes à l’ail.@10 / Servir avec le citron.');
-  M('Dinde, riz et chou-fleur rôti', 30, 'viande', 'française', 'turkey rice cauliflower paprika', 'Rôtir le chou-fleur au paprika.@20 / Cuire le riz et poêler la dinde.@12 / Servir ensemble.');
-  M('Bœuf haché, polenta et poivrons', 25, 'viande', 'italienne', 'beef polenta pepper:2 onion canned:200', 'Cuire la polenta.@10 / Faire revenir bœuf, oignon et poivrons.@12 / Ajouter la tomate.');
-  M('Steak haché, boulgour et haricots verts', 20, 'viande', 'française', 'steak bulgur greenbeans garlic', 'Cuire boulgour et haricots verts.@12 / Poêler les steaks.@6 / Faire revenir les haricots à l’ail.');
-  M('Jambon, pommes de terre et endives braisées', 30, 'viande', 'française', 'ham potato endive butter', 'Braiser les endives au beurre.@20 / Cuire les pommes de terre.@15 / Servir avec le jambon.');
-  M('Lardons, boulgour et poireaux', 20, 'viande', 'française', 'bacon egg:4 bulgur leek', 'Cuire le boulgour.@12 / Faire revenir lardons et poireaux.@10 / Ajouter les œufs brouillés.');
-  M('Saucisses, polenta et chou', 30, 'viande', 'française', 'sausage polenta cabbage onion', 'Dorer les saucisses.@10 / Faire revenir chou et oignon.@12 / Servir avec la polenta.');
-  M('Poulet, nouilles de riz et poivrons', 20, 'viande', 'asiatique', 'chicken noodles pepper:2 soy garlic ginger', 'Cuire les nouilles.@6 / Sauter poulet, ail et gingembre.@8 / Ajouter poivrons et sauce soja.@5');
-  M('Dinde, semoule et chou-fleur', 20, 'viande', 'maghrebine', 'turkey semolina cauliflower cumin onion', 'Cuire le chou-fleur en petits bouquets.@10 / Poêler la dinde au cumin.@8 / Servir sur la semoule.');
-  M('Colin, polenta et courgettes', 20, 'poisson', 'italienne', 'hake polenta zucchini lemon', 'Cuire la polenta.@10 / Poêler courgettes et colin.@10 / Arroser de citron.');
-  M('Cabillaud, boulgour et poireaux', 25, 'poisson', 'française', 'cod bulgur leek lemon', 'Faire fondre les poireaux.@12 / Cuire le boulgour et le cabillaud.@12 / Servir avec le citron.');
-  M('Tofu, polenta et champignons', 20, 'legumineuse', 'italienne', 'tofu polenta mushroom garlic parsley', 'Cuire la polenta.@10 / Dorer tofu, champignons et ail.@10 / Parsemer de persil.');
-  M('Pois chiches, riz et chou-fleur au curry', 25, 'legumineuse', 'indienne', 'chickpeas rice cauliflower curry onion canned:200', 'Cuire le riz.@12 / Faire revenir oignon et curry.@4 / Mijoter chou-fleur, pois chiches et tomate.@15');
-  M('Haricots rouges, boulgour et poivrons', 20, 'legumineuse', 'mexicane', 'redbeans bulgur pepper:2 onion cumin', 'Cuire le boulgour.@12 / Faire revenir oignon et poivrons au cumin.@8 / Ajouter les haricots rouges.');
-  M('Lentilles vertes, riz et brocoli', 30, 'legumineuse', 'healthy', 'lentils rice:200 broccoli onion', 'Cuire les lentilles.@20 / Cuire le riz et le brocoli.@12 / Mélanger avec l’oignon revenu.');
-  M('Œufs, riz et brocoli', 20, 'oeuf', 'asiatique', 'egg:6 rice broccoli soy garlic', 'Cuire le riz et le brocoli.@12 / Brouiller les œufs avec l’ail.@4 / Mélanger avec la sauce soja.');
-  M('Poulet, pâtes et brocoli', 20, 'viande', 'italienne', 'chicken pasta broccoli garlic cream', 'Cuire pâtes et brocoli.@10 / Poêler le poulet à l’ail.@8 / Lier à la crème.');
-  M('Dinde, pommes de terre et poireaux', 30, 'viande', 'française', 'turkey potato leek thyme', 'Cuire les pommes de terre.@15 / Faire fondre les poireaux.@12 / Poêler la dinde au thym.@8');
-  M('Thon, pommes de terre et haricots verts', 20, 'poisson', 'française', 'tuna potato greenbeans mustard', 'Cuire pommes de terre et haricots verts.@15 / Mélanger avec le thon et une vinaigrette moutarde.');
-  M('Maquereau, riz et chou', 20, 'poisson', 'française', 'mackerel rice cabbage onion lemon', 'Cuire le riz.@12 / Faire revenir chou et oignon.@10 / Ajouter le maquereau et le citron.');
-  M('Tofu, nouilles de riz et champignons', 20, 'legumineuse', 'asiatique', 'tofu noodles mushroom soy garlic', 'Cuire les nouilles.@6 / Dorer tofu et champignons.@10 / Mélanger avec la sauce soja.');
-  M('Lentilles corail, polenta et poireaux', 25, 'legumineuse', 'française', 'coral polenta leek thyme', 'Cuire les lentilles corail.@15 / Faire fondre les poireaux.@10 / Servir avec la polenta.');
-  M('Porc, pommes de terre et poireaux', 30, 'viande', 'française', 'pork potato leek mustard', 'Cuire les pommes de terre.@15 / Faire fondre les poireaux.@12 / Poêler le porc et napper de moutarde.@10');
-  M('Bœuf, riz et chou-fleur', 25, 'viande', 'française', 'beef rice cauliflower onion paprika', 'Cuire riz et chou-fleur.@12 / Faire revenir bœuf et oignon au paprika.@10 / Servir ensemble.');
-  M('Poulet, pommes de terre et brocoli', 25, 'viande', 'française', 'thighs potato broccoli garlic herbs', 'Cuire pommes de terre et brocoli.@15 / Poêler le poulet à l’ail et aux herbes.@12 / Servir ensemble.');
 
-  M('Poulet, semoule et petits pois', 15, 'viande', 'française', 'chicken semolina peas onion', 'Poêler le poulet avec l’oignon.@8 / Ajouter les petits pois.@4 / Servir sur la semoule.');
-  M('Dinde, polenta et épinards', 20, 'viande', 'italienne', 'turkey polenta spinach garlic', 'Cuire la polenta.@10 / Poêler la dinde à l’ail.@8 / Faire tomber les épinards.');
-  M('Thon, polenta et courgettes', 15, 'poisson', 'italienne', 'tuna polenta zucchini garlic', 'Cuire la polenta.@10 / Poêler les courgettes à l’ail.@8 / Ajouter le thon.');
-  M('Maquereau, semoule et concombre', 10, 'poisson', 'française', 'mackerel semolina cucumber lemon', 'Gonfler la semoule.@5 / Mélanger avec le maquereau, le concombre et le citron.');
-  M('Sardines, pâtes et épinards', 15, 'poisson', 'italienne', 'sardine pasta spinach garlic', 'Cuire les pâtes.@10 / Faire tomber les épinards à l’ail.@4 / Ajouter les sardines.');
-  M('Jambon, semoule et carottes', 10, 'viande', 'française', 'ham semolina carrot lemon', 'Gonfler la semoule.@5 / Mélanger avec carottes râpées, jambon et citron.');
-  M('Lardons, polenta et champignons', 20, 'viande', 'italienne', 'bacon egg:4 polenta mushroom', 'Cuire la polenta.@10 / Faire revenir lardons et champignons.@8 / Ajouter les œufs.');
-  M('Bœuf haché, semoule et chou', 20, 'viande', 'française', 'beef semolina cabbage onion', 'Faire revenir bœuf et oignon.@6 / Ajouter le chou émincé.@10 / Servir sur la semoule.');
-  M('Œufs, semoule et courgettes', 15, 'oeuf', 'française', 'egg:6 semolina zucchini garlic', 'Poêler les courgettes.@8 / Ajouter les œufs brouillés.@4 / Servir avec la semoule.');
-  M('Œufs, pâtes et épinards', 15, 'oeuf', 'italienne', 'egg:6 pasta spinach garlic', 'Cuire les pâtes.@10 / Faire tomber les épinards.@4 / Lier avec les œufs.');
-  M('Pois chiches, pâtes et courgettes', 15, 'legumineuse', 'italienne', 'chickpeas pasta zucchini garlic', 'Cuire les pâtes.@10 / Poêler courgettes et pois chiches.@8 / Mélanger.');
-  M('Haricots blancs, riz et carottes', 20, 'legumineuse', 'française', 'whitebeans rice carrot onion thyme', 'Cuire le riz.@12 / Faire revenir carottes et oignon.@10 / Ajouter les haricots blancs.');
-  M('Haricots blancs, semoule et courgettes', 15, 'legumineuse', 'maghrebine', 'whitebeans semolina zucchini cumin', 'Poêler les courgettes au cumin.@8 / Ajouter les haricots blancs. / Servir sur la semoule.');
-  M('Lentilles corail, semoule et carottes', 20, 'legumineuse', 'maghrebine', 'coral semolina:200 carrot onion cumin', 'Cuire lentilles corail et carottes au cumin.@15 / Servir avec la semoule.');
-  M('Lentilles corail, pâtes et épinards', 20, 'legumineuse', 'italienne', 'coral:200 pasta:250 spinach garlic', 'Cuire lentilles corail et pâtes.@15 / Ajouter les épinards à l’ail.');
-  M('Tofu, semoule et petits pois', 15, 'legumineuse', 'healthy', 'tofu semolina peas soy', 'Dorer le tofu.@8 / Ajouter petits pois et sauce soja. / Servir avec la semoule.');
-  M('Tofu, boulgour et courgettes', 20, 'legumineuse', 'healthy', 'tofu bulgur zucchini garlic soy', 'Cuire le boulgour.@12 / Dorer tofu et courgettes.@10 / Assaisonner à la sauce soja.');
-  M('Haricots rouges, polenta et tomate', 20, 'legumineuse', 'mexicane', 'redbeans polenta canned onion cumin', 'Cuire la polenta.@10 / Mijoter haricots rouges, tomate et oignon.@12 / Servir ensemble.');
-  M('Pois chiches, boulgour et carottes', 20, 'legumineuse', 'maghrebine', 'chickpeas bulgur carrot cumin lemon', 'Cuire le boulgour.@12 / Poêler pois chiches et carottes au cumin.@10 / Arroser de citron.');
-  M('Poulet, boulgour et courgettes', 20, 'viande', 'française', 'chicken bulgur zucchini garlic herbs', 'Cuire le boulgour.@12 / Poêler poulet et courgettes.@10 / Servir ensemble.');
-  M('Dinde, riz et petits pois', 20, 'viande', 'française', 'turkey rice peas onion', 'Cuire le riz.@12 / Poêler la dinde avec l’oignon et les petits pois.@10 / Servir ensemble.');
-  M('Colin, pâtes et épinards', 20, 'poisson', 'italienne', 'hake pasta spinach garlic lemon', 'Cuire les pâtes.@10 / Poêler le colin et les épinards.@8 / Arroser de citron.');
+  // Meat
+  M('Blanquette de veau et riz', 50, 'viande', 'française', 'veal rice carrot:2 mushroom:200 onion cream', 'Faire blanchir le veau puis le mijoter avec carottes et oignon.@35 / Ajouter les champignons et lier à la crème.@10 / Servir avec le riz.');
+  M('Curry de poulet et riz', 30, 'viande', 'indienne', 'chicken rice peas onion canned curry yogurt:1', 'Faire revenir oignon, poulet et curry.@8 / Ajouter la tomate et les petits pois, mijoter.@12 / Lier au yaourt et servir avec le riz.');
+  M('Chili con carne et riz', 30, 'viande', 'mexicane', 'beef:300 redbeans:150 canned onion rice cumin', 'Faire revenir bœuf et oignon.@6 / Ajouter tomate, haricots rouges et cumin, mijoter.@20 / Servir avec le riz.');
+  M('Couscous au poulet', 35, 'viande', 'maghrebine', 'thighs semolina carrot zucchini:1 chickpeas:80 onion cumin broth', 'Faire revenir le poulet et l’oignon au cumin.@8 / Mijoter avec les légumes et le bouillon.@25 / Servir sur la semoule.');
+  M('Lasagnes maison', 50, 'viande', 'italienne', 'beef lasagna canned carrot:1 onion milk:30 flour:30 grated', 'Préparer la sauce bolognaise.@20 / Monter les lasagnes avec la béchamel. / Gratiner au four.@25');
+  M('Tomates farcies et riz', 45, 'viande', 'française', 'beef tomato:6 onion garlic parsley rice', 'Évider les tomates et les farcir de bœuf haché. / Enfourner.@30 / Servir avec le riz.');
+  M('Pot-au-feu aux pommes de terre', 60, 'viande', 'française', 'stewbeef potato carrot leek turnip:200 onion broth', 'Porter le bœuf à frémissement dans le bouillon.@10 / Ajouter les légumes et mijoter.@45 / Servir avec les pommes de terre.');
+  M('Endives au jambon gratinées et pommes de terre', 35, 'viande', 'française', 'ham endive potato:500 milk:25 flour:25 grated butter', 'Précuire les endives.@12 / Rouler dans le jambon, napper de béchamel et gratiner.@15 / Servir avec les pommes de terre.');
+  M('Carbonara aux courgettes', 20, 'viande', 'italienne', 'bacon egg:3 pasta zucchini:1 parmesan', 'Cuire les pâtes.@10 / Faire revenir lardons et courgettes.@8 / Lier hors du feu avec œufs et parmesan.');
+  M('Tartiflette et salade verte', 45, 'viande', 'française', 'bacon reblochon:200 potato:800 onion lettuce', 'Cuire les pommes de terre.@15 / Faire revenir lardons et oignon. / Couvrir de reblochon et gratiner.@20');
+  M('Choucroute garnie maison', 35, 'viande', 'française', 'sausage:2 bacon:150 cabbage:500 potato:500 onion', 'Faire fondre le chou émincé avec l’oignon.@20 / Ajouter saucisses, lardons et pommes de terre.@15 / Servir bien chaud.');
+  M('Potée au chou et saucisses', 40, 'viande', 'française', 'sausage cabbage potato:500 carrot onion thyme', 'Dorer les saucisses.@8 / Mijoter avec chou, carottes et pommes de terre.@30 / Servir dans le bouillon.');
+  M('Rôti de porc et pommes de terre aux carottes', 55, 'viande', 'française', 'roastpork potato carrot onion thyme', 'Saisir le rôti.@8 / Enfourner avec pommes de terre et carottes.@45 / Laisser reposer avant de trancher.');
+  M('Côtes de porc à la moutarde et purée', 30, 'viande', 'française', 'pork potato:700 greenbeans mustard:6 cream milk:10', 'Cuire pommes de terre et haricots verts.@18 / Poêler les côtes et napper de sauce moutarde.@10 / Écraser la purée.');
+  M('Sauté de porc aux champignons et pâtes', 30, 'viande', 'française', 'pork pasta mushroom onion cream', 'Dorer le porc en morceaux.@8 / Ajouter oignon et champignons, mijoter.@12 / Lier à la crème et servir avec les pâtes.');
+  M('Escalope de dinde à la crème et riz', 25, 'viande', 'française', 'turkey rice greenbeans onion cream', 'Cuire riz et haricots verts.@12 / Dorer la dinde avec l’oignon puis lier à la crème.@10 / Servir ensemble.');
+  M('Dinde à la normande et pommes de terre', 30, 'viande', 'française', 'turkey potato mushroom apple:1 cream', 'Dorer la dinde.@8 / Ajouter champignons, pomme et crème.@12 / Servir avec les pommes de terre.');
+  M('Poulet à la moutarde et pommes de terre', 30, 'viande', 'française', 'thighs potato peas onion mustard:6 cream', 'Dorer le poulet et l’oignon.@8 / Ajouter pommes de terre, moutarde et un fond d’eau.@18 / Finir avec petits pois et crème.');
+  M('Poulet chasseur et pâtes', 35, 'viande', 'française', 'thighs pasta mushroom canned:200 onion thyme', 'Dorer le poulet.@8 / Mijoter avec champignons, oignon et tomate.@20 / Servir avec les pâtes.');
+  M('Poulet sauté aux légumes et nouilles', 20, 'viande', 'asiatique', 'chicken noodles pepper:1 carrot:2 garlic ginger soy', 'Cuire les nouilles.@6 / Sauter le poulet avec ail et gingembre.@8 / Ajouter les légumes et la sauce soja.@5');
+  M('Riz cantonais au poulet', 20, 'viande', 'asiatique', 'chicken:300 egg:2 rice peas carrot:2 onion soy', 'Cuire le riz.@12 / Sauter poulet, oignon et légumes.@8 / Ajouter riz, œufs et sauce soja.');
+  M('Paëlla au poulet', 35, 'viande', 'méditerranéenne', 'thighs rice pepper:1 peas:200 canned:200 onion paprika', 'Dorer le poulet avec oignon et poivron.@10 / Ajouter riz, tomate, paprika et eau.@18 / Finir avec les petits pois.');
+  M('Boulettes de bœuf à la tomate et spaghetti', 30, 'viande', 'italienne', 'beef pasta canned onion garlic basil', 'Façonner les boulettes et les dorer.@8 / Mijoter dans la sauce tomate.@15 / Servir sur les spaghetti.');
+  M('Bœuf carottes et pommes de terre', 60, 'viande', 'française', 'stewbeef carrot:5 potato:500 onion thyme', 'Saisir le bœuf avec l’oignon.@10 / Mijoter avec les carottes.@35 / Ajouter les pommes de terre.@15');
+  M('Bœuf sauté au brocoli et riz', 20, 'viande', 'asiatique', 'beef rice broccoli garlic ginger soy', 'Cuire le riz.@12 / Sauter le bœuf avec ail et gingembre.@6 / Ajouter brocoli et sauce soja.@6');
+  M('Navarin d’agneau et pommes de terre', 55, 'viande', 'française', 'lamb potato:500 carrot turnip:200 peas:150 onion', 'Dorer l’agneau.@10 / Mijoter avec les légumes.@40 / Ajouter les petits pois en fin de cuisson.');
+  M('Tajine d’agneau aux légumes et semoule', 50, 'viande', 'maghrebine', 'lamb semolina zucchini:1 carrot onion cumin', 'Dorer l’agneau au cumin.@10 / Mijoter avec les légumes.@35 / Servir sur la semoule.');
+  M('Canard aux pommes et pommes de terre', 30, 'viande', 'française', 'duck potato redcabbage:300 apple:1', 'Faire fondre le chou rouge.@15 / Cuire les pommes de terre.@15 / Saisir le canard avec la pomme.@6');
+  M('Parmentier de canard', 40, 'viande', 'française', 'duck potato:800 carrot:2 onion milk:10 grated', 'Cuire les pommes de terre et les écraser.@18 / Faire revenir canard, oignon et carottes.@10 / Monter et gratiner.@15');
+  M('Osso buco de dinde et riz', 40, 'viande', 'italienne', 'turkey rice carrot:2 canned onion garlic', 'Dorer la dinde.@8 / Mijoter avec carottes, oignon et tomate.@25 / Servir avec le riz.');
+  M('Gratin de pâtes au poulet et brocoli', 30, 'viande', 'française', 'chicken pasta broccoli cream grated', 'Cuire pâtes et brocoli.@10 / Dorer le poulet.@8 / Mélanger à la crème et gratiner.@10');
+  M('Salade de pâtes au poulet', 20, 'viande', 'healthy', 'chicken pasta tomato:2 cucumber:0.5 lettuce yogurt:1 lemon', 'Cuire les pâtes et poêler le poulet.@10 / Mélanger avec les crudités et une sauce yaourt-citron.');
+  M('Poêlée paysanne aux lardons', 25, 'viande', 'française', 'bacon egg:4 potato:700 cabbage:300 onion', 'Faire sauter les pommes de terre.@15 / Ajouter lardons, oignon et chou.@8 / Finir avec les œufs.');
+  M('Escalope milanaise et spaghetti à la tomate', 25, 'viande', 'italienne', 'turkey pasta canned egg:1 flour:40 bread:0.1', 'Paner les escalopes et les dorer.@8 / Cuire les spaghetti et la sauce tomate.@10 / Servir ensemble.');
+  M('Boulettes de dinde à la tomate et semoule', 30, 'viande', 'maghrebine', 'turkey semolina canned zucchini:1 onion cumin', 'Hacher la dinde et façonner des boulettes. / Mijoter dans la tomate avec la courgette.@15 / Servir sur la semoule.');
+  M('Poulet à la provençale et riz', 30, 'viande', 'française', 'thighs rice zucchini:1 tomato:2 onion herbs', 'Dorer le poulet.@8 / Mijoter avec tomates, courgette et herbes.@18 / Servir avec le riz.');
+  M('Steak haché à la provençale et pâtes', 20, 'viande', 'française', 'steak pasta canned onion herbs', 'Cuire les pâtes.@10 / Poêler les steaks et préparer la sauce tomate.@8 / Servir ensemble.');
+  M('Porc au caramel et riz', 25, 'viande', 'asiatique', 'pork rice carrot:2 broccoli:0.5 sugar:20 soy garlic', 'Caraméliser le sucre et y saisir le porc.@10 / Ajouter sauce soja et légumes.@10 / Servir avec le riz.');
+  M('Quiche au poulet et poireaux', 45, 'viande', 'française', 'chicken:300 leek egg:3 cream:15 flour:200 butter:80', 'Préparer la pâte brisée. / Faire revenir poulet et poireaux.@10 / Garnir et cuire.@30');
+  M('Gratin de chou-fleur au jambon et pommes de terre', 40, 'viande', 'française', 'ham cauliflower potato:400 milk:30 flour:30 grated', 'Précuire chou-fleur et pommes de terre.@12 / Napper de béchamel avec le jambon et gratiner.@20');
+  M('Goulasch de dinde et boulgour', 25, 'viande', 'française', 'turkey bulgur pepper:1 onion paprika cream', 'Cuire le boulgour.@12 / Sauter la dinde avec oignon, poivron et paprika.@10 / Lier à la crème.');
+  M('Coquillettes au jambon et petits pois', 15, 'viande', 'française', 'ham pasta peas butter grated', 'Cuire les coquillettes.@9 / Réchauffer petits pois et jambon au beurre.@4 / Mélanger avec le fromage.');
+  M('Poulet aux olives et semoule', 20, 'viande', 'maghrebine', 'chicken semolina carrot:2 zucchini:1 lemon cumin olives:40', 'Poêler le poulet au cumin.@8 / Ajouter les légumes, les olives et le citron.@8 / Servir sur la semoule.');
+  M('Fondue de poireaux au porc et riz', 20, 'viande', 'française', 'pork rice leek cream', 'Cuire le riz.@12 / Saisir le porc et faire fondre les poireaux.@10 / Lier à la crème.');
+  M('Stroganoff de dinde et pâtes', 20, 'viande', 'française', 'turkey pasta mushroom onion paprika', 'Cuire les pâtes.@10 / Sauter dinde, oignon et champignons au paprika.@10 / Servir ensemble.');
+  M('Poulet tandoori et riz', 30, 'viande', 'indienne', 'thighs rice cauliflower:0.5 yogurt:2 paprika cumin', 'Mariner le poulet dans le yaourt épicé. / Cuire au four avec le chou-fleur.@20 / Servir avec le riz.');
+  M('Riz pilaf au poulet et petits pois', 25, 'viande', 'française', 'chicken rice peas onion broth', 'Faire revenir poulet et oignon.@6 / Nacrer le riz et cuire au bouillon.@15 / Ajouter les petits pois.');
+  M('Saucisses grillées et purée maison', 30, 'viande', 'française', 'sausage potato:700 cabbage:300 milk:10', 'Cuire la purée.@18 / Griller les saucisses et faire revenir le chou.@12 / Servir ensemble.');
+  M('Côtes de porc aux oignons et riz', 25, 'viande', 'française', 'pork rice greenbeans onion:2', 'Cuire riz et haricots verts.@12 / Poêler les côtes avec les oignons.@12 / Servir ensemble.');
+  M('Steak haché aux oignons et riz', 20, 'viande', 'française', 'steak rice peas onion:2', 'Cuire le riz.@12 / Poêler les steaks avec les oignons.@8 / Servir avec les petits pois.');
+  M('Poulet aux herbes et pommes de terre vapeur', 30, 'viande', 'française', 'chicken potato greenbeans cream herbs', 'Cuire pommes de terre et haricots verts à la vapeur.@18 / Poêler le poulet et napper de crème aux herbes.@10');
 
+  M('Poulet à la crème et coquillettes', 20, 'viande', 'française', 'chicken pasta peas cream onion', 'Cuire les coquillettes.@9 / Saisir le poulet avec l’oignon et lier à la crème.@10 / Servir avec les petits pois.');
+  M('Parmentier express à la poêle', 20, 'viande', 'française', 'beef potato:600 carrot:2 onion milk:10', 'Cuire les pommes de terre en petits dés.@12 / Faire revenir bœuf, oignon et carottes.@8 / Monter et dorer à la poêle.');
+  M('Kefta de bœuf et semoule', 20, 'viande', 'maghrebine', 'beef semolina zucchini:1 canned:200 onion cumin', 'Façonner les keftas au cumin et les griller.@10 / Préparer la sauce tomate-courgette.@8 / Servir sur la semoule.');
+  M('Yakitori de poulet et riz', 20, 'viande', 'asiatique', 'chicken rice broccoli:0.7 soy sugar:15 ginger', 'Cuire le riz et le brocoli.@12 / Laquer les brochettes de poulet.@10 / Servir ensemble.');
+  M('Salade de riz au jambon', 20, 'viande', 'française', 'ham rice corn tomato:2 cucumber:0.5 mustard', 'Cuire le riz.@12 / Mélanger avec jambon, maïs et crudités. / Assaisonner à la vinaigrette.');
+  M('Escalope de dinde panée et purée', 20, 'viande', 'française', 'turkey potato:700 peas egg:1 flour:40 bread:0.1 milk:10', 'Cuire les pommes de terre en dés et les écraser.@15 / Paner et dorer les escalopes.@8 / Servir avec les petits pois.');
+  M('Porc sauté à l’ananas et riz', 20, 'viande', 'asiatique', 'pork rice pepper:1 pineapple:0.25 soy onion', 'Cuire le riz.@12 / Sauter le porc avec poivron et ananas.@10 / Assaisonner à la sauce soja.');
+  M('Riz pilaf aux lardons', 20, 'viande', 'française', 'bacon rice peas onion', 'Faire revenir lardons et oignon.@4 / Nacrer le riz et cuire.@12 / Ajouter les petits pois.');
+  M('Saucisses aux pommes et purée', 20, 'viande', 'française', 'sausage potato:700 apple:1 cabbage:300 milk:10', 'Cuire la purée.@15 / Griller les saucisses avec la pomme et le chou.@12 / Servir ensemble.');
+  M('Steak haché au poivre et semoule', 15, 'viande', 'française', 'steak semolina greenbeans cream:5', 'Gonfler la semoule et cuire les haricots verts.@10 / Poêler les steaks et déglacer à la crème.@8');
+  M('Canard laqué et nouilles', 20, 'viande', 'asiatique', 'duck noodles cabbage:300 carrot:2 soy honey', 'Cuire les nouilles.@6 / Laquer le canard et sauter les légumes.@10 / Mélanger.');
+  M('Escalope de veau à la crème et riz', 20, 'viande', 'française', 'veal rice mushroom:250 cream', 'Cuire le riz.@12 / Saisir le veau et les champignons, lier à la crème.@10');
+  M('Brochettes d’agneau et semoule', 20, 'viande', 'maghrebine', 'lamb semolina zucchini:1 onion cumin', 'Saisir l’agneau en fines lamelles au cumin.@8 / Ajouter la courgette.@8 / Servir sur la semoule.');
+  M('Carbonara de dinde', 20, 'viande', 'italienne', 'turkey pasta egg:3 peas parmesan', 'Cuire les pâtes.@10 / Saisir la dinde avec les petits pois.@8 / Lier avec œufs et parmesan.');
+  M('Cocotte de poulet aux carottes et pommes de terre', 35, 'viande', 'française', 'thighs potato carrot onion thyme broth', 'Dorer le poulet.@8 / Mijoter en cocotte avec pommes de terre et carottes.@25');
+  M('Bœuf stroganoff et riz', 25, 'viande', 'française', 'beef rice mushroom onion paprika cream', 'Cuire le riz.@12 / Saisir bœuf, oignon et champignons au paprika.@10 / Lier à la crème.');
+  M('Paupiettes de jambon aux épinards et riz', 25, 'viande', 'française', 'ham spinach rice cream grated', 'Cuire le riz.@12 / Rouler les épinards dans le jambon, napper de crème et gratiner.@12');
+  M('Sauté de veau Marengo et pâtes', 35, 'viande', 'française', 'veal pasta canned mushroom:200 onion', 'Dorer le veau.@6 / Mijoter avec tomate et champignons.@25 / Servir avec les pâtes.');
+  M('Poulet coco-citron et riz', 25, 'viande', 'asiatique', 'chicken rice zucchini:1 coconut lemon ginger', 'Cuire le riz.@12 / Mijoter poulet et courgette au lait de coco.@12 / Finir au citron.');
+  M('Gratin de riz au jambon', 30, 'viande', 'française', 'ham rice canned:200 zucchini:1 grated cream', 'Cuire le riz.@12 / Mélanger avec jambon, légumes et crème. / Gratiner.@12');
+  M('Boulettes de porc à la tomate et riz', 25, 'viande', 'française', 'pork rice canned carrot:2 onion', 'Hacher le porc et façonner des boulettes. / Mijoter dans la tomate avec les carottes.@15 / Servir avec le riz.');
+  M('Curry de dinde et semoule', 20, 'viande', 'indienne', 'turkey semolina carrot:2 peas:150 onion curry', 'Faire revenir dinde, oignon et curry.@8 / Ajouter les légumes.@8 / Servir sur la semoule.');
+  M('Bœuf aux oignons et riz', 20, 'viande', 'asiatique', 'beef rice onion:3 carrot:2 soy', 'Cuire le riz.@12 / Sauter bœuf, oignons et carottes.@10 / Assaisonner à la sauce soja.');
+  M('Poulet au paprika et pommes de terre', 30, 'viande', 'française', 'thighs potato pepper:1 onion paprika', 'Dorer le poulet au paprika.@8 / Mijoter avec pommes de terre et poivron.@20');
+
+  M('Jambon sauce crème et riz', 20, 'viande', 'française', 'ham rice peas cream:8', 'Cuire le riz.@12 / Réchauffer jambon et petits pois à la crème.@6');
+  M('Gratin savoyard aux lardons', 30, 'viande', 'française', 'bacon potato:600 cabbage:250 onion milk:15 grated:40', 'Précuire les pommes de terre.@12 / Monter avec lardons, chou et lait et gratiner.@15');
+  M('Penne aux lardons et courgettes', 20, 'viande', 'française', 'bacon pasta zucchini:1 onion', 'Cuire les pâtes.@10 / Faire revenir lardons, oignon et courgette.@8');
+  M('Fricassée de poulet et semoule', 30, 'viande', 'française', 'thighs semolina carrot onion thyme', 'Dorer le poulet.@8 / Mijoter avec les carottes.@20 / Servir sur la semoule.');
+  M('Riz espagnol au jambon', 20, 'viande', 'française', 'ham rice canned onion', 'Cuire le riz.@12 / Préparer la sauce tomate au jambon.@8');
+  M('Omelette au jambon et pommes de terre', 20, 'viande', 'française', 'ham egg:4 potato:500 lettuce', 'Faire sauter les pommes de terre.@12 / Cuire l’omelette au jambon.@6');
+  M('Penne à la saucisse', 20, 'viande', 'italienne', 'sausage:3 pasta canned onion', 'Cuire les pâtes.@10 / Mijoter les saucisses dans la tomate.@12');
+  M('Ragoût de porc et pâtes', 20, 'viande', 'française', 'pork:3 pasta canned onion', 'Cuire les pâtes.@10 / Saisir le porc et mijoter dans la tomate.@10');
+  M('Dinde à la provençale et riz', 20, 'viande', 'française', 'turkey rice canned onion herbs', 'Cuire le riz.@12 / Mijoter la dinde dans la tomate.@10');
+  M('Poulet yassa et riz', 25, 'viande', 'française', 'chicken rice onion:3 carrot:2 lemon mustard', 'Cuire le riz.@12 / Mijoter poulet, oignons et carottes au citron et à la moutarde.@15');
+  M('Courgettes farcies au bœuf et riz', 30, 'viande', 'française', 'beef rice zucchini onion herbs', 'Farcir les courgettes de bœuf haché. / Enfourner.@20 / Servir avec le riz.');
+
+  // Fish
+  M('Cabillaud en papillote et riz', 25, 'poisson', 'française', 'cod rice zucchini:1 leek:1 lemon', 'Enfermer le cabillaud avec les légumes et le citron. / Enfourner.@15 / Servir avec le riz.');
+  M('Brandade de cabillaud et salade verte', 35, 'poisson', 'française', 'cod potato:600 milk:10 garlic lettuce', 'Cuire pommes de terre et cabillaud.@15 / Écraser ensemble avec lait et ail. / Gratiner et servir avec la salade.@10');
+  M('Gratin de poisson aux poireaux et pommes de terre', 35, 'poisson', 'française', 'hake leek potato:500 milk:25 flour:25 grated', 'Faire fondre les poireaux.@10 / Monter avec poisson, pommes de terre et béchamel. / Gratiner.@15');
+  M('Parmentier de poisson', 35, 'poisson', 'française', 'hake potato:800 spinach onion milk:10', 'Cuire les pommes de terre et les écraser.@18 / Faire revenir poisson, oignon et épinards.@8 / Monter et gratiner.@10');
+  M('Saumon au four et pommes de terre', 30, 'poisson', 'française', 'salmon potato greenbeans lemon', 'Cuire pommes de terre et haricots verts.@18 / Enfourner le saumon au citron.@12 / Servir ensemble.');
+  M('Pâtes au saumon et épinards', 20, 'poisson', 'italienne', 'salmon:3 pasta spinach cream', 'Cuire les pâtes.@10 / Poêler le saumon, ajouter épinards et crème.@8 / Mélanger aux pâtes.');
+  M('Risotto aux crevettes', 30, 'poisson', 'italienne', 'shrimp rice zucchini:1 peas:150 onion broth', 'Faire revenir l’oignon et nacrer le riz.@5 / Ajouter le bouillon peu à peu.@18 / Incorporer crevettes et légumes.@5');
+  M('Curry de poisson et riz', 25, 'poisson', 'indienne', 'hake rice spinach canned:200 coconut onion curry', 'Faire revenir oignon et curry.@4 / Ajouter tomate et lait de coco.@8 / Pocher le poisson avec les épinards.@8');
+  M('Colin à la provençale et riz', 25, 'poisson', 'française', 'hake rice canned zucchini:1 onion garlic herbs', 'Préparer la sauce tomate aux herbes.@10 / Pocher le colin.@8 / Servir avec le riz.');
+  M('Truite meunière et pommes de terre', 25, 'poisson', 'française', 'trout potato greenbeans butter lemon', 'Cuire pommes de terre et haricots verts.@18 / Poêler la truite au beurre.@8 / Arroser de citron.');
+  M('Pâtes au thon à la tomate', 20, 'poisson', 'italienne', 'tuna pasta canned zucchini:1 garlic', 'Cuire les pâtes.@10 / Préparer la sauce tomate aux courgettes.@8 / Ajouter le thon et mélanger.');
+  M('Salade de riz au thon', 20, 'poisson', 'française', 'tuna rice corn tomato:2 pepper:0.5 mustard', 'Cuire le riz.@12 / Mélanger avec thon, maïs, tomates et poivron. / Assaisonner à la vinaigrette.');
+  M('Gratin de pâtes au thon', 30, 'poisson', 'française', 'tuna pasta peas milk:25 flour:25 grated', 'Précuire les pâtes.@8 / Mélanger avec thon, petits pois et béchamel. / Gratiner.@15');
+  M('Colin pané maison et purée', 25, 'poisson', 'française', 'hake potato:700 carrot egg:1 flour:40 bread:0.1', 'Cuire pommes de terre et carottes.@18 / Paner et dorer le colin.@8 / Servir avec la purée.');
+  M('Maquereaux à la moutarde et pommes de terre', 20, 'poisson', 'française', 'mackerel potato lettuce tomato:2 mustard:6', 'Cuire les pommes de terre.@15 / Servir avec les maquereaux à la moutarde et la salade.');
+  M('Sardines grillées et pommes de terre', 20, 'poisson', 'française', 'sardine potato tomato:2 lettuce lemon', 'Cuire les pommes de terre.@15 / Réchauffer les sardines. / Servir avec tomates et salade.');
+  M('Nouilles sautées aux crevettes', 20, 'poisson', 'asiatique', 'shrimp noodles broccoli:0.5 carrot:2 garlic ginger soy', 'Cuire les nouilles.@6 / Sauter légumes, ail et gingembre.@6 / Ajouter crevettes et sauce soja.@4');
+  M('Quiche au saumon et épinards', 45, 'poisson', 'française', 'salmon:3 spinach egg:3 cream:15 flour:200 butter:80', 'Préparer la pâte. / Garnir de saumon, épinards et appareil. / Cuire au four.@30');
+  M('Cabillaud à la tomate et semoule', 20, 'poisson', 'maghrebine', 'cod semolina canned zucchini:1 onion cumin', 'Préparer la sauce tomate au cumin.@8 / Pocher le cabillaud.@8 / Servir sur la semoule.');
+  M('Poisson au four et pommes de terre rôties', 35, 'poisson', 'française', 'hake potato zucchini:1 pepper:1 onion herbs', 'Rôtir les légumes.@20 / Ajouter le poisson et poursuivre.@12 / Servir aussitôt.');
+  M('Riz pilaf au thon', 20, 'poisson', 'française', 'tuna rice peas carrot:2 onion', 'Faire revenir l’oignon et nacrer le riz.@4 / Cuire avec les carottes.@12 / Ajouter petits pois et thon.');
+  M('Taboulé au thon', 15, 'poisson', 'maghrebine', 'tuna semolina tomato:2 cucumber:0.5 lemon parsley', 'Gonfler la semoule.@5 / Mélanger avec thon, crudités, citron et persil.');
+  M('Colin au beurre citronné et riz', 20, 'poisson', 'française', 'hake rice greenbeans butter lemon', 'Cuire riz et haricots verts.@12 / Poêler le colin.@8 / Napper de beurre citronné.');
+  M('Saumon teriyaki et riz', 20, 'poisson', 'asiatique', 'salmon rice broccoli soy honey ginger', 'Cuire le riz et le brocoli.@12 / Laquer le saumon sauce soja-miel.@8 / Servir ensemble.');
+  M('Pâtes aux sardines et tomate', 15, 'poisson', 'italienne', 'sardine pasta canned garlic parsley', 'Cuire les pâtes.@10 / Préparer la sauce tomate à l’ail.@8 / Ajouter les sardines.');
+
+  M('Cabillaud au four et purée', 20, 'poisson', 'française', 'cod potato:700 spinach milk:10 lemon', 'Cuire la purée.@15 / Enfourner le cabillaud au citron.@12 / Servir avec les épinards.');
+  M('Saumon poêlé et semoule', 15, 'poisson', 'française', 'salmon semolina zucchini:1 lemon', 'Gonfler la semoule.@5 / Poêler saumon et courgette.@10 / Arroser de citron.');
+  M('Colin meunière et coquillettes', 20, 'poisson', 'française', 'hake pasta peas butter lemon', 'Cuire les pâtes.@10 / Poêler le colin au beurre.@8 / Servir avec les petits pois.');
+  M('Crevettes à l’ail et pâtes', 15, 'poisson', 'italienne', 'shrimp pasta zucchini:1 garlic parsley', 'Cuire les pâtes.@10 / Sauter crevettes et courgette à l’ail.@6 / Mélanger.');
+  M('Salade de pommes de terre au thon', 20, 'poisson', 'française', 'tuna potato greenbeans:250 tomato:2 mustard', 'Cuire pommes de terre et haricots verts.@15 / Mélanger avec thon, tomates et vinaigrette.');
+  M('Curry de crevettes et riz', 20, 'poisson', 'indienne', 'shrimp rice peas coconut onion curry', 'Cuire le riz.@12 / Mijoter crevettes et petits pois au curry et lait de coco.@10');
+  M('Maquereaux à la tomate et semoule', 15, 'poisson', 'française', 'mackerel semolina canned onion', 'Gonfler la semoule.@5 / Réchauffer les maquereaux dans la tomate.@8');
+  M('Riz à la tomate et sardines', 20, 'poisson', 'française', 'sardine rice canned onion garlic', 'Cuire le riz.@12 / Préparer la sauce tomate et y ajouter les sardines.@8');
+  M('Truite au four et riz', 20, 'poisson', 'française', 'trout rice carrot lemon', 'Cuire riz et carottes.@12 / Enfourner la truite au citron.@12');
+  M('Tagliatelles au cabillaud et poireaux', 20, 'poisson', 'française', 'cod pasta leek cream', 'Cuire les pâtes.@10 / Faire fondre les poireaux, ajouter cabillaud et crème.@10');
+
+  M('Spaghetti aux maquereaux', 15, 'poisson', 'française', 'mackerel pasta canned garlic', 'Cuire les pâtes.@10 / Réchauffer les maquereaux dans la tomate.@6');
+  M('Sardines à la marocaine et semoule', 15, 'poisson', 'maghrebine', 'sardine semolina carrot:2 lemon cumin', 'Gonfler la semoule.@5 / Faire revenir les carottes au cumin.@8 / Servir avec les sardines.');
+  M('Thon à la basquaise et pommes de terre', 20, 'poisson', 'française', 'tuna potato canned pepper:0.5 onion', 'Cuire les pommes de terre.@15 / Préparer la sauce basquaise au thon.@8');
+  M('Colin vapeur aux carottes et riz', 20, 'poisson', 'française', 'hake rice carrot lemon', 'Cuire riz et carottes.@12 / Poêler le colin.@8');
+  M('Maquereaux au citron et riz', 20, 'poisson', 'française', 'mackerel rice peas lemon', 'Cuire le riz.@12 / Servir avec maquereaux, petits pois et citron.');
+  M('Pasta con le sarde', 15, 'poisson', 'italienne', 'sardine pasta zucchini:1 garlic', 'Cuire les pâtes.@10 / Poêler la courgette et ajouter les sardines.@6');
+
+  // Egg
+  M('Tortilla espagnole et salade', 30, 'oeuf', 'méditerranéenne', 'egg potato onion lettuce tomato:2', 'Faire fondre pommes de terre et oignon.@15 / Verser les œufs battus et cuire des deux côtés.@10 / Servir avec la salade.');
+  M('Chakchouka et pain de campagne', 25, 'oeuf', 'maghrebine', 'egg canned pepper:1 onion bread cumin', 'Faire revenir oignon et poivron.@6 / Ajouter tomate et cumin.@10 / Casser les œufs et couvrir.@6');
+  M('Frittata aux légumes et pommes de terre', 25, 'oeuf', 'italienne', 'egg potato:500 zucchini:1 pepper:1 onion', 'Faire revenir les légumes.@12 / Verser les œufs et cuire à feu doux.@10 / Servir en parts.');
+  M('Œufs mimosa et pommes de terre', 20, 'oeuf', 'française', 'egg potato greenbeans mustard', 'Cuire œufs, pommes de terre et haricots verts.@15 / Garnir les œufs mimosa et servir.');
+  M('Galette complète de sarrasin', 30, 'oeuf', 'française', 'buckwheat:200 egg:4 mushroom grated', 'Préparer la pâte de sarrasin. / Cuire les galettes.@12 / Garnir d’œuf, champignons et fromage.');
+  M('Riz cantonais végétarien', 20, 'oeuf', 'asiatique', 'egg:5 rice peas carrot:2 onion soy', 'Cuire le riz.@12 / Sauter les légumes.@6 / Ajouter œufs, riz et sauce soja.');
+  M('Quiche aux poireaux', 45, 'oeuf', 'française', 'leek egg:4 cream:15 flour:200 butter:80 grated', 'Préparer la pâte. / Faire fondre les poireaux.@10 / Garnir et cuire.@30');
+  M('Omelette aux courgettes et pommes de terre', 20, 'oeuf', 'française', 'egg zucchini potato:500 onion', 'Faire sauter pommes de terre et courgettes.@12 / Verser les œufs et cuire.@6');
+  M('Œufs à la florentine et riz', 20, 'oeuf', 'française', 'egg spinach rice milk:20 flour:20 grated', 'Cuire le riz.@12 / Faire tomber les épinards et napper de béchamel. / Ajouter les œufs durs et gratiner.@5');
+  M('Clafoutis salé aux tomates et chèvre', 40, 'oeuf', 'française', 'tomato:4 goat egg:4 milk:20 flour:100', 'Mélanger œufs, lait et farine. / Garnir de tomates et chèvre. / Cuire au four.@30');
+  M('Gratin de macaronis aux œufs', 30, 'oeuf', 'française', 'egg:5 pasta spinach milk:25 flour:25 grated', 'Précuire pâtes et œufs.@10 / Mélanger avec épinards et béchamel. / Gratiner.@15');
+
+  M('Œufs à la provençale et pâtes', 20, 'oeuf', 'française', 'egg pasta canned onion', 'Cuire les pâtes.@10 / Pocher les œufs dans la sauce tomate.@10');
+  M('Pad thaï aux œufs', 15, 'oeuf', 'asiatique', 'egg:5 noodles carrot:2 cabbage:200 soy', 'Cuire les nouilles.@6 / Sauter légumes et œufs.@6 / Mélanger avec la sauce soja.');
+  M('Pipérade aux œufs et semoule', 20, 'oeuf', 'méditerranéenne', 'egg semolina pepper:1 onion tomato:2', 'Faire revenir les légumes.@8 / Cuire l’omelette.@8 / Servir avec la semoule.');
+  M('Œufs durs à la béchamel et pommes de terre', 20, 'oeuf', 'française', 'egg potato greenbeans milk:20 flour:20', 'Cuire œufs, pommes de terre et haricots verts.@15 / Napper les œufs de béchamel.');
+  M('Risotto printanier aux œufs', 30, 'oeuf', 'italienne', 'egg:5 rice peas zucchini:1 onion broth parmesan', 'Faire revenir l’oignon et nacrer le riz.@5 / Ajouter le bouillon peu à peu.@18 / Servir avec les œufs.');
+  M('Taboulé aux œufs durs', 15, 'oeuf', 'maghrebine', 'egg:5 semolina tomato:2 cucumber:0.5 lemon parsley', 'Cuire les œufs durs.@10 / Mélanger à la semoule et aux crudités.');
+  M('Gratin de pommes de terre aux œufs et épinards', 30, 'oeuf', 'française', 'egg:5 potato spinach milk:20 grated', 'Précuire pommes de terre et œufs.@12 / Monter avec épinards et lait, puis gratiner.@15');
+
+  // Legumes
+  M('Couscous de légumes aux pois chiches', 35, 'legumineuse', 'maghrebine', 'chickpeas semolina carrot zucchini turnip:200 onion cumin broth', 'Faire revenir l’oignon et le cumin.@4 / Mijoter légumes et pois chiches.@25 / Servir sur la semoule.');
+  M('Minestrone aux haricots blancs', 30, 'legumineuse', 'italienne', 'whitebeans pasta:200 carrot:2 zucchini:1 canned onion broth', 'Faire revenir l’oignon.@4 / Mijoter légumes et haricots.@15 / Ajouter les pâtes.@10');
+  M('Gratin de lentilles et pommes de terre', 40, 'legumineuse', 'française', 'lentils potato:500 carrot:2 onion canned:200 grated', 'Cuire lentilles et pommes de terre.@20 / Mélanger avec carottes et tomate. / Gratiner.@15');
+  M('Falafels maison et taboulé', 30, 'legumineuse', 'maghrebine', 'chickpeas semolina tomato:2 cucumber:0.5 onion cumin parsley lemon', 'Mixer pois chiches, oignon et épices, former des boulettes. / Les dorer.@10 / Servir avec le taboulé.');
+  M('Soupe de pois cassés et pain de campagne', 40, 'legumineuse', 'française', 'splitpeas carrot:2 leek:1 onion bread thyme', 'Faire revenir l’oignon.@4 / Cuire pois cassés et légumes.@30 / Mixer et servir avec le pain.');
+  M('Cassoulet végétarien aux pommes de terre', 40, 'legumineuse', 'française', 'whitebeans potato:400 carrot:2 canned onion garlic thyme', 'Faire revenir oignon et ail.@4 / Mijoter haricots blancs, légumes et tomate.@30 / Servir bien chaud.');
+  M('Pâtes à la bolognaise de lentilles', 30, 'legumineuse', 'italienne', 'lentils pasta:250 canned carrot:2 onion garlic', 'Cuire les lentilles.@20 / Préparer la sauce tomate.@10 / Mélanger aux pâtes.');
+  M('Galettes de lentilles aux pommes de terre', 30, 'legumineuse', 'healthy', 'coral egg:2 potato:400 carrot onion lemon', 'Cuire lentilles et pommes de terre.@15 / Former des galettes et dorer.@8 / Servir avec les carottes râpées.');
+  M('Tajine de légumes aux pois chiches et semoule', 35, 'legumineuse', 'maghrebine', 'chickpeas semolina squash carrot:2 onion cumin cinnamon', 'Faire revenir l’oignon aux épices.@4 / Mijoter légumes et pois chiches.@25 / Servir sur la semoule.');
+  M('Aloo gobi aux pois chiches et riz', 25, 'legumineuse', 'indienne', 'chickpeas rice:200 potato:300 cauliflower:0.7 canned:200 onion curry', 'Cuire le riz.@12 / Mijoter chou-fleur, pommes de terre, pois chiches et tomate au curry.@15 / Servir ensemble.');
+  M('Haricots blancs à la provençale et riz', 20, 'legumineuse', 'française', 'whitebeans rice canned onion garlic herbs', 'Cuire le riz.@12 / Mijoter haricots blancs et tomate.@12 / Servir ensemble.');
+  M('Taboulé libanais aux pois chiches', 15, 'legumineuse', 'maghrebine', 'chickpeas bulgur tomato:2 cucumber:0.5 lemon parsley', 'Cuire le boulgour.@12 / Mélanger avec pois chiches, crudités, citron et persil.');
+  M('Mujaddara de lentilles et riz', 30, 'legumineuse', 'française', 'lentils:200 rice:200 carrot:2 onion cumin', 'Cuire les lentilles.@20 / Préparer le riz pilaf avec oignon et carottes.@15 / Mélanger.');
+  M('Couscous minute aux pois chiches', 20, 'legumineuse', 'maghrebine', 'chickpeas semolina zucchini:1 carrot:2 lemon cumin', 'Faire revenir pois chiches et légumes au cumin.@10 / Arroser de citron et servir sur la semoule.');
+  M('Risotto aux lentilles corail', 25, 'legumineuse', 'italienne', 'coral:200 rice:200 mushroom onion broth', 'Faire revenir oignon et champignons.@5 / Cuire riz et lentilles corail au bouillon.@18');
+  M('Chili sin carne aux pommes de terre', 25, 'legumineuse', 'mexicane', 'redbeans potato canned pepper:1 onion cumin', 'Cuire les pommes de terre.@15 / Mijoter haricots, poivron et tomate.@15');
+  M('Khichdi de lentilles corail et riz', 20, 'legumineuse', 'française', 'coral rice:200 carrot:2 onion cumin', 'Faire revenir oignon et carottes.@4 / Cuire lentilles et riz.@15');
+  M('Pois chiches à la provençale et pâtes', 20, 'legumineuse', 'française', 'chickpeas pasta canned onion herbs', 'Cuire les pâtes.@10 / Mijoter pois chiches et tomate aux herbes.@10');
+  M('Gratin de haricots blancs et pommes de terre', 30, 'legumineuse', 'française', 'whitebeans potato:500 canned onion garlic', 'Précuire les pommes de terre.@12 / Monter avec haricots et tomate et gratiner.@15');
+  M('Wok de pois chiches et nouilles', 15, 'legumineuse', 'asiatique', 'chickpeas noodles broccoli:0.7 carrot:2 soy ginger', 'Cuire les nouilles.@6 / Sauter pois chiches et légumes.@8 / Mélanger.');
+  M('Boulgour pilaf aux haricots rouges', 20, 'legumineuse', 'française', 'redbeans bulgur zucchini:1 onion cumin', 'Faire revenir oignon et courgette.@5 / Cuire le boulgour avec les haricots.@12');
+  M('Polenta crémeuse aux lentilles', 30, 'legumineuse', 'italienne', 'lentils polenta canned onion', 'Cuire les lentilles.@20 / Préparer la polenta et la sauce tomate.@8');
+  M('Salade de quinoa aux pois chiches', 20, 'legumineuse', 'healthy', 'chickpeas quinoa zucchini:1 carrot:2 lemon', 'Cuire le quinoa.@15 / Faire revenir les légumes.@8 / Mélanger avec les pois chiches.');
+  M('Curry de haricots blancs et riz', 20, 'legumineuse', 'indienne', 'whitebeans rice spinach coconut onion curry', 'Cuire le riz.@12 / Mijoter haricots et épinards au curry.@10');
+  M('Ragoût de lentilles aux pommes de terre', 30, 'legumineuse', 'française', 'lentils potato:500 carrot onion thyme', 'Faire revenir l’oignon.@4 / Mijoter lentilles, pommes de terre et carottes.@25');
+  M('Penne à la mexicaine', 20, 'legumineuse', 'italienne', 'redbeans pasta canned pepper:1 cumin', 'Cuire les penne.@10 / Mijoter haricots, poivron et tomate au cumin.@10');
+  M('Couscous aux lentilles corail', 20, 'legumineuse', 'maghrebine', 'coral semolina carrot:2 zucchini:1 onion cumin', 'Mijoter lentilles corail et légumes au cumin.@15 / Servir sur la semoule.');
+  M('Falafels et riz pilaf', 20, 'legumineuse', 'healthy', 'chickpeas rice carrot onion cumin flour:30', 'Cuire le riz.@12 / Former des galettes de pois chiches et dorer.@8 / Servir avec les carottes.');
+  M('Pasta e fagioli', 20, 'legumineuse', 'italienne', 'whitebeans pasta canned spinach garlic', 'Cuire les pâtes.@10 / Mijoter haricots, tomate et épinards.@10');
+  M('Purée de pois cassés et pommes de terre', 35, 'legumineuse', 'française', 'splitpeas potato:400 carrot onion thyme', 'Faire revenir l’oignon.@4 / Mijoter pois cassés et légumes.@30');
+  M('Arroz con frijoles', 20, 'legumineuse', 'mexicane', 'redbeans rice pepper:1 corn onion cumin', 'Cuire le riz.@12 / Sauter haricots et légumes au cumin.@8');
+  M('Tajine express de haricots blancs et semoule', 20, 'legumineuse', 'maghrebine', 'whitebeans semolina zucchini:1 carrot:2 cumin', 'Faire revenir légumes et haricots au cumin.@12 / Servir sur la semoule.');
+  M('Pilaf de boulgour aux lentilles corail', 20, 'legumineuse', 'healthy', 'coral bulgur spinach onion cumin', 'Faire revenir l’oignon.@4 / Cuire boulgour et lentilles.@12 / Ajouter les épinards.');
+  alt = true;
+  M('Poulet rôti au quinoa', 25, 'viande', 'healthy', 'chicken quinoa zucchini:1 carrot:2 herbs', 'Cuire le quinoa.@15 / Rôtir le poulet avec les légumes.@15');
+  M('Polenta à la bolognaise', 20, 'viande', 'italienne', 'beef polenta canned onion', 'Cuire la polenta.@8 / Mijoter le bœuf dans la tomate.@10');
+  M('Fricassée de dinde et quinoa', 20, 'viande', 'healthy', 'turkey quinoa mushroom onion', 'Cuire le quinoa.@15 / Sauter dinde et champignons.@10');
+  M('Polenta gratinée au jambon', 25, 'viande', 'italienne', 'ham polenta spinach grated', 'Cuire la polenta.@8 / Garnir de jambon et d’épinards et gratiner.@12');
+  M('Sauté de porc au paprika et quinoa', 20, 'viande', 'healthy', 'pork quinoa carrot:2 onion paprika', 'Cuire le quinoa.@15 / Sauter porc et carottes au paprika.@10');
+  M('Colin meunière et polenta', 20, 'poisson', 'italienne', 'hake polenta zucchini:1 lemon', 'Cuire la polenta.@8 / Poêler colin et courgette.@8');
+  M('Salade de quinoa au thon', 20, 'poisson', 'healthy', 'tuna quinoa tomato:2 cucumber:0.5 lemon', 'Cuire le quinoa.@15 / Mélanger avec thon et crudités.');
+  M('Galette de sarrasin aux sardines', 20, 'poisson', 'française', 'sardine buckwheat:200 tomato:2 lettuce', 'Cuire les galettes.@12 / Garnir de sardines et tomates.');
+  M('Cabillaud au citron et quinoa', 20, 'poisson', 'healthy', 'cod quinoa peas carrot:2 lemon', 'Cuire le quinoa.@15 / Poêler cabillaud et légumes.@8');
+  M('Polenta aux maquereaux', 15, 'poisson', 'italienne', 'mackerel polenta canned', 'Cuire la polenta.@8 / Réchauffer les maquereaux dans la tomate.@6');
+  M('Polenta aux œufs brouillés', 15, 'oeuf', 'italienne', 'egg polenta spinach', 'Cuire la polenta.@8 / Brouiller les œufs avec les épinards.@5');
+  M('Salade de quinoa aux œufs', 20, 'oeuf', 'healthy', 'egg quinoa tomato:2 cucumber:0.5 lemon', 'Cuire quinoa et œufs.@15 / Mélanger avec les crudités.');
+  M('Polenta à la provençale aux pois chiches', 20, 'legumineuse', 'italienne', 'chickpeas polenta canned onion', 'Cuire la polenta.@8 / Mijoter pois chiches et tomate.@10');
+  M('Pilaf de quinoa aux lentilles corail', 20, 'legumineuse', 'healthy', 'coral quinoa carrot:2 onion cumin', 'Cuire quinoa et lentilles.@15 / Ajouter les carottes.');
+  M('Galette de sarrasin aux lentilles', 30, 'legumineuse', 'française', 'lentils buckwheat:200 mushroom onion', 'Cuire les lentilles.@20 / Cuire les galettes et garnir.@10');
+  M('Pilaf de boulgour au poulet', 20, 'viande', 'healthy', 'chicken bulgur zucchini:1 onion', 'Cuire le boulgour.@12 / Sauter poulet et courgette.@10');
+  M('Boulgour à la bolognaise', 20, 'viande', 'française', 'beef bulgur canned onion', 'Cuire le boulgour.@12 / Mijoter le bœuf dans la tomate.@10');
+  M('Colin poêlé et boulgour', 20, 'poisson', 'française', 'hake bulgur peas lemon', 'Cuire le boulgour.@12 / Poêler le colin.@8');
+  M('Taboulé de boulgour au thon', 20, 'poisson', 'healthy', 'tuna bulgur zucchini:1 tomato:2', 'Cuire le boulgour.@12 / Mélanger avec thon et légumes.');
+  M('Boulgour pilaf aux sardines', 15, 'poisson', 'française', 'sardine bulgur carrot:2 lemon', 'Cuire le boulgour.@12 / Servir avec sardines et carottes.');
+  M('Omelette aux courgettes et boulgour', 20, 'oeuf', 'française', 'egg bulgur zucchini:1 onion', 'Cuire le boulgour.@12 / Préparer l’omelette.@8');
+  M('Boulgour façon risotto au jambon', 15, 'viande', 'française', 'ham bulgur peas onion', 'Cuire le boulgour.@12 / Ajouter jambon et petits pois.');
+  M('Pad thaï au tofu', 20, 'legumineuse', 'asiatique', 'tofu noodles carrot:2 cabbage:200 garlic ginger soy lemon', 'Cuire les nouilles.@6 / Dorer le tofu.@6 / Sauter les légumes et ajouter la sauce soja.@6');
+  M('Curry de tofu et riz', 25, 'legumineuse', 'indienne', 'tofu rice peas spinach:100 onion curry coconut', 'Cuire le riz.@12 / Faire revenir oignon et curry.@4 / Mijoter tofu et légumes au lait de coco.@10');
+  M('Tofu teriyaki et riz', 20, 'legumineuse', 'asiatique', 'tofu rice broccoli:0.7 carrot:2 ginger soy sugar:15', 'Cuire le riz.@12 / Laquer le tofu au soja et au gingembre.@10 / Ajouter les légumes.');
+  M('Spaghetti à la bolognaise de tofu', 20, 'legumineuse', 'italienne', 'tofu pasta canned zucchini:1 garlic', 'Cuire les pâtes.@10 / Dorer le tofu émietté et ajouter la tomate.@10 / Mélanger.');
+
+  alt = false;
   const En = (t, min, ing, s, p = 'none') => make({ t, min, p, ing, s, slots: ['lunch', 'dinner'], course: 'entree', v: 1 });
-  En('Céleri rémoulade maison', 10, 'celery mustard lemon oil', 'Râper le céleri. / Mélanger avec moutarde, citron et huile.');
-  En('Salade d’endives aux pommes', 8, 'endive:3 apple:1 lemon oil', 'Émincer les endives et la pomme. / Assaisonner au citron.');
-  En('Fenouil cru au citron', 8, 'fennel lemon oil', 'Émincer finement le fenouil. / Assaisonner au citron et à l’huile.');
-  En('Salade de chou rouge aux raisins secs', 10, 'redcabbage:250 raisins:20 lemon oil', 'Émincer le chou rouge. / Mélanger avec les raisins secs et le citron.');
+  En('Céleri rémoulade', 10, 'celery mustard lemon oil', 'Râper le céleri. / Mélanger avec moutarde, citron et huile.');
+  En('Salade d’endives aux pommes', 8, 'endive:3 apple:1 lemon oil', 'Émincer endives et pomme. / Assaisonner au citron.');
   En('Poireaux vinaigrette', 20, 'leek mustard oil', 'Cuire les poireaux.@15 / Servir tièdes avec la vinaigrette.');
   En('Champignons à la grecque', 20, 'mushroom:250 canned:200 onion coriander', 'Faire revenir l’oignon.@4 / Mijoter champignons et tomate.@15 / Servir froid.');
   En('Velouté de brocoli', 20, 'broccoli onion potato:100 oil', 'Faire revenir l’oignon.@3 / Cuire brocoli et pomme de terre puis mixer.@15');
   En('Velouté de chou-fleur', 20, 'cauliflower:0.5 onion potato:100 oil', 'Faire revenir l’oignon.@3 / Cuire chou-fleur et pomme de terre puis mixer.@15');
-  En('Soupe de poireaux et pommes de terre', 20, 'leek potato:150 oil', 'Couper poireaux et pommes de terre. / Cuire dans l’eau puis mixer.@15');
-  En('Avocat au citron', 5, 'avocado lemon oil', 'Couper l’avocat en tranches. / Assaisonner au citron.');
-  En('Tomates cerises au basilic', 5, 'cherry basil oil', 'Couper les tomates cerises. / Mélanger avec le basilic et l’huile.');
-  En('Courgettes râpées au citron', 8, 'zucchini:1 lemon oil', 'Râper la courgette. / Assaisonner au citron.');
-  En('Poivrons marinés à l’ail', 20, 'pepper:2 garlic oil', 'Griller les poivrons.@15 / Mariner avec l’ail et l’huile.');
-  En('Caviar d’aubergine maison', 30, 'eggplant garlic lemon cumin oil', 'Rôtir l’aubergine.@25 / Écraser la chair avec ail, citron et cumin.');
-  En('Haricots verts à l’oignon', 15, 'greenbeans:250 onion:0.5 mustard oil', 'Cuire les haricots verts.@10 / Assaisonner avec l’oignon et la moutarde.');
-  En('Salade de petits pois au citron', 10, 'peas:200 lemon oil', 'Réchauffer les petits pois.@3 / Assaisonner au citron.');
-  En('Gaspacho de tomates', 10, 'tomato:4 cucumber:0.5 pepper:0.5 garlic oil', 'Mixer tous les légumes. / Servir bien frais.');
-  En('Soupe de navets', 20, 'turnip:300 potato:100 onion oil', 'Faire revenir l’oignon.@3 / Cuire navets et pomme de terre puis mixer.@15');
-  En('Œufs mimosa', 15, 'egg:4 mustard lettuce:0.2 oil', 'Cuire les œufs durs.@10 / Écraser les jaunes avec la moutarde et garnir les blancs.', 'oeuf');
-  En('Salade de concombre et radis au yaourt', 8, 'cucumber:0.5 radish:0.5 yogurt:1 chives', 'Couper concombre et radis. / Mélanger au yaourt et à la ciboulette.', 'laitier');
-  En('Betteraves et pommes', 8, 'beet:250 apple:1 lemon oil', 'Couper betteraves et pomme en dés. / Assaisonner au citron.');
-  En('Carottes au cumin et orange', 8, 'carrot:3 orange:1 cumin oil', 'Râper les carottes. / Assaisonner au jus d’orange et au cumin.');
-  En('Velouté de petits pois', 15, 'peas:300 onion potato:100 oil', 'Faire revenir l’oignon.@3 / Cuire petits pois et pomme de terre puis mixer.@10');
-  En('Salade de lentilles vertes', 25, 'lentils:120 onion:0.5 mustard oil parsley', 'Cuire les lentilles.@20 / Assaisonner avec oignon, moutarde et persil.', 'legumineuse');
-  En('Houmous et bâtonnets de carotte', 10, 'chickpeas:100 tahini:1 lemon carrot:2 oil', 'Mixer pois chiches, tahin et citron. / Servir avec les carottes.', 'legumineuse');
-  En('Soupe de tomates maison', 20, 'canned onion garlic basil oil', 'Faire revenir oignon et ail.@4 / Mijoter la tomate puis mixer.@12');
-  En('Endives et noix', 8, 'endive:3 walnuts:20 mustard oil', 'Émincer les endives. / Ajouter les noix et la vinaigrette.');
-  En('Salade de chou-fleur cru', 10, 'cauliflower:0.5 lemon parsley oil', 'Râper le chou-fleur. / Assaisonner au citron et au persil.');
+  En('Soupe poireaux-pommes de terre', 20, 'leek potato:150 oil', 'Couper poireaux et pommes de terre. / Cuire dans l’eau puis mixer.@15');
+  En('Avocat vinaigrette', 5, 'avocado lemon oil mustard', 'Couper l’avocat. / Assaisonner de vinaigrette.');
+  En('Velouté de courgettes', 20, 'zucchini:1.5 onion potato:150 oil', 'Faire revenir l’oignon.@3 / Cuire courgettes et pomme de terre puis mixer.@15');
+  En('Poivrons marinés', 20, 'pepper:2 garlic oil', 'Griller les poivrons.@15 / Mariner avec ail et huile.');
+  En('Caviar d’aubergine', 30, 'eggplant garlic lemon cumin oil', 'Rôtir l’aubergine.@25 / Écraser la chair avec ail, citron et cumin.');
+  En('Haricots verts vinaigrette', 15, 'greenbeans:250 onion:0.5 mustard oil', 'Cuire les haricots verts.@10 / Assaisonner à la vinaigrette.');
+  En('Gaspacho', 10, 'tomato:4 cucumber:0.5 pepper:0.5 garlic oil', 'Mixer tous les légumes. / Servir bien frais.');
+  En('Œufs durs mayonnaise maison', 15, 'egg:5 mustard lettuce:0.2 oil', 'Cuire quatre œufs durs.@10 / Monter une mayonnaise avec le dernier jaune, la moutarde et l’huile.', 'oeuf');
+  En('Salade de tomates', 5, 'tomato:3 onion:0.5 oil', 'Couper les tomates en rondelles. / Assaisonner d’oignon et d’huile.');
+  En('Salade de chou blanc', 10, 'cabbage:250 carrot:1 mustard lemon oil', 'Émincer le chou et râper la carotte. / Assaisonner à la vinaigrette.');
+  En('Soupe de carottes au cumin', 20, 'carrot:4 onion cumin oil', 'Faire revenir l’oignon.@3 / Cuire les carottes puis mixer.@15');
+  En('Radis au beurre', 5, 'radish butter', 'Laver les radis et servir avec le beurre.');
+  En('Salade de maïs', 5, 'corn tomato:1 lemon oil', 'Égoutter le maïs et mélanger avec la tomate et le citron.');
+  En('Velouté de petits pois', 15, 'peas onion potato:100 oil', 'Faire revenir l’oignon.@3 / Cuire petits pois et pomme de terre puis mixer.@10');
+  En('Soupe de tomates', 20, 'canned onion garlic basil oil', 'Faire revenir oignon et ail.@4 / Mijoter la tomate puis mixer.@12');
+  En('Salade de fenouil', 8, 'fennel lemon oil', 'Émincer le fenouil. / Assaisonner au citron.');
+  En('Salade de chou rouge', 10, 'redcabbage:250 apple:1 lemon oil', 'Émincer chou rouge et pomme. / Assaisonner au citron.');
+  En('Soupe à l’oignon', 25, 'onion:3 broth thyme butter', 'Faire fondre les oignons.@10 / Ajouter le bouillon et cuire.@12');
+  En('Salade de concombre', 5, 'cucumber:0.75 lemon oil', 'Couper le concombre et assaisonner au citron.');
+  En('Velouté de champignons', 20, 'mushroom onion potato:100 oil', 'Faire revenir oignon et champignons.@5 / Cuire puis mixer.@12');
+  En('Salade piémontaise', 20, 'potato:250 tomato:1 egg:2 mustard oil', 'Cuire pommes de terre et œufs.@15 / Mélanger avec la tomate et la vinaigrette.', 'oeuf');
+  En('Soupe de légumes', 25, 'carrot:2 leek:1 potato:100 turnip:100 onion oil', 'Couper les légumes. / Cuire dans l’eau puis mixer.@20');
+  En('Tomates cerises au basilic', 5, 'cherry basil oil', 'Couper les tomates et mélanger au basilic.');
+  En('Salade de betteraves et pommes', 8, 'beet:250 apple:1 lemon oil', 'Couper betteraves et pomme. / Assaisonner au citron.');
+  En('Velouté de navets', 20, 'turnip:300 potato:100 onion oil', 'Faire revenir l’oignon.@3 / Cuire navets et pomme de terre puis mixer.@15');
 
-  const Fr = (t, ing, s = 'Couper le fromage et servir avec l’accompagnement.') => make({ t, min: 5, p: 'laitier', ing, s, slots: ['lunch', 'dinner'], course: 'fromage', c: /bread|baguette/.test(ing), v: /lettuce|cucumber|cherry|radish|carrot/.test(ing) });
-  Fr('Tomme de Savoie et raisin', 'tomme grapes:150');
+  En('Carottes glacées', 15, 'carrot:3 sugar:5 oil', 'Cuire les carottes en rondelles et les glacer.@12');
+  En('Salade de navets aux herbes', 20, 'turnip:300 parsley mustard oil', 'Cuire les navets.@15 / Assaisonner avec moutarde et persil.');
+  En('Soupe au chou', 20, 'cabbage:200 carrot:2 onion oil', 'Faire revenir l’oignon.@3 / Cuire chou et carottes.@15');
+  En('Betteraves au cumin', 5, 'beet:250 cumin lemon oil', 'Couper les betteraves et assaisonner au cumin et au citron.');
+  En('Courgettes poêlées à l’ail', 12, 'zucchini:1 garlic oil', 'Poêler les courgettes à l’ail.@8');
+  En('Jardinière de petits pois et carottes', 12, 'peas:150 carrot:2 oil', 'Cuire carottes et petits pois.@10 / Servir tiède.');
+  En('Velouté de carottes et lentilles corail', 20, 'carrot:3 coral:60 onion oil', 'Cuire carottes, lentilles corail et oignon puis mixer.@15', 'legumineuse');
+  En('Salade de concombre et maïs', 5, 'corn:100 cucumber:0.5 lemon oil', 'Mélanger maïs et concombre avec le citron.');
+  En('Salade verte au maïs', 5, 'lettuce:0.3 corn:80 mustard oil', 'Mélanger salade et maïs avec la vinaigrette.');
+  En('Soupe de courgettes et carottes', 20, 'zucchini:1 carrot:2 onion oil', 'Faire revenir l’oignon.@3 / Cuire courgette et carottes puis mixer.@15');
+
+  const Fr = (t, ing) => make({ t, min: 5, p: 'laitier', ing, s: 'Sortir le fromage à l’avance et le servir avec l’accompagnement.', slots: ['lunch', 'dinner'], course: 'fromage', c: /bread|baguette/.test(ing), v: /lettuce|cucumber|cherry|radish|carrot|tomato/.test(ing) });
+  Fr('Tomme de Savoie et baguette', 'tomme baguette:0.25');
   Fr('Mimolette et pomme', 'mimolette apple:1');
-  Fr('Cantal et noix', 'cantal walnuts:20');
-  Fr('Saint-Nectaire et pain de campagne', 'saintnectaire bread:0.15');
-  Fr('Reblochon et salade', 'reblochon lettuce:0.25 oil');
+  Fr('Cantal et pain de campagne', 'cantal bread:0.15');
+  Fr('Saint-Nectaire et salade', 'saintnectaire lettuce:0.25 oil');
+  Fr('Reblochon et baguette', 'reblochon baguette:0.25');
   Fr('Bleu d’Auvergne et poire', 'bleu pear:1');
   Fr('Roquefort et noix', 'roquefort walnuts:20');
-  Fr('Munster au cumin et pain', 'munster cumin bread:0.15');
-  Fr('Morbier et baguette', 'morbier baguette:0.3');
+  Fr('Munster au cumin', 'munster cumin bread:0.15');
+  Fr('Morbier et baguette', 'morbier baguette:0.25');
+  Fr('Emmental et pain de campagne', 'emmental bread:0.15');
+  Fr('Brie et baguette', 'brie baguette:0.25');
+  Fr('Fromage frais aux herbes', 'fromageblanc chives');
   Fr('Feta aux herbes et concombre', 'feta herbs cucumber:0.5 oil');
-  Fr('Mozzarella, tomates cerises et basilic', 'mozzarella cherry:150 basil oil');
-  Fr('Chèvre, miel et pomme', 'goat honey apple:1');
-  Fr('Camembert et pomme', 'camembert apple:1');
-  Fr('Comté et raisin', 'comte grapes:150');
-  Fr('Emmental et poire', 'emmental pear:1');
-  Fr('Brie et raisin', 'brie grapes:150');
+  Fr('Mozzarella et tomates cerises', 'mozzarella cherry:150 basil oil');
   Fr('Ricotta aux herbes et radis', 'ricotta chives radish:0.5 oil');
-  Fr('Copeaux de parmesan et poire', 'parmesan:60 pear:1');
-  Fr('Tomme, noix et pain', 'tomme walnuts:20 bread:0.15');
-  Fr('Cantal et baguette', 'cantal baguette:0.3');
+  Fr('Parmesan et poire', 'parmesan:60 pear:1');
+
+  Fr('Tomme de Savoie et poire', 'tomme pear:1');
+  Fr('Cantal et pomme', 'cantal apple:1');
+  Fr('Reblochon et raisin', 'reblochon grapes:150');
+  Fr('Munster et pomme', 'munster apple:1');
+  Fr('Morbier et poire', 'morbier pear:1');
+  Fr('Emmental et pomme', 'emmental apple:1');
+  Fr('Brie et raisin', 'brie grapes:150');
+  Fr('Saint-Nectaire et pomme', 'saintnectaire apple:1');
+  Fr('Chèvre et pomme', 'goat apple:1');
+  Fr('Camembert et poire', 'camembert pear:1');
+  Fr('Comté et raisin', 'comte grapes:150');
   Fr('Mimolette et raisin', 'mimolette grapes:150');
-  Fr('Fromage blanc au cumin et carottes', 'fromageblanc cumin carrot:1');
+  Fr('Emmental et salade', 'emmental lettuce:0.25 oil');
+  Fr('Brie et salade', 'brie lettuce:0.25 oil');
+  Fr('Camembert et baguette', 'camembert baguette:0.25');
+  Fr('Comté et pain de campagne', 'comte bread:0.15');
+  Fr('Chèvre et salade', 'goat lettuce:0.25 oil');
+  Fr('Feta et tomate', 'feta tomato:1 oil');
+  Fr('Mozzarella et salade', 'mozzarella lettuce:0.25 oil');
+  Fr('Fromage frais et radis', 'fromageblanc radish:0.5');
+  Fr('Ricotta au citron et concombre', 'ricotta lemon cucumber:0.5');
+  Fr('Bleu d’Auvergne et noix', 'bleu walnuts:20');
+  Fr('Cantal et baguette', 'cantal baguette:0.25');
+  Fr('Mimolette et pain de campagne', 'mimolette bread:0.15');
+  Fr('Tomme de Savoie et salade', 'tomme lettuce:0.25 oil');
+  Fr('Emmental et baguette', 'emmental baguette:0.25');
+  Fr('Brie et pain de campagne', 'brie bread:0.15');
+  Fr('Feta et salade', 'feta lettuce:0.25 oil');
+  Fr('Camembert et pomme', 'camembert apple:1');
+  Fr('Chèvre et baguette', 'goat baguette:0.25');
 
   const De = (t, min, ing, s, p = 'none') => make({ t, min, p, ing, s, slots: ['lunch', 'dinner'], course: 'dessert' });
-  De('Clémentines et graines de courge grillées', 5, 'clementine seeds:20', 'Griller les graines à sec.@3 / Servir avec les clémentines.');
-  De('Kiwis en rondelles', 5, 'kiwi', 'Peler les kiwis et les couper en rondelles.');
-  De('Ananas frais en morceaux', 8, 'pineapple', 'Peler l’ananas et le couper en morceaux.');
-  De('Mangue au citron', 5, 'mango lemon', 'Couper la mangue en dés et arroser de citron.');
-  De('Fruits rouges au sirop d’érable', 3, 'berries maple', 'Servir les fruits rouges avec un filet de sirop d’érable.');
-  De('Raisin et pomme au citron', 5, 'grapes:200 apple:1 lemon', 'Mélanger le raisin et la pomme en dés avec le citron.');
-  De('Poires pochées à la cannelle', 20, 'pear:3 sugar cinnamon', 'Pocher les poires dans l’eau sucrée à la cannelle.@15');
+  De('Salade de fruits frais', 10, 'apple:1 banana:1 orange:1 lemon', 'Couper les fruits et arroser de citron.');
+  De('Riz au lait', 25, 'rice:80 milk:50 sugar:25 cinnamon', 'Cuire le riz dans le lait sucré.@20 / Ajouter la cannelle.', 'laitier');
+  De('Crème au chocolat', 15, 'milk:40 choco:60 egg:2 sugar:20', 'Chauffer le lait avec le chocolat. / Lier avec les jaunes d’œufs.@8', 'laitier');
+  De('Île flottante', 20, 'milk:40 egg:3 sugar:40', 'Pocher les blancs montés.@5 / Préparer la crème anglaise.@8', 'laitier');
+  De('Clafoutis aux poires', 35, 'pear:2 egg:2 milk:20 flour:60 sugar:40', 'Mélanger œufs, lait, farine et sucre. / Verser sur les poires et cuire.@30', 'laitier');
+  De('Tarte aux pommes', 35, 'apple:3 flour:120 butter:60 sugar:20', 'Préparer la pâte. / Garnir de pommes et cuire.@25');
+  De('Crumble aux pommes', 30, 'apple:3 flour:60 butter:40 sugar oats:30', 'Disposer les pommes dans un plat. / Couvrir de crumble et cuire.@25');
+  De('Poires au sirop', 20, 'pear:3 sugar cinnamon', 'Pocher les poires dans le sirop.@15');
   De('Compote pomme-poire', 20, 'apple:2 pear:1 sugar:15', 'Couper les fruits. / Mijoter à couvert.@15');
-  De('Compote pomme-banane', 15, 'apple:2 banana:1 cinnamon', 'Cuire les pommes.@10 / Ajouter la banane et écraser.');
-  De('Salade d’agrumes', 8, 'orange:2 clementine:2', 'Peler les agrumes à vif et mélanger.');
-  De('Salade kiwi-banane', 5, 'kiwi:2 banana:2', 'Couper les fruits et mélanger.');
-  De('Pudding de chia au lait de coco', 10, 'chia coconut:150 oatmilk:150 mango:0.5', 'Mélanger chia, lait de coco et boisson d’avoine. / Laisser gonfler et garnir de mangue.');
-  De('Mousse au chocolat végétale', 10, 'tofu:200 cocoa:3 maple:2', 'Mixer tofu, cacao et sirop d’érable. / Réserver au frais.');
-  De('Yaourt au soja et fruits rouges', 5, 'soyyogurt berries:150', 'Répartir le yaourt au soja et ajouter les fruits rouges.');
-  De('Yaourt au soja, banane et cannelle', 5, 'soyyogurt banana:1 cinnamon', 'Mélanger le yaourt au soja, la banane et la cannelle.');
-  De('Bananes poêlées au sirop d’érable', 10, 'banana:3 maple', 'Poêler les bananes avec le sirop d’érable.@6');
-  De('Pommes râpées au citron et raisins secs', 5, 'apple:3 lemon raisins:30', 'Râper les pommes, ajouter citron et raisins secs.');
-  De('Pruneaux et abricots secs', 3, 'prunes apricot', 'Servir les fruits secs en coupelle.');
-  De('Dattes et amandes', 3, 'dates almonds', 'Garnir les dattes d’une amande.');
-  De('Riz au lait de coco', 25, 'rice:80 coconut:200 oatmilk:300 sugar:20', 'Cuire le riz dans le lait de coco et la boisson d’avoine.@20');
-  De('Semoule au lait de soja', 15, 'semolina:60 soymilk:400 sugar:25', 'Porter la boisson de soja à ébullition et verser la semoule.@8');
-  De('Crumble pomme-avoine', 30, 'apple:3 oats:80 sugar maple oil', 'Disposer les pommes dans un plat. / Couvrir d’avoine, sucre et huile puis cuire.@25');
-  De('Fromage blanc aux fruits rouges', 5, 'fromageblanc berries:150 sugar:10', 'Mélanger le fromage blanc et les fruits rouges.', 'laitier');
-  De('Yaourt à la poire', 5, 'yogurt pear:1', 'Couper la poire et la mélanger au yaourt.', 'laitier');
-  De('Crème au chocolat maison', 15, 'milk:400 choco:60 egg:2 sugar:20', 'Chauffer le lait avec le chocolat. / Lier avec les jaunes d’œufs.@8', 'laitier');
-  De('Île flottante simplifiée', 20, 'milk:400 egg:3 sugar:40', 'Pocher les blancs montés.@5 / Préparer la crème anglaise.@8', 'laitier');
-  De('Clafoutis aux poires', 35, 'pear:2 egg:2 milk:200 flour:60 sugar:40', 'Mélanger œufs, lait, farine et sucre. / Verser sur les poires et cuire.@30', 'laitier');
-  De('Tarte fine aux pommes', 35, 'apple:3 flour:120 butter:60 sugar:20', 'Préparer une pâte rapide. / Garnir de pommes et cuire.@25');
-  De('Mousse de fromage blanc au citron', 8, 'fromageblanc lemon sugar:20', 'Fouetter le fromage blanc avec citron et sucre.', 'laitier');
+  De('Salade d’oranges à la cannelle', 8, 'orange:3 cinnamon', 'Peler les oranges à vif et saupoudrer de cannelle.');
+  De('Fromage blanc aux fruits rouges', 5, 'fromageblanc berries:150 sugar:10', 'Mélanger fromage blanc et fruits rouges.', 'laitier');
+  De('Yaourt aux fruits', 5, 'yogurt banana:1 apple:1', 'Mélanger yaourt et fruits.', 'laitier');
+  De('Semoule au lait', 12, 'semolina:60 milk:50 sugar:25', 'Cuire la semoule dans le lait sucré.@8', 'laitier');
+  De('Flan maison', 35, 'milk:50 egg:3 sugar:50', 'Mélanger lait, œufs et sucre. / Cuire au bain-marie.@30', 'laitier');
+  De('Mousse au citron', 10, 'fromageblanc lemon sugar:20', 'Fouetter le fromage blanc avec citron et sucre.', 'laitier');
+  De('Bananes caramélisées', 10, 'banana:3 butter sugar:20', 'Poêler les bananes au beurre et au sucre.@8');
+  De('Ananas rôti', 15, 'pineapple sugar:15 cinnamon', 'Rôtir l’ananas avec sucre et cannelle.@12');
+  De('Salade de kiwis et oranges', 5, 'kiwi:2 orange:2', 'Peler et couper les fruits.');
+  De('Fruits rouges au sucre', 3, 'berries sugar:10', 'Servir les fruits rouges légèrement sucrés.');
+  De('Raisin et clémentines', 3, 'grapes:200 clementine:2', 'Servir les fruits frais.');
+  De('Mangue fraîche', 5, 'mango lemon', 'Couper la mangue et arroser de citron.');
+  De('Compote de pommes et bananes', 15, 'apple:2 banana:1 cinnamon', 'Cuire les pommes.@10 / Ajouter la banane et écraser.');
+  De('Pommes caramélisées', 12, 'apple:3 sugar:20 cinnamon', 'Poêler les pommes avec sucre et cannelle.@10');
+  De('Crème caramel', 35, 'milk:40 egg:3 sugar:60', 'Préparer un caramel. / Verser l’appareil et cuire au bain-marie.@30', 'laitier');
+  De('Gâteau de semoule', 30, 'semolina:80 milk:50 egg:2 sugar:40', 'Cuire la semoule dans le lait.@8 / Ajouter les œufs et cuire au four.@20', 'laitier');
+  De('Far breton aux pruneaux', 40, 'flour:100 egg:3 milk:40 sugar:50 prunes', 'Mélanger la pâte. / Ajouter les pruneaux et cuire.@35', 'laitier');
+  De('Salade de fruits d’hiver', 8, 'orange:1 kiwi:1 clementine:2 pear:1', 'Couper les fruits et mélanger.');
+  De('Fromage blanc à la banane', 5, 'fromageblanc banana:1 cinnamon', 'Mélanger fromage blanc et banane.', 'laitier');
+  De('Poires au chocolat', 15, 'pear:3 choco:40', 'Pocher les poires.@10 / Napper de chocolat fondu.');
+  De('Salade de bananes et kiwis', 5, 'banana:2 kiwi:2', 'Couper les fruits et mélanger.');
+  De('Clémentines et pommes', 5, 'clementine:3 apple:1', 'Couper les fruits et mélanger.');
+  De('Compote de mangue', 10, 'mango banana:1 lemon', 'Mixer mangue et banane avec le citron.');
+  De('Salade d’ananas et orange', 8, 'pineapple orange:1', 'Couper les fruits et mélanger.');
+  De('Pommes râpées au citron', 5, 'apple:3 lemon raisins:20', 'Râper les pommes et ajouter citron et raisins secs.');
+  alt = true; De('Crumble aux pommes et flocons d’avoine', 30, 'apple:3 oats:80 sugar maple oil', 'Disposer les pommes. / Couvrir d’avoine et cuire.@25');
+  alt = true; De('Riz au lait de coco', 25, 'rice:80 coconut:200 oatmilk:30 sugar:20', 'Cuire le riz dans le lait de coco.@20');
+  alt = true; De('Mousse au chocolat et tofu', 10, 'tofu:200 cocoa:3 maple:2', 'Mixer tofu, cacao et sirop d’érable. / Réserver au frais.');
+  alt = true; De('Yaourt au soja et fruits rouges', 5, 'soyyogurt berries:150', 'Servir le yaourt au soja avec les fruits rouges.');
+  alt = true; De('Yaourt au soja et banane', 5, 'soyyogurt banana:1 cinnamon', 'Mélanger yaourt au soja et banane.');
+  alt = true; De('Semoule au lait de soja', 15, 'semolina:60 soymilk:40 sugar:25', 'Cuire la semoule dans la boisson de soja.@8');
+  alt = true; De('Riz au lait de soja', 25, 'rice:80 soymilk:50 sugar:20 cinnamon', 'Cuire le riz dans la boisson de soja.@20');
+  alt = true; De('Pudding de chia à la mangue', 10, 'chia soymilk:30 mango:0.5', 'Mélanger chia et boisson de soja, laisser gonfler et garnir de mangue.');
+  alt = true; De('Bananes rôties au sirop d’érable', 10, 'banana:3 maple', 'Poêler les bananes au sirop d’érable.@8');
+  alt = false;
+  De('Salade de poires et raisins', 5, 'pear:2 grapes:150', 'Couper les poires et mélanger au raisin.');
+  De('Poires rôties à la cannelle', 20, 'pear:3 cinnamon sugar:10', 'Rôtir les poires à la cannelle.@18');
   De('Yaourt au cacao', 5, 'yogurt cocoa:1 sugar:15', 'Mélanger yaourt, cacao et sucre.', 'laitier');
-  De('Ananas poêlé à la cannelle', 10, 'pineapple cinnamon sugar:10', 'Poêler l’ananas avec la cannelle.@8');
-  De('Salade de fruits d’hiver', 8, 'orange:1 kiwi:1 clementine:2', 'Couper les fruits et mélanger.');
-  De('Bananes écrasées au citron', 5, 'banana:3 lemon', 'Écraser les bananes avec le citron.');
+  De('Fromage blanc à la pomme', 5, 'fromageblanc apple:1 cinnamon', 'Mélanger fromage blanc et pomme râpée.', 'laitier');
 
-  const B = (t, min, p, ing, s) => make({ t, min, p, ing, s, slots: ['breakfast'], course: 'plat', c: 1 });
-  B('Porridge poire-cannelle au soja', 10, 'legumineuse', 'oats soymilk:600 pear:2 cinnamon', 'Cuire les flocons dans la boisson de soja.@6 / Ajouter la poire et la cannelle.');
-  B('Porridge banane-cacao au soja', 10, 'legumineuse', 'oats soymilk:600 banana:2 cocoa:2', 'Cuire les flocons avec le cacao.@6 / Ajouter la banane.');
-  B('Flocons d’avoine trempés aux fruits rouges', 5, 'legumineuse', 'oats soymilk:500 berries:150', 'Laisser tremper les flocons. / Ajouter les fruits rouges.');
-  B('Bol de quinoa aux fruits', 20, 'legumineuse', 'quinoa:150 oatmilk:400 apple:1 banana:1 cinnamon', 'Cuire le quinoa.@15 / Servir avec les fruits et la cannelle.');
-  B('Polenta sucrée aux fruits', 15, 'none', 'polenta:120 soymilk:500 maple apple:1', 'Cuire la polenta dans la boisson de soja.@10 / Servir avec la pomme et le sirop d’érable.');
-  B('Galettes de sarrasin à la compote', 20, 'none', 'buckwheat:150 apple:2 sugar:10 oil', 'Préparer et cuire les galettes.@12 / Servir avec la compote de pommes.');
-  B('Crêpes de sarrasin à la banane', 20, 'none', 'buckwheat:150 banana:2 maple oil', 'Cuire les crêpes de sarrasin.@12 / Garnir de banane et de sirop d’érable.');
-  B('Tofu brouillé et pommes de terre', 20, 'legumineuse', 'tofu:300 potato:400 turmeric onion:0.5 oil', 'Faire sauter les pommes de terre.@12 / Émietter le tofu avec le curcuma.@6');
-  B('Riz au lait de soja et cannelle', 20, 'legumineuse', 'rice:120 soymilk:600 sugar:20 cinnamon', 'Cuire le riz dans la boisson de soja.@18 / Saupoudrer de cannelle.');
-  B('Smoothie banane-avoine', 5, 'none', 'banana:3 oats:80 oatmilk:600', 'Mixer tous les ingrédients.');
-  B('Smoothie mangue-soja', 5, 'legumineuse', 'mango soymilk:600 oats:60', 'Mixer tous les ingrédients.');
-  B('Yaourt au soja, kiwi et graines', 5, 'legumineuse', 'soyyogurt:4 kiwi:2 seeds', 'Répartir le yaourt au soja et garnir de kiwi et de graines.');
-  B('Yaourt au soja, poire et avoine', 5, 'legumineuse', 'soyyogurt:4 pear:2 oats:60', 'Mélanger le yaourt au soja, la poire et les flocons.');
-  B('Tartines de confiture maison', 10, 'none', 'bread apple:2 sugar:20 lemon', 'Cuire les pommes râpées avec sucre et citron.@8 / Tartiner le pain.');
-  B('Tartines avocat, tomate et citron', 8, 'none', 'bread avocado tomato:2 lemon', 'Écraser l’avocat sur le pain et ajouter la tomate.');
-  B('Tartines tahin-banane', 5, 'none', 'bread tahini banana:2', 'Tartiner le pain de tahin et ajouter la banane.');
-  B('Tartines houmous-concombre', 10, 'legumineuse', 'bread chickpeas:100 tahini:1 lemon cucumber:0.5', 'Mixer le houmous et tartiner avec le concombre.');
-  B('Œufs au plat et pommes de terre', 20, 'oeuf', 'egg:6 potato:500 oil', 'Faire sauter les pommes de terre.@15 / Cuire les œufs au plat.@4');
-  B('Omelette aux tomates et pommes de terre', 20, 'oeuf', 'egg:6 tomato:2 potato:400 oil', 'Faire sauter les pommes de terre.@12 / Cuire l’omelette aux tomates.@6');
-  B('Œufs à la coque et mouillettes', 10, 'oeuf', 'egg:4 bread:0.4 butter:10', 'Cuire les œufs à la coque.@3 / Servir avec des mouillettes beurrées.');
-  B('Pancakes à la banane', 20, 'oeuf', 'flour:150 egg:2 milk:200 banana:2', 'Mélanger la pâte. / Cuire les pancakes.@12');
-  B('Pancakes sans gluten à la pomme', 20, 'oeuf', 'buckwheat:150 egg:2 soymilk:250 apple:2', 'Mélanger la pâte avec la pomme râpée. / Cuire les pancakes.@12');
-  B('Fromage blanc, kiwi et graines de courge', 5, 'laitier', 'fromageblanc:400 kiwi:2 seeds', 'Répartir le fromage blanc et garnir.');
-  B('Yaourt, mangue et avoine', 5, 'laitier', 'yogurt:4 mango:1 oats:60', 'Mélanger yaourt, mangue et flocons.');
-  B('Semoule au lait et raisins secs', 15, 'laitier', 'semolina:100 milk:600 sugar:20 raisins:30', 'Cuire la semoule dans le lait.@8 / Ajouter les raisins secs.');
-  B('Pain perdu à la pomme', 15, 'oeuf', 'bread egg:2 milk:200 apple:1 cinnamon', 'Tremper le pain dans l’œuf et le lait. / Dorer avec la pomme.@8');
-  B('Bol de riz au lait d’avoine et fruits', 15, 'none', 'rice:150 oatmilk:400 pear:1 banana:1', 'Cuire le riz.@12 / Servir avec les fruits.');
-  B('Pudding de chia à la banane', 5, 'legumineuse', 'chia:60 soymilk:400 banana:2', 'Mélanger chia et boisson de soja, laisser gonfler et garnir de banane.');
-  B('Tartines de ricotta et poire', 5, 'laitier', 'bread ricotta pear:1', 'Tartiner la ricotta et ajouter la poire.');
-  B('Galettes de pommes de terre et œuf', 20, 'oeuf', 'potato:500 egg:4 onion:0.5 oil', 'Râper les pommes de terre et former des galettes.@12 / Servir avec un œuf.');
-  B('Muesli maison aux fruits secs', 5, 'none', 'oats raisins apricot:30 seeds oatmilk:500', 'Mélanger flocons, fruits secs et graines, puis ajouter la boisson d’avoine.');
-  B('Compote tiède et yaourt', 15, 'laitier', 'apple:3 yogurt:4 cinnamon', 'Cuire la compote.@12 / Servir avec le yaourt.');
-
-  const S = (t, min, p, ing, s) => make({ t, min, p, ing, s, slots: ['snack'], course: 'plat', c: 1 });
-  S('Pomme et amandes', 2, 'none', 'apple:3 almonds', 'Servir les pommes avec quelques amandes.');
-  S('Poire et noix', 2, 'none', 'pear:3 walnuts', 'Servir les poires avec quelques noix.');
-  S('Clémentines et graines de courge', 2, 'none', 'clementine seeds', 'Servir les clémentines avec les graines.');
-  S('Kiwi et banane', 3, 'none', 'kiwi:2 banana:2', 'Couper les fruits et servir.');
-  S('Bâtonnets de carotte et houmous', 10, 'legumineuse', 'carrot:3 chickpeas:100 tahini:1 lemon', 'Mixer le houmous et servir avec les carottes.');
-  S('Concombre et dip de haricots blancs', 10, 'legumineuse', 'cucumber:1 whitebeans:100 lemon garlic', 'Mixer les haricots blancs avec citron et ail. / Servir avec le concombre.');
-  S('Tartine aux amandes mixées', 5, 'none', 'bread:0.3 almonds:50 honey', 'Mixer les amandes et tartiner le pain.');
-  S('Pain et compote de pommes', 15, 'none', 'bread:0.3 apple:2 cinnamon', 'Cuire la compote.@12 / Servir avec le pain.');
-  S('Galettes de sarrasin à la banane', 20, 'none', 'buckwheat:100 banana:2 oil', 'Cuire de petites galettes.@12 / Garnir de banane.');
-  S('Boules d’énergie dattes-avoine', 10, 'none', 'dates:100 oats:80 cocoa:1', 'Mixer et former des boules.');
-  S('Barres d’avoine aux raisins secs', 25, 'none', 'oats:150 banana:2 raisins:30', 'Mélanger et cuire au four.@20');
-  S('Muffins à la pomme', 30, 'oeuf', 'flour:150 egg:2 apple:2 sugar:50 milk:100 yeast', 'Mélanger la pâte avec les pommes. / Cuire en moules.@20');
-  S('Cookies banane-avoine sans œuf', 20, 'none', 'oats:120 banana:2 cocoa:1', 'Écraser les bananes, mélanger et cuire.@15');
-  S('Yaourt au soja, mangue et graines', 3, 'legumineuse', 'soyyogurt mango:0.5 seeds:20', 'Servir le yaourt au soja avec la mangue et les graines.');
-  S('Fromage blanc et poire', 3, 'laitier', 'fromageblanc pear:2', 'Servir le fromage blanc avec la poire.');
-  S('Smoothie fruits rouges-banane', 5, 'none', 'berries:150 banana:2 oatmilk:400', 'Mixer tous les ingrédients.');
-  S('Pois chiches grillés au paprika', 20, 'legumineuse', 'chickpeas:120 paprika oil', 'Griller les pois chiches au paprika.@15');
-  S('Radis et fromage frais', 5, 'laitier', 'radish fromageblanc:200 chives', 'Servir les radis avec le fromage blanc aux herbes.');
-  S('Tartine de chèvre et pomme', 5, 'laitier', 'bread:0.3 goat:80 apple:1', 'Tartiner le chèvre et ajouter la pomme.');
-  S('Œuf dur et tomates cerises', 12, 'oeuf', 'egg:4 cherry:150', 'Cuire les œufs durs.@10 / Servir avec les tomates cerises.');
-  S('Gâteau au yaourt et poire', 35, 'laitier', 'yogurt:1 flour:150 egg:2 sugar:60 pear:1 yeast', 'Mélanger la pâte. / Ajouter la poire et cuire.@30');
-  S('Crêpes à la pomme', 25, 'oeuf', 'flour:120 egg:2 milk:250 apple:2', 'Préparer la pâte et cuire les crêpes.@15 / Garnir de pommes poêlées.');
-  S('Pain de polenta maison', 30, 'none', 'polenta:120 flour:60 soymilk:200 yeast oil', 'Mélanger et cuire au four.@25');
-  S('Salade de fruits et graines', 5, 'none', 'apple:1 pear:1 banana:1 seeds:20', 'Couper les fruits et parsemer de graines.');
-  S('Tartine tahin et pomme', 5, 'none', 'bread:0.3 tahini:2 apple:1', 'Tartiner le tahin et ajouter la pomme.');
-  S('Compote de poires et amandes', 15, 'none', 'pear:3 almonds:20', 'Cuire la compote.@12 / Parsemer d’amandes.');
-  S('Banane et cacao', 3, 'none', 'banana:3 cocoa:1', 'Saupoudrer les bananes de cacao.');
-  S('Raisin et fromage', 3, 'laitier', 'grapes:250 emmental:60', 'Servir le raisin avec quelques dés d’emmental.');
-  S('Ananas au lait de coco', 5, 'none', 'pineapple coconut:50', 'Couper l’ananas et arroser d’un peu de lait de coco.');
-  S('Galettes de riz maison à la banane', 20, 'none', 'rice:100 banana:2 oil', 'Cuire le riz.@12 / Former des galettes avec la banane et dorer.@6');
-
-  // Budget-friendly dishes built on a shared core basket.
-  En('Carottes râpées au citron', 8, 'carrot:3 lemon oil', 'Râper les carottes et assaisonner au citron.');
-  En('Salade de navets aux herbes', 20, 'turnip:300 parsley mustard oil', 'Cuire les navets.@15 / Assaisonner avec moutarde et persil.');
-  En('Chou blanc au citron', 8, 'cabbage:250 lemon oil', 'Émincer le chou blanc et assaisonner au citron.');
-  En('Soupe de chou et carottes', 20, 'cabbage:200 carrot:2 onion oil', 'Faire revenir l’oignon.@3 / Cuire chou et carottes.@15');
-  En('Tomates et oignons', 5, 'tomato:2 onion:0.5 oil', 'Couper tomates et oignon et arroser d’huile.');
-  En('Concombre à la moutarde', 5, 'cucumber:0.75 mustard oil', 'Couper le concombre et assaisonner à la moutarde.');
-  En('Betteraves au cumin', 5, 'beet:250 cumin lemon oil', 'Couper les betteraves et assaisonner au cumin et au citron.');
-  En('Salade de maïs et concombre', 5, 'corn:100 cucumber:0.5 lemon oil', 'Mélanger maïs et concombre avec le citron.');
-  En('Velouté de carottes et lentilles corail', 20, 'carrot:3 coral:60 onion oil', 'Cuire carottes, lentilles corail et oignon puis mixer.@15', 'legumineuse');
-  En('Courgettes poêlées à l’ail', 12, 'zucchini:1 garlic oil', 'Poêler les courgettes à l’ail.@8');
-  En('Salade verte et maïs', 5, 'lettuce:0.3 corn:80 mustard oil', 'Mélanger salade et maïs avec la vinaigrette.');
-  En('Petits pois et carottes', 12, 'peas:150 carrot:2 oil', 'Cuire carottes et petits pois.@10 / Servir tiède.');
-  En('Soupe à l’oignon maison', 25, 'onion:3 potato:100 thyme oil', 'Faire fondre les oignons.@10 / Ajouter pomme de terre et eau puis cuire.@12');
-  En('Poireaux et carottes en vinaigrette', 20, 'leek:1 carrot:2 mustard oil', 'Cuire poireau et carottes.@15 / Assaisonner à la vinaigrette.');
-
-  Fr('Fromage blanc aux fines herbes', 'fromageblanc:250 parsley chives');
-  Fr('Fromage blanc et concombre', 'fromageblanc:250 cucumber:0.5');
-  Fr('Fromage blanc et radis', 'fromageblanc:250 radish:0.5');
-  Fr('Fromage blanc, ail et persil', 'fromageblanc:250 garlic:1 parsley');
-  Fr('Emmental et baguette', 'emmental:80 baguette:0.25');
-  Fr('Emmental et pomme', 'emmental:80 apple:1');
-  Fr('Emmental et concombre', 'emmental:80 cucumber:0.5');
-  Fr('Camembert et baguette', 'camembert:80 baguette:0.25');
-  Fr('Camembert et poire', 'camembert:80 pear:1');
-  Fr('Brie et pomme', 'brie:80 apple:1');
-  Fr('Brie et pain de campagne', 'brie:80 bread:0.15');
-  Fr('Feta et tomate', 'feta:80 tomato:1 oil');
-  Fr('Feta et salade', 'feta:80 lettuce:0.25 oil');
-  Fr('Chèvre et pomme', 'goat:80 apple:1');
-  Fr('Chèvre et salade', 'goat:80 lettuce:0.25 oil');
-  Fr('Mozzarella et concombre', 'mozzarella:100 cucumber:0.5 oil');
-  Fr('Mimolette et baguette', 'mimolette:80 baguette:0.25');
-  Fr('Cantal et pomme', 'cantal:80 apple:1');
-  Fr('Tomme et poire', 'tomme:80 pear:1');
-  Fr('Comté et baguette', 'comte:80 baguette:0.25');
-
-  De('Pomme au four et raisins secs', 25, 'apple:3 raisins:20 cinnamon', 'Garnir les pommes de raisins secs et cuire au four.@20');
-  De('Banane et pomme poêlées', 10, 'banana:2 apple:1 cinnamon', 'Poêler banane et pomme à la cannelle.@8');
-  De('Orange et banane', 5, 'orange:2 banana:1', 'Couper les fruits et mélanger.');
-  De('Clémentine et pomme', 5, 'clementine:3 apple:1', 'Couper les fruits et mélanger.');
-  De('Kiwi et orange', 5, 'kiwi:2 orange:1', 'Peler et couper les fruits.');
-  De('Poire et cannelle', 5, 'pear:3 cinnamon', 'Couper les poires et saupoudrer de cannelle.');
-  De('Compote de bananes au citron', 8, 'banana:3 lemon cinnamon', 'Écraser les bananes avec citron et cannelle.');
+  De('Bananes au four', 15, 'banana:3 cinnamon lemon', 'Enfourner les bananes avec cannelle et citron.@12');
   De('Salade pomme-kiwi', 5, 'apple:2 kiwi:2', 'Couper les fruits et mélanger.');
   De('Salade poire-orange', 5, 'pear:2 orange:1', 'Couper les fruits et mélanger.');
-  De('Salade banane-clémentine', 5, 'banana:2 clementine:2', 'Couper les fruits et mélanger.');
-  De('Fromage blanc à la banane', 5, 'fromageblanc banana:1 cinnamon', 'Mélanger fromage blanc, banane et cannelle.', 'laitier');
-  De('Fromage blanc à la pomme', 5, 'fromageblanc apple:1 cinnamon', 'Mélanger fromage blanc et pomme râpée.', 'laitier');
   De('Yaourt à la banane', 5, 'yogurt banana:1', 'Mélanger yaourt et banane.', 'laitier');
-  De('Yaourt au kiwi', 5, 'yogurt kiwi:2', 'Mélanger yaourt et kiwi.', 'laitier');
-  De('Riz au lait à la cannelle', 25, 'rice:80 milk:500 sugar:25 cinnamon', 'Cuire le riz dans le lait sucré.@20 / Ajouter la cannelle.', 'laitier');
-  De('Semoule au lait', 12, 'semolina:60 milk:500 sugar:25', 'Cuire la semoule dans le lait sucré.@8', 'laitier');
-  De('Crème de polenta à la cannelle', 12, 'polenta:50 milk:400 sugar:20 cinnamon', 'Cuire la polenta dans le lait sucré.@8', 'laitier');
-  De('Pommes caramélisées au four', 25, 'apple:3 sugar:20', 'Enfourner les pommes sucrées.@20');
-  De('Bananes au four', 15, 'banana:3 cinnamon lemon', 'Enfourner les bananes avec cannelle et citron.@12');
-  De('Compote de pommes au citron', 15, 'apple:3 lemon', 'Cuire les pommes avec le citron.@12');
-  De('Yaourt au soja et pomme', 5, 'soyyogurt apple:1 cinnamon', 'Mélanger yaourt au soja et pomme.');
-  De('Yaourt au soja et poire', 5, 'soyyogurt pear:1', 'Mélanger yaourt au soja et poire.');
-  De('Riz au lait de soja et banane', 20, 'rice:80 soymilk:500 banana:1 sugar:15', 'Cuire le riz dans la boisson de soja.@18 / Ajouter la banane.');
-  De('Polenta sucrée au soja', 12, 'polenta:50 soymilk:400 sugar:20 cinnamon', 'Cuire la polenta dans la boisson de soja.@8');
+  De('Fromage blanc au miel', 3, 'fromageblanc honey', 'Servir le fromage blanc au miel.', 'laitier');
+  De('Compote de pommes aux raisins secs', 15, 'apple:3 raisins:20', 'Cuire les pommes avec les raisins secs.@12');
+  De('Crème pâtissière au citron', 15, 'milk:40 egg:2 sugar:30 flour:20 lemon', 'Chauffer le lait au citron et lier avec œufs, sucre et farine.@8', 'laitier');
+  De('Poires pochées au citron', 15, 'pear:3 lemon sugar:15', 'Pocher les poires au citron.@12');
 
-  B('Riz au lait de soja et pomme', 20, 'legumineuse', 'rice:120 soymilk:600 apple:2 cinnamon', 'Cuire le riz dans la boisson de soja.@18 / Ajouter la pomme.');
-  B('Polenta au soja et banane', 12, 'legumineuse', 'polenta:120 soymilk:600 banana:2', 'Cuire la polenta dans la boisson de soja.@8 / Ajouter la banane.');
-  B('Galettes de sarrasin et pomme', 20, 'none', 'buckwheat:150 apple:2 cinnamon oil', 'Cuire les galettes.@12 / Garnir de pomme.');
-  B('Galettes de riz et œuf', 20, 'oeuf', 'rice:120 egg:4 oil', 'Cuire le riz.@12 / Former des galettes avec l’œuf et dorer.@6');
-  B('Œufs brouillés et pommes de terre', 20, 'oeuf', 'egg:6 potato:500 oil', 'Faire sauter les pommes de terre.@12 / Brouiller les œufs.@4');
-  B('Yaourt au soja, pomme et cannelle', 5, 'legumineuse', 'soyyogurt:4 apple:2 cinnamon', 'Mélanger yaourt au soja, pomme et cannelle.');
-  B('Yaourt au soja et banane', 5, 'legumineuse', 'soyyogurt:4 banana:2', 'Mélanger yaourt au soja et banane.');
-  B('Smoothie banane-soja', 5, 'legumineuse', 'banana:3 soymilk:600 cinnamon', 'Mixer tous les ingrédients.');
-  B('Smoothie pomme-banane au soja', 5, 'legumineuse', 'apple:2 banana:2 soymilk:500', 'Mixer tous les ingrédients.');
-  B('Polenta au lait et pomme', 12, 'laitier', 'polenta:120 milk:600 apple:2 cinnamon', 'Cuire la polenta dans le lait.@8 / Ajouter la pomme.');
-  B('Riz au lait et banane', 20, 'laitier', 'rice:120 milk:600 banana:2', 'Cuire le riz dans le lait.@18 / Ajouter la banane.');
-  B('Galettes de sarrasin, œuf et fromage', 20, 'oeuf', 'buckwheat:150 egg:4 grated:40 oil', 'Cuire les galettes.@12 / Garnir d’œuf et de fromage.');
-  B('Fromage blanc et banane', 5, 'laitier', 'fromageblanc:400 banana:2', 'Mélanger fromage blanc et banane.');
-  B('Yaourt, pomme et cannelle', 5, 'laitier', 'yogurt:4 apple:2 cinnamon', 'Mélanger yaourt, pomme et cannelle.');
-  B('Porridge banane au lait', 10, 'laitier', 'oats milk:600 banana:2', 'Cuire les flocons dans le lait.@6 / Ajouter la banane.');
-  B('Porridge pomme au soja', 10, 'legumineuse', 'oats soymilk:600 apple:2', 'Cuire les flocons dans la boisson de soja.@6 / Ajouter la pomme.');
-  B('Tartines de banane écrasée', 5, 'none', 'bread banana:2 cinnamon', 'Écraser la banane sur le pain et saupoudrer de cannelle.');
-  B('Tartines œuf dur et tomate', 12, 'oeuf', 'bread egg:4 tomato:2', 'Cuire les œufs durs.@10 / Garnir le pain d’œuf et de tomate.');
-  B('Semoule au soja et pomme', 12, 'legumineuse', 'semolina:100 soymilk:600 apple:2 cinnamon', 'Cuire la semoule dans la boisson de soja.@8 / Ajouter la pomme.');
-  B('Pommes de terre sautées et tofu', 20, 'legumineuse', 'potato:500 tofu:250 onion:0.5 paprika oil', 'Faire sauter pommes de terre, oignon et tofu au paprika.@15');
+  const B = (t, min, p, ing, s) => make({ t, min, p, ing, s, slots: ['breakfast'], course: 'plat', c: 1 });
+  B('Tartines beurre-confiture', 10, 'laitier', 'bread butter apple:2 sugar:20 lemon milk:50', 'Cuire les pommes râpées en confiture.@8 / Tartiner le pain beurré et servir avec un bol de lait.');
+  B('Chocolat chaud et tartines', 8, 'laitier', 'milk:50 cocoa:3 sugar:20 bread butter', 'Chauffer le lait avec le cacao. / Servir avec des tartines beurrées.');
+  B('Œufs à la coque et mouillettes', 10, 'oeuf', 'egg:4 bread:0.4 butter:10 orange:2', 'Cuire les œufs à la coque.@3 / Servir avec mouillettes et orange.');
+  B('Pancakes maison', 20, 'oeuf', 'flour:150 egg:2 milk:20 sugar:20 maple', 'Mélanger la pâte. / Cuire les pancakes.@12');
+  B('Crêpes du matin', 20, 'oeuf', 'flour:150 egg:2 milk:30 sugar:20', 'Préparer la pâte. / Cuire les crêpes.@12');
+  B('Fromage blanc, miel et tartines', 5, 'laitier', 'fromageblanc:300 honey bread:0.4', 'Servir le fromage blanc au miel avec des tartines.');
+  B('Yaourt aux fruits et flocons d’avoine', 5, 'laitier', 'yogurt:3 banana:1 apple:1 oats:60', 'Mélanger yaourt, fruits et flocons.');
+  B('Œufs brouillés et tartines', 10, 'oeuf', 'egg:5 bread:0.4 butter:10', 'Brouiller les œufs au beurre.@4 / Servir avec des tartines.');
+  B('Bol de lait et tartines au miel', 5, 'laitier', 'milk:50 bread honey:2', 'Servir le lait chaud avec des tartines au miel.');
+  B('Muesli maison', 5, 'laitier', 'oats milk:50 raisins apple:1', 'Mélanger flocons, raisins secs et pomme avec le lait.');
+  B('Porridge à la banane', 10, 'laitier', 'oats milk:50 banana:2', 'Cuire les flocons dans le lait.@6 / Ajouter la banane.');
+  B('Œufs au plat et pain grillé', 10, 'oeuf', 'egg:4 bread:0.4 butter:10', 'Cuire les œufs au plat.@4 / Servir avec le pain grillé.');
+  B('Compote et fromage blanc', 15, 'laitier', 'apple:3 fromageblanc:300 oats:60', 'Cuire la compote.@12 / Servir avec le fromage blanc et les flocons.');
+  B('Tartines de fromage frais et orange', 5, 'laitier', 'bread fromageblanc:200 orange:2', 'Tartiner le fromage frais et servir avec l’orange.');
+  B('Gaufres maison', 25, 'oeuf', 'flour:150 egg:2 milk:25 sugar:20 butter', 'Préparer la pâte. / Cuire les gaufres.@15');
+  B('Smoothie banane-lait et tartines', 5, 'laitier', 'banana:2 milk:50 bread:0.3', 'Mixer banane et lait. / Servir avec des tartines.');
+  B('Tartines au chocolat et lait', 5, 'laitier', 'bread choco:40 milk:50', 'Servir le pain avec le chocolat et un bol de lait.');
+  B('Tartines de fromage et bol de lait', 5, 'laitier', 'bread emmental:80 milk:50 apple:1', 'Garnir le pain de fromage et servir avec un bol de lait et une pomme.');
+  B('Scones maison et confiture', 25, 'oeuf', 'flour:200 egg:1 milk:10 butter:40 sugar:30 yeast apple:2', 'Préparer les scones et cuire.@15 / Servir avec une confiture de pommes.');
+  B('Jus d’orange pressé et tartines beurrées', 5, 'laitier', 'orange:4 bread butter yogurt:2', 'Presser les oranges et servir avec tartines beurrées et yaourt.');
+  B('Porridge au chocolat', 10, 'laitier', 'oats milk:50 choco:30 banana:1', 'Cuire les flocons dans le lait.@6 / Ajouter chocolat et banane.');
+  B('Œufs durs, tartines et fruits', 12, 'oeuf', 'egg:4 bread:0.4 apple:2', 'Cuire les œufs durs.@9 / Servir avec tartines et pommes.');
+  B('Fromage blanc et banane', 5, 'laitier', 'fromageblanc:300 banana:2 oats:40', 'Mélanger fromage blanc, banane et flocons.');
+  B('Yaourt à la pomme et cannelle', 5, 'laitier', 'yogurt:3 apple:2 cinnamon oats:40', 'Mélanger yaourt, pomme, cannelle et flocons.');
+  B('Tartines œuf dur et tomate', 12, 'oeuf', 'bread:0.4 egg:4 tomato:2', 'Cuire les œufs durs.@10 / Garnir le pain d’œuf et de tomate.');
+  B('Porridge à la poire', 10, 'laitier', 'oats milk:50 pear:2', 'Cuire les flocons dans le lait.@6 / Ajouter la poire.');
+  // Diet-specific breakfasts
+  alt = true;
+  B('Porridge au lait de soja et pomme', 10, 'legumineuse', 'oats soymilk:50 apple:2 cinnamon', 'Cuire les flocons dans la boisson de soja.@6 / Ajouter la pomme.');
+  B('Porridge au lait d’avoine et banane', 10, 'none', 'oats oatmilk:50 banana:2', 'Cuire les flocons dans la boisson d’avoine.@6 / Ajouter la banane.');
+  B('Tartines de confiture maison', 10, 'none', 'bread apple:2 sugar:20 lemon orange:2', 'Cuire la confiture de pommes.@8 / Tartiner le pain et servir avec l’orange.');
+  B('Yaourt au soja et fruits', 5, 'legumineuse', 'soyyogurt:3 banana:1 kiwi:2 oats:40', 'Mélanger yaourt au soja, fruits et flocons.');
+  B('Crêpes de sarrasin à la compote', 20, 'none', 'buckwheat:150 apple:2 sugar:10 oil', 'Cuire les crêpes de sarrasin.@12 / Servir avec la compote.');
+  B('Pancakes de sarrasin', 20, 'oeuf', 'buckwheat:150 egg:2 milk:25 apple:1', 'Mélanger la pâte. / Cuire les pancakes.@12');
+  B('Œufs brouillés et galette de sarrasin', 20, 'oeuf', 'egg:4 buckwheat:120 oil', 'Cuire les galettes de sarrasin.@12 / Brouiller les œufs.@4');
+  B('Riz au lait de soja et cannelle', 20, 'legumineuse', 'rice:120 soymilk:50 sugar:20 cinnamon', 'Cuire le riz dans la boisson de soja.@18 / Ajouter la cannelle.');
+  B('Smoothie banane au lait de soja', 5, 'legumineuse', 'banana:3 soymilk:50 oats:40', 'Mixer tous les ingrédients.');
+  B('Muesli au lait d’avoine', 5, 'none', 'oats oatmilk:50 raisins apple:1', 'Mélanger flocons, fruits et boisson d’avoine.');
+  B('Tartines à la banane et cannelle', 5, 'none', 'bread banana:2 cinnamon', 'Écraser la banane sur le pain.');
+  B('Chocolat chaud au lait de soja et tartines', 8, 'legumineuse', 'soymilk:50 cocoa:3 sugar:20 bread', 'Chauffer la boisson de soja au cacao. / Servir avec des tartines.');
+  B('Yaourt au soja, poire et flocons', 5, 'legumineuse', 'soyyogurt:3 pear:2 oats:40', 'Mélanger yaourt au soja, poire et flocons.');
+  B('Compote de pommes et yaourt au soja', 15, 'legumineuse', 'apple:3 soyyogurt:3', 'Cuire la compote.@12 / Servir avec le yaourt au soja.');
+  B('Porridge de quinoa aux fruits', 20, 'none', 'quinoa:150 coconut:150 banana:1 apple:1', 'Cuire le quinoa.@15 / Servir avec les fruits.');
+  B('Pudding de chia à la banane', 5, 'legumineuse', 'chia:60 soymilk:40 banana:2', 'Mélanger chia et boisson de soja, laisser gonfler et garnir de banane.');
+  B('Fromage blanc et fruits', 5, 'laitier', 'fromageblanc:300 pear:1 banana:1', 'Servir le fromage blanc avec les fruits.');
+  B('Yaourt et compote de poires', 15, 'laitier', 'yogurt:3 pear:3', 'Cuire la compote de poires.@12 / Servir avec le yaourt.');
+  B('Œufs au plat et salade de fruits', 10, 'oeuf', 'egg:4 apple:1 banana:1 orange:1 oil', 'Cuire les œufs au plat.@4 / Servir avec la salade de fruits.');
+  B('Smoothie fruits rouges et lait', 5, 'laitier', 'berries:150 banana:1 milk:50', 'Mixer tous les ingrédients.');
+  B('Salade de fruits et yaourt au soja', 8, 'legumineuse', 'soyyogurt:3 apple:1 orange:1 banana:1', 'Couper les fruits et servir avec le yaourt au soja.');
+  B('Salade de fruits et amandes', 8, 'none', 'apple:2 banana:2 orange:2 almonds:40', 'Couper les fruits et parsemer d’amandes.');
+  B('Compote de poires et noix', 15, 'none', 'pear:4 walnuts:40', 'Cuire la compote de poires.@12 / Servir avec les noix.');
+  B('Riz au lait et fruits', 20, 'laitier', 'rice:120 milk:50 banana:1 pear:1', 'Cuire le riz dans le lait.@18 / Servir avec les fruits.');
 
+  alt = false;
+  const S = (t, min, p, ing, s) => make({ t, min, p, ing, s, slots: ['snack'], course: 'plat', c: 1 });
+  S('Pain et chocolat', 3, 'none', 'bread:0.25 choco:40 milk:30', 'Glisser le chocolat dans le pain et servir avec un verre de lait.');
+  S('Tartine de confiture', 10, 'none', 'bread:0.25 apple:2 sugar:20', 'Cuire la confiture de pommes.@8 / Tartiner le pain.');
+  S('Pomme et carré de chocolat', 3, 'none', 'apple:3 choco:40', 'Servir les pommes avec un carré de chocolat.');
+  S('Madeleines maison', 25, 'oeuf', 'flour:120 egg:2 sugar:60 butter:60 yeast', 'Préparer la pâte. / Cuire en moules à madeleines.@12');
+  S('Quatre-quarts', 35, 'oeuf', 'flour:100 egg:2 sugar:100 butter:100', 'Mélanger les ingrédients à poids égal. / Cuire au four.@30');
+  S('Muffins à la pomme', 30, 'oeuf', 'flour:150 egg:2 apple:2 sugar:50 milk:10 yeast', 'Mélanger la pâte avec les pommes. / Cuire en moules.@20');
+  S('Sablés maison', 25, 'oeuf', 'flour:150 butter:80 sugar:50 egg:1', 'Préparer la pâte sablée. / Découper et cuire.@12');
+  S('Gâteau marbré', 35, 'oeuf', 'flour:150 egg:2 sugar:80 butter:80 cocoa:2 yeast', 'Préparer la pâte et marbrer au cacao. / Cuire au four.@30');
+  S('Crêpes au sucre', 25, 'oeuf', 'flour:120 egg:2 milk:25 sugar:20', 'Préparer la pâte. / Cuire les crêpes et sucrer.@15');
+  S('Yaourt, banane et flocons', 3, 'laitier', 'yogurt banana:2 oats:30', 'Servir le yaourt avec la banane et quelques flocons.');
+  S('Fromage blanc à la cannelle', 3, 'laitier', 'fromageblanc cinnamon sugar:10 bread:0.2', 'Servir le fromage blanc à la cannelle avec un morceau de pain.');
+  S('Tartine beurrée et lait', 3, 'laitier', 'bread:0.25 butter milk:30', 'Beurrer le pain et servir avec un verre de lait.');
+  S('Pain perdu sucré', 15, 'oeuf', 'bread:0.3 egg:2 milk:15 sugar:20 butter:10', 'Tremper le pain dans le lait et les œufs. / Dorer à la poêle.@8');
+  S('Financiers maison', 25, 'oeuf', 'almonds:60 egg:2 sugar:60 butter:60 flour:30', 'Mélanger la pâte. / Cuire en petits moules.@12');
+  S('Cake aux pommes', 35, 'oeuf', 'flour:150 egg:2 apple:2 sugar:60 milk:10 yeast', 'Mélanger la pâte avec les pommes. / Cuire au four.@30');
+  S('Smoothie banane et fruits rouges', 5, 'laitier', 'banana:2 berries:150 milk:40', 'Mixer tous les ingrédients.');
+  S('Tartine au miel', 3, 'none', 'bread:0.25 honey:2 apple:1', 'Tartiner le miel et servir avec une pomme.');
+  S('Poire et noix', 2, 'none', 'pear:3 walnuts', 'Servir les poires avec quelques noix.');
+  S('Clémentines, pain et verre de lait', 3, 'laitier', 'clementine bread:0.25 milk:30', 'Servir les clémentines avec du pain et un verre de lait.');
+  S('Gaufres sucrées', 25, 'oeuf', 'flour:120 egg:2 milk:20 sugar:20 butter', 'Préparer la pâte. / Cuire les gaufres.@15');
+  S('Tuiles aux amandes', 20, 'oeuf', 'almonds:60 egg:2 sugar:60 flour:30', 'Mélanger les ingrédients. / Cuire en fines tuiles.@10');
+  S('Orange pressée et tartine', 5, 'none', 'orange:3 bread:0.25 butter:10', 'Presser les oranges et servir avec une tartine.');
+  S('Brownie maison', 30, 'oeuf', 'choco:100 egg:2 butter:80 sugar:60 flour:60', 'Faire fondre chocolat et beurre. / Mélanger et cuire.@20');
   S('Pomme et banane', 2, 'none', 'apple:2 banana:2', 'Couper les fruits et servir.');
   S('Poire et clémentine', 2, 'none', 'pear:2 clementine:2', 'Servir les fruits.');
-  S('Orange et kiwi', 3, 'none', 'orange:2 kiwi:2', 'Peler et couper les fruits.');
-  S('Tartine de banane', 3, 'none', 'bread:0.3 banana:2', 'Écraser la banane sur le pain.');
-  S('Tartine de fromage blanc et concombre', 5, 'laitier', 'bread:0.3 fromageblanc:150 cucumber:0.5', 'Tartiner le fromage blanc et ajouter le concombre.');
-  S('Carottes et dip de pois chiches', 8, 'legumineuse', 'carrot:3 chickpeas:100 lemon oil', 'Mixer les pois chiches au citron et servir avec les carottes.');
-  S('Galettes de sarrasin à la pomme', 20, 'none', 'buckwheat:100 apple:2 oil', 'Cuire de petites galettes.@12 / Garnir de pomme.');
-  S('Polenta grillée et compote', 20, 'none', 'polenta:80 apple:2 oil', 'Cuire la polenta et la griller en tranches.@12 / Servir avec la compote.');
-  S('Banane au yaourt de soja', 3, 'legumineuse', 'soyyogurt banana:2 cinnamon', 'Mélanger yaourt au soja, banane et cannelle.');
   S('Fromage blanc et pomme', 3, 'laitier', 'fromageblanc apple:2', 'Mélanger fromage blanc et pomme.');
-  S('Œuf dur et concombre', 12, 'oeuf', 'egg:4 cucumber:0.5', 'Cuire les œufs durs.@10 / Servir avec le concombre.');
-  S('Riz au lait de soja', 20, 'legumineuse', 'rice:80 soymilk:400 sugar:15', 'Cuire le riz dans la boisson de soja.@18');
-  S('Compote de pommes et banane', 15, 'none', 'apple:2 banana:1', 'Cuire les pommes.@12 / Ajouter la banane.');
-  S('Smoothie banane-pomme', 5, 'none', 'banana:2 apple:1 soymilk:400', 'Mixer tous les ingrédients.');
+  S('Smoothie banane-pomme', 5, 'laitier', 'banana:2 apple:1 milk:40', 'Mixer tous les ingrédients.');
+  S('Tartine au fromage frais', 3, 'laitier', 'bread:0.25 fromageblanc:150 honey', 'Tartiner le fromage frais et ajouter un filet de miel.');
+  // Diet-specific snacks
+  alt = true;
+  S('Cookies banane-avoine', 20, 'none', 'oats:120 banana:2 cocoa:1', 'Écraser les bananes, mélanger et cuire.@15');
+  S('Pomme et amandes', 2, 'none', 'apple:3 almonds', 'Servir les pommes avec quelques amandes.');
+  S('Clémentines et graines de courge', 2, 'none', 'clementine seeds', 'Servir les clémentines avec les graines.');
+  S('Smoothie fruits rouges-banane', 5, 'none', 'berries:150 banana:2 oatmilk:40', 'Mixer tous les ingrédients.');
+  S('Yaourt au soja et kiwi', 3, 'legumineuse', 'soyyogurt kiwi:2', 'Servir le yaourt au soja avec le kiwi.');
+  S('Tartine banane-cacao', 3, 'none', 'bread:0.25 banana:2 cocoa:1', 'Écraser la banane sur le pain et saupoudrer de cacao.');
+  S('Boules d’énergie dattes-avoine', 10, 'none', 'dates:100 oats:80 cocoa:1', 'Mixer et former des boules.');
+  S('Crêpe de sarrasin au sucre', 20, 'none', 'buckwheat:100 sugar:20 oil', 'Cuire les crêpes de sarrasin et sucrer.@12');
+  S('Banane au cacao', 3, 'none', 'banana:3 cocoa:1', 'Saupoudrer les bananes de cacao.');
+  S('Orange et kiwi', 3, 'none', 'orange:2 kiwi:2', 'Peler et couper les fruits.');
+  S('Gâteau aux pommes et sarrasin', 35, 'oeuf', 'buckwheat:120 egg:2 apple:2 sugar:50 milk:10 yeast', 'Mélanger la pâte. / Cuire au four.@30');
+  S('Muffins à la banane', 30, 'oeuf', 'flour:150 egg:2 banana:2 sugar:40 soymilk:10 yeast oil', 'Mélanger la pâte. / Cuire en moules.@20');
+  S('Ananas frais', 5, 'none', 'pineapple', 'Peler l’ananas et le couper en morceaux.');
+  S('Brochettes de fruits', 8, 'none', 'banana:1 apple:1 kiwi:1 grapes:100', 'Couper les fruits et les enfiler sur des piques.');
+  S('Mangue et banane', 5, 'none', 'mango banana:1', 'Couper les fruits en morceaux.');
+  S('Poire et raisins secs', 2, 'none', 'pear:3 raisins', 'Servir les poires avec quelques raisins secs.');
+  S('Tartine à la purée de cacahuète', 3, 'none', 'bread:0.25 peanut apple:1', 'Tartiner le pain et servir avec une pomme.');
+  S('Raisin frais', 2, 'none', 'grapes', 'Rincer et servir le raisin.');
+  S('Yaourt au soja et pomme', 3, 'legumineuse', 'soyyogurt apple:2', 'Mélanger yaourt au soja et pomme.');
+  alt = false;
+
+  // Weeknight versions of the classics, so they fit the default 35-minute setting.
+  const quick = {
+    'Poulet rôti aux pommes de terre et carottes': 'Couper pommes de terre et carottes en petits morceaux et les précuire.@8 / Rôtir le tout avec les cuisses de poulet, l’ail et le thym à 220 °C.@27',
+    'Hachis parmentier maison et salade verte': 'Cuire les pommes de terre en dés et les écraser au lait.@15 / Faire revenir le bœuf haché avec l’oignon.@8 / Monter, couvrir de fromage et gratiner.@12',
+    'Gratin dauphinois aux saucisses et haricots verts': 'Précuire les fines rondelles de pommes de terre dans le lait et la crème.@10 / Gratiner au four pendant que les saucisses dorent.@20 / Servir avec les haricots verts.',
+    'Quiche lorraine maison et salade verte': 'Étaler la pâte brisée et la précuire.@5 / Garnir de lardons et de l’appareil œufs-crème, puis cuire.@25 / Servir avec la salade verte.',
+    'Ratatouille provençale aux pois chiches et semoule': 'Couper les légumes en petits dés et les faire revenir.@10 / Mijoter avec les pois chiches.@20 / Servir sur la semoule.',
+    'Risotto au poulet et champignons': 'Faire revenir oignon, poulet et champignons.@8 / Nacrer le riz et ajouter le bouillon peu à peu.@18 / Finir avec petits pois et parmesan.',
+    'Blanquette de veau et riz': 'Couper le veau en petits morceaux et le faire blanchir.@5 / Mijoter à couvert avec carottes, oignon et champignons.@25 / Lier à la crème et servir avec le riz.',
+    'Lasagnes maison': 'Préparer la sauce bolognaise et la béchamel.@10 / Monter les lasagnes et gratiner au four.@22',
+    'Tomates farcies et riz': 'Évider les tomates et les farcir de bœuf haché. / Enfourner à 200 °C.@25 / Servir avec le riz.',
+    'Tartiflette et salade verte': 'Cuire les pommes de terre en rondelles.@12 / Faire revenir lardons et oignon.@5 / Couvrir de reblochon et gratiner.@15',
+    'Potée au chou et saucisses': 'Dorer les saucisses.@6 / Mijoter avec chou, carottes et pommes de terre en petits morceaux.@25 / Servir dans le bouillon.',
+    'Rôti de porc et pommes de terre aux carottes': 'Saisir le rôti.@6 / Enfourner à 200 °C avec pommes de terre et carottes en petits morceaux.@28 / Laisser reposer avant de trancher.',
+    'Parmentier de canard': 'Cuire les pommes de terre en dés et les écraser.@15 / Faire revenir canard, oignon et carottes.@8 / Monter et gratiner.@10',
+    'Osso buco de dinde et riz': 'Dorer la dinde.@6 / Mijoter avec carottes, oignon et tomate.@25 / Servir avec le riz.',
+    'Quiche au poulet et poireaux': 'Étaler la pâte et faire revenir poulet et poireaux.@8 / Garnir et cuire.@25',
+    'Gratin de chou-fleur au jambon et pommes de terre': 'Précuire chou-fleur et pommes de terre.@12 / Napper de béchamel avec le jambon et gratiner.@18',
+    'Quiche au saumon et épinards': 'Étaler la pâte et garnir de saumon, d’épinards et d’appareil. / Cuire au four.@25',
+    'Quiche aux poireaux': 'Étaler la pâte et faire fondre les poireaux.@8 / Garnir et cuire.@25',
+    'Clafoutis salé aux tomates et chèvre': 'Mélanger œufs, lait et farine et garnir de tomates et chèvre. / Cuire au four.@28',
+    'Gratin de lentilles et pommes de terre': 'Cuire lentilles et pommes de terre.@20 / Mélanger avec carottes et tomate et gratiner.@12',
+    'Soupe de pois cassés et pain de campagne': 'Faire revenir l’oignon.@4 / Cuire pois cassés et légumes.@28 / Mixer et servir avec le pain.',
+    'Cassoulet végétarien aux pommes de terre': 'Faire revenir oignon et ail.@4 / Mijoter haricots blancs, légumes et tomate.@28 / Servir bien chaud.',
+    'Spaghetti bolognaise maison': 'Faire revenir bœuf, oignon et carotte.@8 / Mijoter avec la tomate.@20 / Servir sur les spaghetti.',
+    'Tajine de poulet aux abricots et semoule': 'Dorer le poulet et l’oignon aux épices.@8 / Mijoter avec légumes et abricots.@22 / Servir sur la semoule.',
+    'Soupe de lentilles du Puy et pain de campagne': 'Faire revenir les légumes.@5 / Cuire avec les lentilles.@25 / Servir avec le pain de campagne.',
+    'Filet mignon à la moutarde et riz': 'Saisir le filet mignon.@8 / Finir la cuisson avec miel et moutarde.@15 / Servir avec riz et haricots.',
+    'Poulet tikka masala et riz': 'Mariner le poulet dans le yaourt épicé. / Cuire le poulet et ajouter les épinards.@15 / Servir avec le riz.',
+    'Lasagnes aux épinards et ricotta': 'Préparer la pâte fraîche et la garniture épinards-ricotta.@10 / Monter les lasagnes et gratiner.@22',
+    'Poulet basquaise et riz': 'Dorer le poulet.@8 / Mijoter avec poivrons, oignon et tomate.@22 / Servir avec le riz.',
+    'Gâteau au yaourt et citron': 'Mélanger yaourt, œufs, sucre, farine, huile et citron. / Cuire au four.@28',
+    'Cake à la banane': 'Écraser les bananes et mélanger à la pâte. / Cuire au four.@30',
+    'Far breton aux pruneaux': 'Mélanger la pâte et ajouter les pruneaux. / Cuire au four.@30',
+  };
+  for (const [t, steps] of Object.entries(quick)) {
+    const r = list.find((x) => x.title === t);
+    if (!r) throw new Error('missing quick ' + t);
+    r.timeMin = 35;
+    r.steps = steps.split(' / ').map((x) => { const m = x.match(/^(.*)@(\d+)$/); return m ? { text: m[1], timerMin: Number(m[2]) } : { text: x }; });
+  }
+  const classics = ['Poulet rôti aux pommes de terre et carottes', 'Hachis parmentier maison et salade verte', 'Blanquette de veau et riz', 'Cabillaud en papillote et riz', 'Ratatouille provençale aux pois chiches et semoule', 'Gratin dauphinois aux saucisses et haricots verts', 'Chili con carne et riz', 'Risotto au poulet et champignons', 'Curry de poulet et riz', 'Quiche lorraine maison et salade verte', 'Couscous au poulet', 'Lasagnes maison', 'Spaghetti bolognaise maison', 'Poulet basquaise et riz', 'Tomates farcies et riz', 'Endives au jambon gratinées et pommes de terre', 'Salade niçoise au thon et pommes de terre', 'Carbonara aux courgettes', 'Tartiflette et salade verte', 'Paëlla au poulet', 'Brandade de cabillaud et salade verte', 'Saumon en papillote et riz', 'Cabillaud meunière et riz', 'Parmentier de poisson', 'Tortilla espagnole et salade', 'Chakchouka et pain de campagne', 'Couscous de légumes aux pois chiches', 'Dahl de lentilles corail et riz'];
+  for (const t of classics) {
+    const r = list.find((x) => x.title === t);
+    if (!r) throw new Error('missing classic ' + t);
+    r.hebClassic = true;
+  }
 }
 
 var T=`fr`,E={fl:`Fruits & légumes`,bou:`Boucherie`,poi:`Poissonnerie`,cre:`Crèmerie`,epi:`Épicerie salée`,suc:`Épicerie sucrée`,boulang:`Boulangerie`,boi:`Boissons`},Ce=[w({packId:T,title:`Bol d’avoine pomme-cannelle`,slots:[`breakfast`],timeMin:12,protein:`laitier`,hasVeggies:!0,hasCarbs:!0,localBias:!0,allergens:[`lait`,`gluten`],dietTags:[`vege`],ingredients:[C(`Flocons d’avoine`,E.epi,60,`g`,.3),C(`Lait`,E.cre,.25,`L`,.3),C(`Pomme`,E.fl,1,`pce`,.4,!0),C(`Cannelle`,E.epi,1,`càc`,.05),C(`Miel`,E.suc,1,`càs`,.3,!0)],steps:[{text:`Verser les flocons et le lait dans une casserole. Porter à frémissement en remuant.`},{text:`Laisser épaissir 5 à 7 min à feu doux jusqu’à consistance crémeuse.`,timerMin:6},{text:`Couper la pomme en petits dés. La faire revenir 2 min à la poêle avec une pointe de beurre ou à sec.`,timerMin:2},{text:`Servir le porridge dans un bol, garnir de pomme, canneller et napper de miel.`}]}),w({packId:T,title:`Œufs cocotte aux herbes`,slots:[`breakfast`],timeMin:18,protein:`oeuf`,localBias:!0,allergens:[`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Œufs`,E.cre,4,`pce`,1.2,!0),C(`Crème fraîche`,E.cre,8,`cl`,.6),C(`Beurre`,E.cre,10,`g`,.15),C(`Persil`,E.fl,1,`botte`,.8,!0),C(`Pain de campagne`,E.boulang,.5,`pce`,1.2,!0)],steps:[{text:`Préchauffer le four à 180 °C. Beurrer 4 ramequins.`},{text:`Déposer une cuillère de crème dans chaque ramequin, casser un œuf par-dessus, saler, poivrer, parsemer de persil ciselé.`},{text:`Enfourner 10–12 min : le blanc doit être pris, le jaune encore coulant.`,timerMin:11},{text:`Servir avec des tranches de pain de campagne toastées.`}]}),w({packId:T,title:`Tartines ricotta-miel-noix`,slots:[`breakfast`,`snack`],timeMin:10,protein:`laitier`,hasCarbs:!0,localBias:!0,allergens:[`lait`,`gluten`,`fruits à coque`],dietTags:[`vege`],ingredients:[C(`Pain de campagne`,E.boulang,4,`tr.`,1,!0),C(`Ricotta`,E.cre,200,`g`,2),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Noix`,E.epi,40,`g`,1,!0)],steps:[{text:`Toaster légèrement les tranches de pain.`},{text:`Étaler généreusement la ricotta encore fraîche.`},{text:`Arroser de miel, parsemer de noix concassées. Servir aussitôt.`}]}),w({packId:T,title:`Smoothie épinards-banane-lait`,slots:[`breakfast`],timeMin:8,protein:`laitier`,hasVeggies:!0,allergens:[`lait`],dietTags:[`vege`],ingredients:[C(`Épinards frais`,E.fl,80,`g`,1,!0),C(`Banane`,E.fl,2,`pce`,.7),C(`Lait`,E.cre,.3,`L`,.35),C(`Flocons d’avoine`,E.epi,20,`g`,.1)],steps:[{text:`Laver les épinards. Éplucher les bananes.`},{text:`Mixer épinards, bananes, lait et flocons jusqu’à texture lisse et mousseuse.`,timerMin:2},{text:`Servir frais dans des verres. Ajuster l’épaisseur avec un peu de lait si besoin.`}]}),w({packId:T,title:`Crêpes nature au sarrasin (blé noir)`,slots:[`snack`],timeMin:35,protein:`laitier`,hasCarbs:!0,allergens:[`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Farine de sarrasin`,E.epi,200,`g`,1.2),C(`Œufs`,E.cre,2,`pce`,.6,!0),C(`Lait`,E.cre,.4,`L`,.45),C(`Beurre`,E.cre,30,`g`,.35),C(`Sel`,E.epi,1,`pincée`,.01)],steps:[{text:`Mélanger farine de sarrasin et sel. Creuser un puits, ajouter les œufs, puis le lait progressivement sans grumeaux.`},{text:`Laisser reposer la pâte 15 min à température ambiante.`,timerMin:15},{text:`Faire fondre un peu de beurre dans une poêle chaude. Cuire les crêpes une à une, 1–2 min par face.`,timerMin:12},{text:`Servir natures, beurrées, ou avec un peu de fromage frais.`}]}),w({packId:T,title:`Yaourt nature maison-style granola d’avoine`,slots:[`breakfast`],timeMin:15,protein:`laitier`,allergens:[`lait`,`fruits à coque`],dietTags:[`vege`],ingredients:[C(`Yaourt nature`,E.cre,500,`g`,1.6),C(`Flocons d’avoine`,E.epi,80,`g`,.35),C(`Amandes`,E.epi,40,`g`,1),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Pomme`,E.fl,1,`pce`,.4,!0)],steps:[{text:`Faire dorer à sec flocons et amandes concassées 4–5 min à la poêle en remuant ; hors du feu, enrober de miel.`,timerMin:5},{text:`Répartir le yaourt dans des bols, ajouter le crunchy tiède et des dés de pomme.`}]}),w({packId:T,title:`Omelette fromage-fines herbes`,slots:[`breakfast`],timeMin:15,protein:`oeuf`,localBias:!0,allergens:[`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Œufs`,E.cre,6,`pce`,1.8,!0),C(`Fromage râpé`,E.cre,60,`g`,.9),C(`Beurre`,E.cre,15,`g`,.2),C(`Ciboulette`,E.fl,1,`botte`,.9,!0)],steps:[{text:`Battre les œufs avec sel, poivre et ciboulette ciselée.`},{text:`Faire fondre le beurre dans une poêle. Verser les œufs, laisser prendre à feu moyen en ramenant les bords.`,timerMin:4},{text:`Parsemer le fromage, plier l’omelette, laisser fondre 1 min et servir.`,timerMin:2}]}),w({packId:T,title:`Cake citron-yaourt maison`,slots:[`snack`],timeMin:50,protein:`laitier`,hasCarbs:!0,allergens:[`gluten`,`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Farine`,E.epi,250,`g`,.4),C(`Sucre`,E.suc,150,`g`,.3),C(`Yaourt nature`,E.cre,1,`pot`,.4),C(`Œufs`,E.cre,3,`pce`,.9,!0),C(`Huile d’olive`,E.epi,8,`cl`,.8),C(`Citron`,E.fl,2,`pce`,.8),C(`Levure chimique`,E.epi,1,`sachet`,.3)],steps:[{text:`Préchauffer le four à 180 °C. Beurrer un moule à cake.`},{text:`Mélanger yaourt, œufs, sucre, zeste et jus des citrons, puis l’huile.`},{text:`Incorporer farine et levure sans trop travailler la pâte. Verser dans le moule.`},{text:`Cuire 35–40 min : la lame d’un couteau doit ressortir sèche.`,timerMin:38},{text:`Laisser refroidir 10 min avant de démouler. Couper en parts individuelles.`}]}),w({packId:T,title:`Cookies avoine-chocolat maison`,slots:[`snack`],timeMin:30,protein:`none`,hasCarbs:!0,allergens:[`gluten`,`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Flocons d’avoine`,E.epi,150,`g`,.6),C(`Farine`,E.epi,100,`g`,.2),C(`Beurre`,E.cre,80,`g`,.9),C(`Sucre`,E.suc,80,`g`,.2),C(`Œuf`,E.cre,1,`pce`,.3,!0),C(`Chocolat noir`,E.suc,100,`g`,1.5)],steps:[{text:`Préchauffer le four à 180 °C. Cremer beurre pommade et sucre, ajouter l’œuf.`},{text:`Incorporer farine, flocons et chocolat haché grossièrement.`},{text:`Former des tas sur une plaque, aplatir légèrement. Cuire 12–14 min.`,timerMin:13},{text:`Laisser refroidir sur grille : les cookies se raffermissent en refroidissant.`}]}),w({packId:T,title:`Compote de pommes maison`,slots:[`snack`,`breakfast`],timeMin:25,hasVeggies:!0,hasCarbs:!0,localBias:!0,dietTags:[`vege`,`vegan`],ingredients:[C(`Pommes`,E.fl,4,`pce`,1.6,!0),C(`Citron`,E.fl,.5,`pce`,.2),C(`Sucre`,E.suc,30,`g`,.08),C(`Cannelle`,E.epi,1,`càc`,.05)],steps:[{text:`Éplucher et couper les pommes en morceaux. Arroser de jus de citron.`},{text:`Mettre dans une casserole avec 5 cl d’eau, sucre et cannelle. Couvrir.`},{text:`Mijoter 15–20 min à feu doux jusqu’à ce que les pommes s’écrasent.`,timerMin:18},{text:`Écraser à la fourchette (rustique) ou mixer. Servir tiède ou froid.`}]}),w({packId:T,title:`Carottes rapées vinaigrette maison`,slots:[`snack`,`lunch`],timeMin:15,hasVeggies:!0,localBias:!0,dietTags:[`vege`,`vegan`],ingredients:[C(`Carottes`,E.fl,600,`g`,1.2,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Citron`,E.fl,1,`pce`,.4),C(`Moutarde`,E.epi,1,`càc`,.1),C(`Persil`,E.fl,.5,`botte`,.5,!0)],steps:[{text:`Éplucher et râper les carottes finement.`},{text:`Préparer la vinaigrette : moutarde, jus de citron, huile, sel, poivre.`},{text:`Mélanger carottes et vinaigrette, parsemer de persil. Servir frais.`}]}),w({packId:T,title:`Banana bread maison`,slots:[`snack`],timeMin:55,protein:`none`,hasCarbs:!0,allergens:[`gluten`,`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Banane`,E.fl,3,`pce`,1),C(`Farine`,E.epi,200,`g`,.35),C(`Œufs`,E.cre,2,`pce`,.6,!0),C(`Beurre`,E.cre,80,`g`,.9),C(`Sucre`,E.suc,80,`g`,.2),C(`Levure chimique`,E.epi,1,`sachet`,.3)],steps:[{text:`Préchauffer le four à 175 °C. Écraser les bananes bien mûres.`},{text:`Mélanger beurre fondu, sucre, œufs, puis bananes. Incorporer farine et levure.`},{text:`Verser dans un moule beurré. Cuire 40–45 min.`,timerMin:42},{text:`Laisser refroidir avant de trancher.`}]}),w({packId:T,title:`Houmous maison et bâtonnets de légumes`,slots:[`snack`],timeMin:20,protein:`legumineuse`,hasVeggies:!0,allergens:[`sesame`],dietTags:[`vege`,`vegan`],ingredients:[C(`Pois chiches secs (cuits)`,E.epi,250,`g`,1.2),C(`Tahin (purée de sésame)`,E.epi,2,`càs`,.8),C(`Citron`,E.fl,1,`pce`,.4),C(`Ail`,E.fl,1,`gousse`,.1,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Carottes`,E.fl,3,`pce`,.7,!0),C(`Concombre`,E.fl,1,`pce`,.9,!0)],steps:[{text:`Égoutter les pois chiches cuits. Mixer avec tahin, ail, jus de citron, 4 cl d’eau, sel.`,timerMin:3},{text:`Ajouter l’huile en filet jusqu’à texture onctueuse. Goûter et rectifier.`},{text:`Couper carottes et concombre en bâtonnets. Servir autour du houmous.`}]}),w({packId:T,title:`Poulet rôti aux pommes de terre et carottes`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:55,protein:`viande`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`],ingredients:[C(`Cuisses de poulet`,E.bou,800,`g`,6.5,!0),C(`Pommes de terre`,E.fl,800,`g`,1.6,!0),C(`Carottes`,E.fl,400,`g`,.8,!0),C(`Ail`,E.fl,3,`gousses`,.2,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Thym`,E.fl,4,`branches`,.5,!0)],steps:[{text:`Préchauffer le four à 200 °C. Couper pommes de terre et carottes en morceaux réguliers.`},{text:`Dans un plat, mélanger légumes, ail en chemise, thym, huile, sel, poivre. Disposer les cuisses par-dessus, peau vers le haut.`},{text:`Enfourner 45–50 min : la peau doit être croustillante, les jus clairs.`,timerMin:48},{text:`Laisser reposer 5 min. Servir cuisses et légumes nappés du jus de cuisson.`}]}),w({packId:T,title:`Spaghetti bolognaise maison`,slots:[`lunch`,`dinner`],timeMin:40,protein:`viande`,hasVeggies:!0,hasCarbs:!0,cuisines:[`italienne`],allergens:[`gluten`],ingredients:[C(`Pâtes`,E.epi,400,`g`,1),C(`Bœuf haché`,E.bou,400,`g`,5.5),C(`Tomates concassées`,E.epi,400,`g`,1.1),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Carotte`,E.fl,1,`pce`,.25,!0),C(`Ail`,E.fl,2,`gousses`,.15,!0),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Émincer oignon, carotte et ail. Faire revenir 5 min dans l’huile.`,timerMin:5},{text:`Ajouter le bœuf haché, le faire colorer en l’émiettant.`,timerMin:8},{text:`Verser les tomates concassées, saler, poivrer, une pincée de sucre. Mijoter 15–20 min.`,timerMin:18},{text:`Cuire les spaghetti al dente dans une grande eau salée. Égoutter, mélanger à la sauce ou servir nappé.`,timerMin:10}]}),w({packId:T,title:`Pavé de saumon, riz et brocoli vapeur`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:30,protein:`poisson`,hasVeggies:!0,hasCarbs:!0,cuisines:[`française`],allergens:[`poisson`],ingredients:[C(`Pavés de saumon`,E.poi,4,`pce`,10),C(`Riz`,E.epi,300,`g`,1.2),C(`Brocoli`,E.fl,1,`pce`,1.6,!0),C(`Citron`,E.fl,1,`pce`,.4),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Rincer le riz, le cuire 12 min à l’eau frémissante salée puis égoutter.`,timerMin:12},{text:`Couper le brocoli en bouquets ; cuire à la vapeur 8 min (encore croquant).`,timerMin:8},{text:`Poêler le saumon peau vers le bas 4 min, retourner 3 min, sel, poivre, filet de citron.`,timerMin:7},{text:`Dresser riz, brocoli et saumon. Arroser d’un filet d’huile d’olive.`}]}),w({packId:T,title:`Dahl de lentilles corail au lait de coco`,slots:[`lunch`,`dinner`],timeMin:35,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,cuisines:[`indienne`],dietTags:[`vege`,`vegan`],ingredients:[C(`Lentilles corail`,E.epi,300,`g`,1.8),C(`Lait de coco`,E.epi,400,`ml`,2),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Ail`,E.fl,2,`gousses`,.15,!0),C(`Curcuma`,E.epi,1,`càc`,.1),C(`Cumin`,E.epi,1,`càc`,.1),C(`Épinards frais`,E.fl,150,`g`,1.2,!0),C(`Riz`,E.epi,250,`g`,1)],steps:[{text:`Faire revenir oignon et ail, ajouter curcuma et cumin 1 min.`},{text:`Ajouter lentilles, lait de coco et 40 cl d’eau. Mijoter 20 min en remuant.`,timerMin:20},{text:`Incorporer les épinards en fin de cuisson jusqu’à ce qu’ils tombent.`},{text:`Servir avec du riz basmati cuit à part.`,timerMin:12}]}),w({packId:T,title:`Quiche lorraine traditionnelle`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:50,protein:`viande`,hasCarbs:!0,cuisines:[`française`],allergens:[`gluten`,`oeuf`,`lait`],ingredients:[C(`Farine`,E.epi,200,`g`,.35),C(`Beurre`,E.cre,100,`g`,1.1),C(`Lardons`,E.bou,200,`g`,2.8),C(`Œufs`,E.cre,3,`pce`,.9,!0),C(`Crème fraîche`,E.cre,20,`cl`,1.2),C(`Lait`,E.cre,10,`cl`,.15),C(`Fromage râpé`,E.cre,80,`g`,1.1)],steps:[{text:`Pâte brisée : sable beurre froid et farine, ajouter 5 cl d’eau froide, former une boule, filmer, réserver 20 min au frais.`,timerMin:20},{text:`Étaler la pâte, foncer un moule, piquer. Faire rissoler les lardons, égoutter.`},{text:`Battre œufs, crème, lait, sel, poivre. Répartir lardons et fromage, verser l’appareil.`},{text:`Cuire 30–35 min à 180 °C jusqu’à dorure.`,timerMin:33}]}),w({packId:T,title:`Buddha bowl quinoa, pois chiches et avocat`,slots:[`snack`],timeMin:30,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`healthy`],dietTags:[`vege`],ingredients:[C(`Quinoa`,E.epi,250,`g`,2.2),C(`Pois chiches secs (cuits)`,E.epi,250,`g`,1.2),C(`Avocat`,E.fl,2,`pce`,2.5),C(`Tomates cerises`,E.fl,250,`g`,2,!0),C(`Concombre`,E.fl,1,`pce`,.9,!0),C(`Citron`,E.fl,1,`pce`,.4),C(`Huile d’olive`,E.epi,3,`càs`,.4)],steps:[{text:`Rincer le quinoa, le cuire 15 min dans deux volumes d’eau salée ; égoutter.`,timerMin:15},{text:`Rincer les pois chiches. Couper avocat, tomates, concombre.`},{text:`Répartir quinoa et garnitures dans les bols. Assaisonner citron, huile, sel, poivre.`}]}),w({packId:T,title:`Omelette champignons et salade verte`,slots:[`lunch`],timeMin:20,protein:`oeuf`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`],allergens:[`oeuf`],dietTags:[`vege`],ingredients:[C(`Œufs`,E.cre,8,`pce`,2.4,!0),C(`Champignons`,E.fl,400,`g`,2.2,!0),C(`Salade verte`,E.fl,1,`pièce`,1.5,!0),C(`Huile d’olive`,E.epi,2,`càs`,.3),C(`Beurre`,E.cre,15,`g`,.2)],steps:[{text:`Émincer les champignons, les faire revenir à feu vif jusqu’à évaporation de l’eau.`,timerMin:6},{text:`Battre les œufs, saler. Dans le beurre, cuire l’omelette, ajouter les champignons, plier.`,timerMin:5},{text:`Assaisonner la salade (huile, vinaigre ou citron). Servir à côté.`}]}),w({packId:T,title:`Tajine poulet-abricots à la semoule`,slots:[`lunch`,`dinner`],timeMin:50,protein:`viande`,hasVeggies:!0,hasCarbs:!0,cuisines:[`maghrebine`],ingredients:[C(`Blancs de poulet`,E.bou,600,`g`,7),C(`Abricots secs`,E.suc,150,`g`,2),C(`Oignons`,E.fl,2,`pce`,.5,!0),C(`Semoule`,E.epi,300,`g`,1.2),C(`Cumin`,E.epi,1,`càc`,.1),C(`Cannelle`,E.epi,.5,`càc`,.05),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Faire dorer les morceaux de poulet et les oignons émincés dans l’huile.`,timerMin:8},{text:`Ajouter épices, abricots, 30 cl d’eau. Couvrir et mijoter 30 min.`,timerMin:30},{text:`Préparer la semoule : eau bouillante salée à parts égales, laisser gonfler 5 min, égrener à la fourchette.`,timerMin:5},{text:`Servir le tajine nappant la semoule.`}]}),w({packId:T,title:`Cabillaud pané maison et légumes rôtis`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:35,protein:`poisson`,hasVeggies:!0,hasCarbs:!0,cuisines:[`française`],allergens:[`poisson`,`gluten`,`oeuf`],ingredients:[C(`Filets de cabillaud`,E.poi,600,`g`,9),C(`Chapelure maison (pain râpé)`,E.boulang,100,`g`,.4),C(`Œuf`,E.cre,1,`pce`,.3,!0),C(`Farine`,E.epi,40,`g`,.1),C(`Pommes de terre`,E.fl,600,`g`,1.2,!0),C(`Courgettes`,E.fl,2,`pce`,1.5,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4)],steps:[{text:`Préchauffer le four à 200 °C. Couper pommes de terre et courgettes, les huiler, enfourner 25 min.`,timerMin:25},{text:`Passer le poisson dans farine, œuf battu, puis chapelure.`},{text:`Poêler 3–4 min par face jusqu’à dorure.`,timerMin:8},{text:`Servir avec les légumes rôtis et un quartier de citron.`}]}),w({packId:T,title:`Chili sin carne aux haricots rouges`,slots:[`lunch`,`dinner`],timeMin:35,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,cuisines:[`mexicane`],dietTags:[`vege`,`vegan`],ingredients:[C(`Haricots rouges (conserve)`,E.epi,400,`g`,1.2),C(`Maïs en grains (conserve nature)`,E.epi,200,`g`,1),C(`Tomates concassées`,E.epi,400,`g`,1.1),C(`Poivron`,E.fl,2,`pce`,2,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Cumin`,E.epi,1,`càc`,.1),C(`Riz`,E.epi,300,`g`,1.2)],steps:[{text:`Faire revenir oignon et poivrons. Ajouter cumin 30 secondes.`},{text:`Ajouter haricots, maïs, tomates. Mijoter 20 min.`,timerMin:20},{text:`Cuire le riz à part. Servir le chili sur le riz.`,timerMin:12}]}),w({packId:T,title:`Risotto crémeux aux champignons`,slots:[`lunch`,`dinner`],timeMin:40,protein:`laitier`,hasVeggies:!0,hasCarbs:!0,cuisines:[`italienne`],allergens:[`lait`],dietTags:[`vege`],ingredients:[C(`Riz arborio`,E.epi,300,`g`,2.2),C(`Champignons`,E.fl,400,`g`,2.2,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Bouillon de légumes (fait maison ou cubes)`,E.epi,1,`L`,1.2),C(`Parmesan`,E.cre,80,`g`,2),C(`Beurre`,E.cre,30,`g`,.35)],steps:[{text:`Faire revenir champignons et oignon. Ajouter le riz, nacrer 2 min.`},{text:`Mouiller louche par louche avec le bouillon chaud en remuant jusqu’à absorption, ~18–20 min.`,timerMin:20},{text:`Hors du feu, incorporer beurre et parmesan. Rectifier l’assaisonnement. Servir aussitôt.`}]}),w({packId:T,title:`Steak haché, purée maison et haricots verts`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:35,protein:`viande`,hasVeggies:!0,hasCarbs:!0,cuisines:[`française`],allergens:[`lait`],ingredients:[C(`Steaks hachés`,E.bou,4,`pce`,6),C(`Pommes de terre`,E.fl,1,`kg`,2,!0),C(`Lait`,E.cre,15,`cl`,.2),C(`Beurre`,E.cre,40,`g`,.45),C(`Haricots verts`,E.fl,500,`g`,2.5,!0)],steps:[{text:`Cuire les pommes de terre à l’eau salée 20 min. Égoutter, écraser avec lait chaud et beurre.`,timerMin:20},{text:`Équeuter les haricots, les cuire 10–12 min à l’eau bouillante salée.`,timerMin:11},{text:`Poêler les steaks 3–4 min par face selon cuisson désirée.`,timerMin:8},{text:`Dresser purée, steak et haricots.`}]}),w({packId:T,title:`Salade niçoise au thon naturel`,slots:[`lunch`,`dinner`],timeMin:25,protein:`poisson`,hasVeggies:!0,localBias:!0,cuisines:[`française`],allergens:[`poisson`,`oeuf`],ingredients:[C(`Thon au naturel (boîte)`,E.epi,2,`boîtes`,3.2),C(`Haricots verts`,E.fl,300,`g`,1.8,!0),C(`Tomates`,E.fl,4,`pce`,2,!0),C(`Œufs`,E.cre,4,`pce`,1.2,!0),C(`Olives noires`,E.epi,80,`g`,1.5),C(`Huile d’olive`,E.epi,3,`càs`,.4)],steps:[{text:`Cuire les œufs durs 9 min ; cuire les haricots 8–10 min. Rafraîchir.`,timerMin:10},{text:`Couper tomates et œufs. Égoutter le thon.`},{text:`Disposer le tout, olives, vinaigrette huile-citron. Servir frais.`}]}),w({packId:T,title:`Curry de pois chiches épinards`,slots:[`lunch`,`dinner`],timeMin:30,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,cuisines:[`indienne`],dietTags:[`vege`,`vegan`],ingredients:[C(`Pois chiches secs (cuits)`,E.epi,400,`g`,1.8),C(`Lait de coco`,E.epi,400,`ml`,2),C(`Épinards frais`,E.fl,200,`g`,1.5,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Curry (épices mélangées)`,E.epi,1,`càs`,.2),C(`Riz`,E.epi,300,`g`,1.2)],steps:[{text:`Faire revenir l’oignon, ajouter le curry 1 min.`},{text:`Pois chiches + lait de coco : mijoter 15 min.`,timerMin:15},{text:`Incorporer les épinards. Servir avec riz.`,timerMin:12}]}),w({packId:T,title:`Pizza margherita pâte maison`,slots:[`snack`],timeMin:45,protein:`laitier`,hasCarbs:!0,cuisines:[`italienne`],allergens:[`gluten`,`lait`],dietTags:[`vege`],ingredients:[C(`Farine`,E.epi,400,`g`,.6),C(`Levure de boulanger`,E.epi,1,`sachet`,.5),C(`Tomates concassées`,E.epi,300,`g`,.9),C(`Mozzarella`,E.cre,250,`g`,2.5),C(`Basilic`,E.fl,1,`botte`,1.2,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4)],steps:[{text:`Pâte : farine, levure, 25 cl d’eau tiède, 1 càs d’huile, sel. Pétrir 8 min, lever 30 min au chaud.`,timerMin:30},{text:`Étaler, napper de tomates assaisonnées, mozzarella. Four très chaud 220 °C, 12–15 min.`,timerMin:14},{text:`Ajouter le basilic hors du four. Couper et servir.`}]}),w({packId:T,title:`Wok de légumes et nouilles de riz`,slots:[`lunch`,`dinner`],timeMin:25,course:`plat`,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,cuisines:[`asiatique`],allergens:[`soja`],dietTags:[`vege`,`vegan`],ingredients:[C(`Nouilles de riz`,E.epi,250,`g`,2),C(`Carottes`,E.fl,2,`pce`,.5,!0),C(`Poivron`,E.fl,2,`pce`,2,!0),C(`Courgette`,E.fl,1,`pce`,.8,!0),C(`Gingembre`,E.fl,1,`morceau`,.5),C(`Ail`,E.fl,2,`gousses`,.15,!0),C(`Sauce soja`,E.epi,4,`càs`,.5),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Réhydrater les nouilles selon le paquet (eau chaude).`},{text:`Julienner les légumes. Faire sauter ail et gingembre, puis légumes à feu vif 6–8 min.`,timerMin:8},{text:`Ajouter nouilles et sauce soja, mélanger 2 min. Servir aussitôt.`,timerMin:2}]}),w({packId:T,title:`Gratin dauphinois et saucisses de Toulouse`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:55,protein:`viande`,hasCarbs:!0,localBias:!0,cuisines:[`française`],allergens:[`lait`],ingredients:[C(`Pommes de terre`,E.fl,1,`kg`,2,!0),C(`Crème liquide`,E.cre,40,`cl`,1.8),C(`Lait`,E.cre,20,`cl`,.25),C(`Ail`,E.fl,2,`gousses`,.15,!0),C(`Saucisses de Toulouse`,E.bou,4,`pce`,5.5,!0)],steps:[{text:`Préchauffer à 170 °C. Frotter un plat avec l’ail. Couper les pommes de terre en fines rondelles.`},{text:`Disposer en couches, saler, poivrer. Verser crème + lait. Enfourner 45 min.`,timerMin:45},{text:`Poêler ou rôtir les saucisses 20 min en parallèle.`,timerMin:20},{text:`Servir gratin crémeux et saucisses.`}]}),w({packId:T,title:`Soupe de lentilles vertes du Puy`,slots:[`lunch`,`dinner`],timeMin:40,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`],dietTags:[`vege`],ingredients:[C(`Lentilles vertes`,E.epi,300,`g`,2,!0),C(`Carottes`,E.fl,3,`pce`,.7,!0),C(`Poireau`,E.fl,1,`pce`,1,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Pain de campagne`,E.boulang,.5,`pce`,1.5,!0),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Faire suer oignon, carottes et poireau émincés dans l’huile.`,timerMin:8},{text:`Ajouter lentilles rincées et 1,2 L d’eau. Mijoter 25–30 min.`,timerMin:28},{text:`Rectifier l’assaisonnement. Servir avec pain grillé.`}]}),w({packId:T,title:`Tacos poulet maison (tortillas farine)`,slots:[`snack`],timeMin:30,protein:`viande`,hasVeggies:!0,hasCarbs:!0,cuisines:[`mexicane`],allergens:[`gluten`,`lait`],ingredients:[C(`Farine`,E.epi,300,`g`,.5),C(`Blancs de poulet`,E.bou,500,`g`,6),C(`Tomates`,E.fl,3,`pce`,1.5,!0),C(`Salade`,E.fl,1,`pièce`,1.2,!0),C(`Fromage râpé`,E.cre,100,`g`,1.4),C(`Cumin`,E.epi,1,`càc`,.1),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Tortillas : pétrir farine, 15 cl d’eau, 1 càs d’huile, sel. Diviser en 8, étaler, cuire 1 min/face à la poêle sèche.`,timerMin:15},{text:`Émincer le poulet, le poêler avec cumin, sel, poivre.`,timerMin:10},{text:`Garnir tortillas de poulet, tomate, salade, fromage. Plier et servir.`}]}),w({packId:T,title:`Filet mignon miel-moutarde, riz et haricots`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:45,protein:`viande`,hasVeggies:!0,hasCarbs:!0,cuisines:[`française`],ingredients:[C(`Filet mignon de porc`,E.bou,600,`g`,8),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Moutarde`,E.epi,2,`càs`,.3),C(`Haricots plats`,E.fl,500,`g`,2.5,!0),C(`Riz`,E.epi,250,`g`,1)],steps:[{text:`Mélanger miel et moutarde. Napper le filet. Four 180 °C, 35 min.`,timerMin:35},{text:`Cuire riz et haricots à part.`,timerMin:12},{text:`Trancher le filet, servir avec jus de cuisson, riz et haricots.`}]}),w({packId:T,title:`Gnocchis pomme de terre sauce tomate basilic`,slots:[`lunch`,`dinner`],timeMin:50,course:`plat`,protein:`laitier`,hasVeggies:!0,hasCarbs:!0,cuisines:[`italienne`],allergens:[`gluten`,`oeuf`],dietTags:[`vege`],ingredients:[C(`Pommes de terre`,E.fl,800,`g`,1.6,!0),C(`Farine`,E.epi,200,`g`,.35),C(`Œuf`,E.cre,1,`pce`,.3,!0),C(`Tomates concassées`,E.epi,400,`g`,1.1),C(`Basilic`,E.fl,1,`botte`,1.2,!0),C(`Parmesan`,E.cre,60,`g`,1.5)],steps:[{text:`Cuire les pommes de terre en robe des champs, les écraser encore chaudes. Incorporer œuf et farine jusqu’à pâte souple.`,timerMin:25},{text:`Former des boudins, couper des gnocchis, les marquer à la fourchette.`},{text:`Les plonger dans l’eau bouillante salée : les retirer dès qu’ils remontent.`,timerMin:3},{text:`Napper de tomates mijotées 10 min avec basilic, parmesan.`,timerMin:10}]}),w({packId:T,title:`Poulet tikka yaourt-épices et riz`,slots:[`lunch`,`dinner`],timeMin:40,protein:`viande`,hasCarbs:!0,cuisines:[`indienne`],allergens:[`lait`],ingredients:[C(`Blancs de poulet`,E.bou,600,`g`,7),C(`Yaourt nature`,E.cre,150,`g`,.6),C(`Curcuma`,E.epi,1,`càc`,.1),C(`Cumin`,E.epi,1,`càc`,.1),C(`Paprika`,E.epi,1,`càc`,.1),C(`Riz`,E.epi,300,`g`,1.2),C(`Concombre`,E.fl,1,`pce`,.9,!0)],steps:[{text:`Mélanger yaourt et épices. Enrober le poulet coupé en cubes ; mariner 15 min (ou plus).`,timerMin:15},{text:`Cuire à la poêle ou au four 15–18 min.`,timerMin:16},{text:`Servir avec riz et concombre en rondelles.`}]}),w({packId:T,title:`Salade lentilles tièdes au chèvre`,slots:[`lunch`,`dinner`],timeMin:30,protein:`laitier`,hasVeggies:!0,localBias:!0,cuisines:[`française`],allergens:[`lait`,`fruits à coque`],dietTags:[`vege`],ingredients:[C(`Lentilles vertes`,E.epi,250,`g`,1.8,!0),C(`Bûche de chèvre`,E.cre,1,`pce`,2.8,!0),C(`Noix`,E.epi,40,`g`,1,!0),C(`Salade verte`,E.fl,1,`pièce`,1.5,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Moutarde`,E.epi,1,`càc`,.1)],steps:[{text:`Cuire les lentilles 20–25 min dans l’eau aromatisée (laurier si dispo). Égoutter.`,timerMin:22},{text:`Vinaigrette moutarde-huile. Mélanger lentilles tièdes, salade, chèvre en rondelles, noix.`}]}),w({packId:T,title:`Hachis Parmentier maison`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:50,protein:`viande`,hasCarbs:!0,cuisines:[`française`],allergens:[`lait`],ingredients:[C(`Bœuf haché`,E.bou,500,`g`,6),C(`Pommes de terre`,E.fl,1,`kg`,2,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Lait`,E.cre,15,`cl`,.2),C(`Beurre`,E.cre,40,`g`,.45),C(`Fromage râpé`,E.cre,80,`g`,1.1)],steps:[{text:`Purée : pommes de terre cuites, écrasées au lait et beurre.`,timerMin:20},{text:`Faire revenir oignon et bœuf. Assaisonner.`,timerMin:10},{text:`Coucher la viande dans un plat, couvrir de purée et fromage. Gratiner 15 min à 200 °C.`,timerMin:15}]}),w({packId:T,title:`Ratatouille provençale et semoule`,slots:[`lunch`,`dinner`],timeMin:45,course:`plat`,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`],dietTags:[`vege`,`vegan`],ingredients:[C(`Courgettes`,E.fl,2,`pce`,1.5,!0),C(`Aubergine`,E.fl,1,`pce`,1.5,!0),C(`Poivrons`,E.fl,2,`pce`,2,!0),C(`Tomates`,E.fl,4,`pce`,2,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Semoule`,E.epi,300,`g`,1.2),C(`Huile d’olive`,E.epi,4,`càs`,.5)],steps:[{text:`Couper tous les légumes en dés. Faire revenir oignon, puis aubergine, poivrons, courgettes, tomates par étapes.`,timerMin:25},{text:`Laisser mijoter ensemble 15 min à feu doux.`,timerMin:15},{text:`Semoule gonflée à l’eau bouillante. Servir la ratatouille à côté.`,timerMin:5}]}),w({packId:T,title:`Croque-monsieur gratiné et salade`,slots:[`snack`],timeMin:20,protein:`laitier`,hasCarbs:!0,cuisines:[`française`],allergens:[`gluten`,`lait`],ingredients:[C(`Pain de campagne`,E.boulang,8,`tr.`,1.5,!0),C(`Jambon blanc`,E.bou,4,`tr.`,2.5),C(`Fromage râpé`,E.cre,150,`g`,2),C(`Beurre`,E.cre,30,`g`,.35),C(`Lait`,E.cre,20,`cl`,.25),C(`Farine`,E.epi,20,`g`,.05),C(`Salade verte`,E.fl,1,`pièce`,1.5,!0)],steps:[{text:`Béchamel express : faire roux beurre-farine, ajouter lait, épaissir 3 min.`,timerMin:5},{text:`Assembler croques (pain, jambon, fromage), napper de béchamel et fromage.`},{text:`Gratiner 8–10 min à 200 °C. Servir avec salade.`,timerMin:10}]}),w({packId:T,title:`Bœuf bourguignon express`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:60,protein:`viande`,hasVeggies:!0,hasCarbs:!0,cuisines:[`française`],ingredients:[C(`Bœuf à mijoter`,E.bou,700,`g`,9),C(`Carottes`,E.fl,4,`pce`,1,!0),C(`Champignons`,E.fl,250,`g`,1.5,!0),C(`Oignons`,E.fl,2,`pce`,.5,!0),C(`Vin rouge`,E.boi,40,`cl`,3.5),C(`Pommes de terre`,E.fl,800,`g`,1.6,!0),C(`Farine`,E.epi,20,`g`,.05)],steps:[{text:`Fariner et dorer la viande. Réserver. Faire revenir oignons, carottes, champignons.`},{text:`Remettre la viande, verser le vin. Mijoter 45 min à feu doux.`,timerMin:45},{text:`Cuire les pommes de terre à la vapeur. Servir le bourguignon nappant.`,timerMin:20}]}),w({packId:T,title:`Wraps thon-crudités (galettes farine maison)`,slots:[`snack`],timeMin:25,protein:`poisson`,hasVeggies:!0,hasCarbs:!0,cuisines:[`healthy`],allergens:[`poisson`,`gluten`,`lait`],ingredients:[C(`Farine`,E.epi,250,`g`,.4),C(`Thon au naturel (boîte)`,E.epi,2,`boîtes`,3.2),C(`Yaourt nature`,E.cre,3,`càs`,.3),C(`Salade`,E.fl,1,`pièce`,1.2,!0),C(`Tomates`,E.fl,2,`pce`,1,!0),C(`Maïs en grains (conserve nature)`,E.epi,150,`g`,.8)],steps:[{text:`Galettes : pâte farine + eau + pincée de sel, cuire à la poêle sèche.`,timerMin:12},{text:`Mélanger thon, yaourt, maïs. Garnir avec salade et tomate. Rouler.`}]}),w({packId:T,title:`Lasagnes épinards-ricotta maison`,slots:[`lunch`,`dinner`],timeMin:55,protein:`laitier`,hasVeggies:!0,hasCarbs:!0,cuisines:[`italienne`],allergens:[`gluten`,`lait`,`oeuf`],dietTags:[`vege`],ingredients:[C(`Farine`,E.epi,300,`g`,.5),C(`Œufs`,E.cre,3,`pce`,.9,!0),C(`Ricotta`,E.cre,250,`g`,2.5),C(`Épinards frais`,E.fl,400,`g`,2.5,!0),C(`Tomates concassées`,E.epi,400,`g`,1.1),C(`Mozzarella`,E.cre,150,`g`,1.8)],steps:[{text:`Pâte à lasagnes : farine + œufs, pétrir, laisser reposer 20 min, étaler en feuilles.`,timerMin:25},{text:`Faire tomber les épinards, mélanger à la ricotta, saler.`},{text:`Alterner feuilles, ricotta-épinards, tomates. Terminer par mozzarella. Cuire 30 min à 180 °C.`,timerMin:30}]}),w({packId:T,title:`Soupe courge-carotte au lait de coco`,slots:[`lunch`,`dinner`],timeMin:35,hasVeggies:!0,localBias:!0,cuisines:[`française`,`healthy`],dietTags:[`vege`,`vegan`],ingredients:[C(`Courge butternut`,E.fl,800,`g`,2.5,!0),C(`Carottes`,E.fl,3,`pce`,.7,!0),C(`Oignon`,E.fl,1,`pce`,.3,!0),C(`Lait de coco`,E.epi,200,`ml`,1.2),C(`Pain de campagne`,E.boulang,.5,`pce`,1.5,!0)],steps:[{text:`Faire suer l’oignon, ajouter courge et carottes en cubes, couvrir d’eau à hauteur.`},{text:`Mijoter 25 min. Mixer, ajouter lait de coco, saler.`,timerMin:25},{text:`Servir avec pain grillé.`}]}),w({packId:T,title:`Pâtes aglio e olio au persil`,slots:[`lunch`,`dinner`],timeMin:18,hasCarbs:!0,hasVeggies:!0,cuisines:[`italienne`],allergens:[`gluten`],dietTags:[`vege`,`vegan`],ingredients:[C(`Pâtes`,E.epi,400,`g`,1),C(`Ail`,E.fl,4,`gousse`,.3,!0),C(`Huile d’olive`,E.epi,6,`cl`,.7),C(`Persil`,E.fl,1,`botte`,.9,!0),C(`Parmesan`,E.cre,40,`g`,1)],steps:[{text:`Porter une grande casserole d’eau salée à ébullition. Cuire les pâtes al dente.`,timerMin:9},{text:`Pendant ce temps, faire blondir l’ail en lamelles dans l’huile à feu doux (ne pas brûler).`},{text:`Égoutter les pâtes en réservant une louche d’eau de cuisson. Mélanger aux ail-huile, ajouter l’eau, persil ciselé, parmesan.`}]}),w({packId:T,title:`Poulet poêlé citron-thym et riz minute`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:20,protein:`viande`,hasCarbs:!0,localBias:!0,cuisines:[`française`],ingredients:[C(`Blancs de poulet`,E.bou,500,`g`,6),C(`Citron`,E.fl,1,`pce`,.4),C(`Thym`,E.epi,1,`càc`,.1,!0),C(`Riz`,E.epi,250,`g`,.9),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Lancer le riz à l’eau bouillante salée (environ 12 min).`,timerMin:12},{text:`Couper les blancs en escalopes. Saisir 3–4 min par face à feu vif dans l’huile.`,timerMin:8},{text:`Déglacer au jus de citron, parsemer de thym, saler, poivrer. Servir avec le riz égoutté.`}]}),w({packId:T,title:`Salade de tomates mozzarella basilic`,slots:[`lunch`,`dinner`],timeMin:12,protein:`laitier`,hasVeggies:!0,localBias:!0,cuisines:[`italienne`],allergens:[`lait`],dietTags:[`vege`],ingredients:[C(`Tomates`,E.fl,4,`pce`,2.2,!0),C(`Mozzarella`,E.cre,250,`g`,2.4),C(`Basilic`,E.fl,1,`botte`,1.5,!0),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Pain de campagne`,E.boulang,.5,`pce`,1.2,!0)],steps:[{text:`Couper tomates et mozzarella en tranches. Alterner sur un plat.`},{text:`Parsemer de basilic, arroser d’huile, fleur de sel et poivre. Servir avec pain.`}]}),w({packId:T,title:`Œufs brouillés aux champignons`,slots:[`dinner`],timeMin:15,protein:`oeuf`,hasVeggies:!0,hasCarbs:!0,localBias:!0,allergens:[`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Œufs`,E.cre,8,`pce`,2.4,!0),C(`Champignons`,E.fl,300,`g`,1.8,!0),C(`Beurre`,E.cre,20,`g`,.25),C(`Persil`,E.fl,.5,`botte`,.5,!0),C(`Pain de campagne`,E.boulang,.5,`pce`,1.2,!0)],steps:[{text:`Faire revenir les champignons émincés au beurre 5 min.`,timerMin:5},{text:`Battre les œufs, verser sur les champignons, remuer doucement jusqu’à juste pris.`,timerMin:4},{text:`Parsemer de persil. Servir avec pain toasté.`}]}),w({packId:T,title:`Wraps crudités-thon yaourt`,slots:[`snack`],timeMin:15,protein:`poisson`,hasVeggies:!0,hasCarbs:!0,allergens:[`poisson`,`gluten`,`lait`],ingredients:[C(`Farine`,E.epi,200,`g`,.3),C(`Thon au naturel (boîte)`,E.epi,2,`pce`,3.4),C(`Yaourt nature`,E.cre,2,`pot`,.8),C(`Carottes`,E.fl,2,`pce`,.5,!0),C(`Salade`,E.fl,1,`pce`,1.5,!0)],steps:[{text:`Galettes express : farine + 12 cl d’eau + pincée de sel, cuire 1 min/face à la poêle sèche (4 galettes).`,timerMin:8},{text:`Mélanger thon égoutté et yaourt. Râper les carottes.`},{text:`Garnir chaque galette de salade, carotte, thon-yaourt. Rouler et servir.`}]}),w({packId:T,title:`Sauté de courgettes à l’ail et semoule`,slots:[`lunch`,`dinner`],timeMin:18,course:`plat`,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`,`maghrebine`],dietTags:[`vege`,`vegan`],ingredients:[C(`Courgettes`,E.fl,4,`pce`,3.2,!0),C(`Ail`,E.fl,3,`gousse`,.2,!0),C(`Semoule`,E.epi,250,`g`,.8),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Cumin`,E.epi,1,`càc`,.1)],steps:[{text:`Couvrir la semoule d’eau bouillante salée à parts égales ; laisser gonfler 5 min sous un torchon.`,timerMin:5},{text:`Faire sauter les courgettes en demi-lunes avec l’ail 8–10 min, cumin, sel.`,timerMin:9},{text:`Égrener la semoule à la fourchette, servir avec les courgettes.`}]}),w({packId:T,title:`Filet de cabillaud meunière express`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:20,protein:`poisson`,hasVeggies:!0,allergens:[`poisson`,`gluten`,`lait`],ingredients:[C(`Filets de cabillaud`,E.poi,500,`g`,8),C(`Farine`,E.epi,40,`g`,.1),C(`Beurre`,E.cre,30,`g`,.35),C(`Citron`,E.fl,1,`pce`,.4),C(`Haricots verts`,E.fl,400,`g`,2,!0)],steps:[{text:`Porter une casserole d’eau salée à ébullition ; cuire les haricots verts 8 min.`,timerMin:8},{text:`Fariner les filets. Cuire au beurre 3–4 min par face. Arroser de citron.`,timerMin:8},{text:`Servir cabillaud et haricots bien égouttés.`}]}),w({packId:T,title:`Tartine chèvre-miel et salade`,slots:[`lunch`,`snack`],timeMin:10,protein:`laitier`,hasVeggies:!0,localBias:!0,allergens:[`lait`,`gluten`],dietTags:[`vege`],ingredients:[C(`Pain de campagne`,E.boulang,4,`tr.`,1.2,!0),C(`Bûche de chèvre`,E.cre,1,`pce`,2.8,!0),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Salade`,E.fl,1,`pce`,1.5,!0),C(`Huile d’olive`,E.epi,1,`càs`,.15)],steps:[{text:`Toaster le pain. Déposer des rondelles de chèvre, napper de miel, passer 2 min sous le grill.`,timerMin:2},{text:`Assaisonner la salade d’huile et servir à côté.`}]}),w({packId:T,title:`Fromage blanc fruits frais et miel`,slots:[`snack`,`breakfast`],timeMin:8,protein:`laitier`,allergens:[`lait`],dietTags:[`vege`],ingredients:[C(`Fromage blanc`,E.cre,500,`g`,1.6),C(`Pommes`,E.fl,2,`pce`,.8,!0),C(`Banane`,E.fl,2,`pce`,.7),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Noix`,E.epi,30,`g`,.8,!0)],steps:[{text:`Répartir le fromage blanc dans des bols.`},{text:`Couper pommes et bananes en dés, disposer dessus. Napper de miel, parsemer de noix concassées.`}]}),w({packId:T,title:`Bananes rôties miel-cannelle`,slots:[`snack`],timeMin:15,hasCarbs:!0,dietTags:[`vege`,`vegan`],ingredients:[C(`Banane`,E.fl,4,`pce`,1.4),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Cannelle`,E.epi,1,`càc`,.05),C(`Beurre`,E.cre,15,`g`,.2)],steps:[{text:`Couper les bananes en deux dans la longueur. Beurrer une poêle.`},{text:`Faire dorer 3–4 min par face, napper de miel et cannelle en fin de cuisson.`,timerMin:8},{text:`Servir tiède en coupelles.`}]}),w({packId:T,title:`Pain perdu brioche et fruits`,slots:[`breakfast`],timeMin:20,protein:`laitier`,hasCarbs:!0,allergens:[`gluten`,`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Pain de campagne`,E.boulang,4,`tr.`,1.5,!0),C(`Lait`,E.cre,20,`cl`,.25),C(`Œufs`,E.cre,2,`pce`,.6,!0),C(`Banane`,E.fl,2,`pce`,.7),C(`Cannelle`,E.epi,1,`càc`,.05)],steps:[{text:`Battre lait, œufs et cannelle. Tremper les tranches 30 s de chaque côté.`},{text:`Cuire à la poêle beurrée 2–3 min/face jusqu’à doré.`,timerMin:6},{text:`Servir avec banane en rondelles.`}]}),w({packId:T,title:`Bowl quinoa yaourt et fruits`,slots:[`breakfast`],timeMin:15,protein:`laitier`,hasCarbs:!0,hasVeggies:!0,dietTags:[`vege`],allergens:[`lait`],ingredients:[C(`Quinoa`,E.epi,120,`g`,1.2),C(`Yaourt nature`,E.cre,4,`pot`,1.8),C(`Pommes`,E.fl,2,`pce`,.8,!0),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Amandes`,E.epi,30,`g`,.7)],steps:[{text:`Rincer le quinoa, le cuire 12 min dans 2 volumes d’eau, égoutter et laisser tiédir.`,timerMin:12},{text:`Répartir quinoa et yaourt, ajouter pomme en dés, miel et amandes concassées.`}]}),w({packId:T,title:`Tartines avocat-citron et tomates`,slots:[`breakfast`,`lunch`],timeMin:12,protein:`none`,hasVeggies:!0,hasCarbs:!0,dietTags:[`vege`,`vegan`],allergens:[`gluten`],ingredients:[C(`Pain de campagne`,E.boulang,4,`tr.`,1.5,!0),C(`Avocats`,E.fl,2,`pce`,2.6),C(`Citron`,E.fl,1,`pce`,.4),C(`Tomates cerises`,E.fl,250,`g`,2,!0),C(`Huile d’olive`,E.epi,1,`càs`,.15)],steps:[{text:`Toaster le pain. Écraser l’avocat avec jus de citron, sel et poivre.`},{text:`Tartiner, garnir de tomates cerises coupées, filet d’huile.`}]}),w({packId:T,title:`Salade pois chiches concombre-feta`,slots:[`lunch`,`dinner`],timeMin:20,protein:`legumineuse`,hasVeggies:!0,hasCarbs:!0,cuisines:[`méditerranéenne`],allergens:[`lait`],dietTags:[`vege`],ingredients:[C(`Pois chiches`,E.epi,400,`g`,1.5),C(`Concombre`,E.fl,1,`pce`,.95,!0),C(`Tomates`,E.fl,3,`pce`,1.65,!0),C(`Fromage râpé`,E.cre,100,`g`,1.2),C(`Huile d’olive`,E.epi,3,`càs`,.4),C(`Citron`,E.fl,1,`pce`,.4)],steps:[{text:`Égoutter et rincer les pois chiches. Couper concombre et tomates.`},{text:`Mélanger avec fromage, huile, jus de citron, sel, poivre.`}]}),w({packId:T,title:`Papillote saumon-courgette et riz`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:30,protein:`poisson`,hasVeggies:!0,hasCarbs:!0,cuisines:[`française`],allergens:[`poisson`],ingredients:[C(`Pavés de saumon`,E.poi,4,`pce`,12),C(`Courgettes`,E.fl,2,`pce`,1.6,!0),C(`Riz`,E.epi,300,`g`,1.2),C(`Citron`,E.fl,1,`pce`,.4),C(`Huile d’olive`,E.epi,2,`càs`,.3)],steps:[{text:`Four 180 °C. Papillotes saumon + courgette, huile, citron.`},{text:`Enfourner 18 min ; cuire le riz.`,timerMin:18},{text:`Servir sur le riz.`}]}),w({packId:T,title:`Poêlée lentilles saucisses et carottes`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:35,protein:`viande`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`],ingredients:[C(`Lentilles vertes`,E.epi,300,`g`,1.5,!0),C(`Saucisses de Toulouse`,E.bou,4,`pce`,5.5,!0),C(`Carottes`,E.fl,3,`pce`,.8,!0),C(`Oignons`,E.fl,1,`pce`,.35,!0),C(`Thym`,E.epi,1,`càc`,.1,!0)],steps:[{text:`Cuire lentilles 20–25 min avec carottes, oignon, thym.`,timerMin:22},{text:`Poêler saucisses 10 min. Servir sur les lentilles.`,timerMin:10}]}),w({packId:T,title:`Bâtonnets de légumes et dip yaourt-herbes`,slots:[`snack`],timeMin:12,protein:`laitier`,hasVeggies:!0,dietTags:[`vege`],allergens:[`lait`],ingredients:[C(`Carottes`,E.fl,3,`pce`,.8,!0),C(`Concombre`,E.fl,1,`pce`,.95,!0),C(`Yaourt nature`,E.cre,2,`pot`,.8),C(`Ciboulette`,E.fl,1,`botte`,.9,!0),C(`Citron`,E.fl,.5,`pce`,.2)],steps:[{text:`Couper carottes et concombre en bâtonnets.`},{text:`Mélanger yaourt, ciboulette, citron, sel, poivre.`}]}),w({packId:T,title:`Toast ricotta-concombre`,slots:[`snack`,`breakfast`],timeMin:10,protein:`laitier`,hasVeggies:!0,hasCarbs:!0,dietTags:[`vege`],allergens:[`lait`,`gluten`],ingredients:[C(`Pain de campagne`,E.boulang,4,`tr.`,1.5,!0),C(`Ricotta`,E.cre,200,`g`,2),C(`Concombre`,E.fl,.5,`pce`,.5,!0),C(`Citron`,E.fl,.5,`pce`,.2),C(`Huile d’olive`,E.epi,1,`càs`,.15)],steps:[{text:`Toaster le pain, étaler ricotta, concombre en tranches.`},{text:`Citron + filet d’huile.`}]}),w({packId:T,title:`Poulet basquaise et riz`,slots:[`lunch`,`dinner`],course:`plat`,timeMin:40,protein:`viande`,hasVeggies:!0,hasCarbs:!0,localBias:!0,cuisines:[`française`],ingredients:[C(`Cuisses de poulet`,E.bou,800,`g`,6.5,!0),C(`Poivrons`,E.fl,3,`pce`,3.3,!0),C(`Tomates concassées`,E.epi,400,`g`,1.05),C(`Oignons`,E.fl,1,`pce`,.35,!0),C(`Riz`,E.epi,300,`g`,1.2)],steps:[{text:`Dorer les cuisses, réserver ; revenir oignon et poivrons.`,timerMin:8},{text:`Tomates + poulet, mijoter 25 min ; cuire le riz.`,timerMin:25},{text:`Servir sur le riz.`}]}),w({packId:T,title:`Salade verte vinaigrette maison`,slots:[`lunch`,`dinner`],timeMin:8,course:`entree`,hasVeggies:!0,dietTags:[`vege`,`vegan`],localBias:!0,ingredients:[C(`Salade`,E.fl,1,`pce`,1.5,!0),C(`Huile d’olive`,E.epi,2,`càs`,.3),C(`Moutarde`,E.epi,1,`càc`,.1),C(`Citron`,E.fl,.5,`pce`,.2)],steps:[{text:`Laver la salade.`},{text:`Vinaigrette.`}]}),w({packId:T,title:`Concombre au yaourt-aneth`,slots:[`lunch`,`dinner`],timeMin:10,course:`entree`,protein:`laitier`,hasVeggies:!0,dietTags:[`vege`],allergens:[`lait`],ingredients:[C(`Concombre`,E.fl,1,`pce`,.95,!0),C(`Yaourt nature`,E.cre,2,`pce`,.9),C(`Citron`,E.fl,.5,`pce`,.2)],steps:[{text:`Concombre + yaourt.`}]}),w({packId:T,title:`Velouté de potiron express`,slots:[`lunch`,`dinner`],timeMin:25,course:`entree`,hasVeggies:!0,dietTags:[`vege`,`vegan`],localBias:!0,ingredients:[C(`Courge butternut`,E.fl,1,`pce`,2.5,!0),C(`Oignons`,E.fl,1,`pce`,.35,!0),C(`Bouillon de légumes`,E.epi,.5,`L`,.8)],steps:[{text:`Mixer courge + bouillon.`,timerMin:15}]}),w({packId:T,title:`Betteraves vinaigrette maison`,slots:[`lunch`,`dinner`],timeMin:10,course:`entree`,hasVeggies:!0,dietTags:[`vege`,`vegan`],ingredients:[C(`Betteraves cuites`,E.fl,400,`g`,2,!0),C(`Huile d’olive`,E.epi,2,`càs`,.3),C(`Moutarde`,E.epi,1,`càc`,.1)],steps:[{text:`Betteraves + vinaigrette.`}]}),w({packId:T,title:`Plateau fromages & pain`,slots:[`lunch`,`dinner`],timeMin:5,course:`fromage`,protein:`laitier`,hasCarbs:!0,dietTags:[`vege`],allergens:[`lait`,`gluten`],localBias:!0,ingredients:[C(`Camembert`,E.cre,1,`pce`,2.2,!0),C(`Comté`,E.cre,100,`g`,2.1,!0),C(`Pain de campagne`,E.boulang,.5,`pce`,1.1,!0)],steps:[{text:`Fromages + pain.`}]}),w({packId:T,title:`Chèvre frais & pain grillé`,slots:[`lunch`,`dinner`],timeMin:8,course:`fromage`,protein:`laitier`,hasCarbs:!0,dietTags:[`vege`],allergens:[`lait`,`gluten`],ingredients:[C(`Bûche de chèvre`,E.cre,1,`pce`,2.8,!0),C(`Pain de campagne`,E.boulang,.5,`pce`,1.1,!0),C(`Miel`,E.suc,1,`càs`,.3,!0)],steps:[{text:`Toast + chèvre.`}]}),w({packId:T,title:`Comté & noix`,slots:[`lunch`,`dinner`],timeMin:5,course:`fromage`,protein:`laitier`,hasCarbs:!0,dietTags:[],allergens:[`lait`,`fruits à coque`],cuisines:[`française`],localBias:!0,ingredients:[{name:`comté`,qty:80,unit:`g`},{name:`noix`,qty:20,unit:`g`},{name:`pain`,qty:30,unit:`g`}],steps:[{text:`Comté + noix + pain.`}]}),w({packId:T,title:`Camembert & salade`,slots:[`lunch`,`dinner`],timeMin:5,course:`fromage`,protein:`laitier`,hasVeggies:!0,dietTags:[],allergens:[`lait`],cuisines:[`française`],localBias:!0,ingredients:[{name:`camembert`,qty:80,unit:`g`},{name:`salade`,qty:40,unit:`g`},{name:`pain`,qty:25,unit:`g`}],steps:[{text:`Camembert + salade.`}]}),w({packId:T,title:`Compote de poires maison`,slots:[`lunch`,`dinner`,`snack`],timeMin:20,course:`dessert`,dietTags:[`vege`,`vegan`],ingredients:[C(`Poires`,E.fl,4,`pce`,1.8,!0),C(`Sucre`,E.suc,30,`g`,.05)],steps:[{text:`Cuire les poires.`,timerMin:15}]}),w({packId:T,title:`Yaourt nature miel-noix`,slots:[`lunch`,`dinner`,`snack`],timeMin:5,course:`dessert`,protein:`laitier`,dietTags:[`vege`],allergens:[`lait`,`fruits à coque`],ingredients:[C(`Yaourt nature`,E.cre,4,`pce`,1.8),C(`Miel`,E.suc,2,`càs`,.5,!0),C(`Noix`,E.epi,30,`g`,.6,!0)],steps:[{text:`Yaourt miel noix.`}]}),w({packId:T,title:`Pommes au four cannelle`,slots:[`lunch`,`dinner`,`snack`],timeMin:30,course:`dessert`,dietTags:[`vege`,`vegan`],ingredients:[C(`Pommes`,E.fl,4,`pce`,1.6,!0),C(`Cannelle`,E.epi,1,`càc`,.05),C(`Miel`,E.suc,2,`càs`,.5,!0)],steps:[{text:`Pommes au four.`,timerMin:25}]}),w({packId:T,title:`Mousse chocolat yaourt maison`,slots:[`lunch`,`dinner`],timeMin:15,course:`dessert`,protein:`laitier`,dietTags:[`vege`],allergens:[`lait`],ingredients:[C(`Chocolat noir`,E.suc,150,`g`,2.4),C(`Yaourt nature`,E.cre,4,`pce`,1.8)],steps:[{text:`Chocolat + yaourt.`}]})],hebCatalogDone=hebCatalogFix(Ce),D=`be`,O={fl:`Fruits & légumes`,bou:`Boucherie`,cre:`Crèmerie`,epi:`Épicerie salée`,boulang:`Boulangerie`},we=[w({packId:D,title:`Carbonnade flamande et frites maison`,slots:[`lunch`,`dinner`],timeMin:60,protein:`viande`,hasCarbs:!0,hasVeggies:!0,cuisines:[`belge`],ingredients:[C(`Bœuf à mijoter`,O.bou,700,`g`,9),C(`Bière brune`,`Boissons`,33,`cl`,1.8),C(`Pain d’épices`,O.boulang,2,`tr.`,.8),C(`Oignons`,O.fl,3,`pce`,.8,!0),C(`Pommes de terre`,O.fl,1,`kg`,1.5,!0),C(`Huile d’olive`,O.epi,5,`cl`,.6)],steps:[{text:`Couper le bœuf en cubes. Faire dorer à feu vif, réserver.`},{text:`Faire fondre les oignons émincés. Remettre la viande, napper de bière, ajouter le pain d’épices émietté.`},{text:`Mijoter à couvert 45 min à feu doux jusqu’à viande fondante.`,timerMin:45},{text:`Frites maison : tailler les pommes de terre en bâtonnets, rincer, sécher. Première friture 5 min à 150 °C, égoutter ; deuxième à 180 °C jusqu’à doré.`,timerMin:12},{text:`Servir la carbonnade avec les frites croustillantes.`}]}),w({packId:D,title:`Gaufres liégeoises maison`,slots:[`snack`],timeMin:40,hasCarbs:!0,protein:`none`,cuisines:[`belge`],allergens:[`gluten`,`oeuf`,`lait`],dietTags:[`vege`],ingredients:[C(`Farine`,O.epi,250,`g`,.4),C(`Beurre`,O.cre,100,`g`,1.1),C(`Sucre`,`Épicerie sucrée`,80,`g`,.2),C(`Œufs`,O.cre,2,`pce`,.6,!0),C(`Lait`,O.cre,10,`cl`,.15),C(`Levure de boulanger`,O.epi,1,`sachet`,.45)],steps:[{text:`Délayer la levure dans le lait tiède. Mélanger farine, sucre, œufs, beurre fondu et levure jusqu’à pâte souple.`},{text:`Laisser lever 20 min à température ambiante.`,timerMin:20},{text:`Cuire dans un gaufrier chaud 3–4 min par gaufre jusqu’à doré.`,timerMin:12},{text:`Laisser tiédir légèrement avant de déguster.`}]}),...Ce.map(e=>({...e,packId:D,id:`be-${e.id}`}))],Te=`ch`,Ee={fl:`Fruits & légumes`,bou:`Boucherie`,cre:`Crèmerie`,epi:`Épicerie salée`,boulang:`Boulangerie`},De=[w({packId:Te,title:`Rösti croustillants et œufs au plat`,slots:[`dinner`],timeMin:35,protein:`oeuf`,hasCarbs:!0,cuisines:[`suisse`],allergens:[`oeuf`],dietTags:[`vege`],ingredients:[C(`Pommes de terre`,Ee.fl,800,`g`,2,!0),C(`Œufs`,Ee.cre,4,`pce`,1.5,!0),C(`Beurre`,Ee.cre,40,`g`,.5),C(`Oignon`,Ee.fl,1,`pce`,.35,!0)],steps:[{text:`Éplucher et râper les pommes de terre. Les presser fortement dans un torchon pour extraire l’eau.`},{text:`Mélanger avec l’oignon émincé, saler, poivrer.`},{text:`Faire fondre le beurre dans une poêle. Former un galet, tasser, dorer 8–10 min par face à feu moyen.`,timerMin:18},{text:`Dans une seconde poêle, cuire les œufs au plat. Servir sur le rösti croustillant.`}]}),w({packId:Te,title:`Fondue moitié-moitié maison`,slots:[`dinner`],timeMin:35,protein:`laitier`,hasCarbs:!0,cuisines:[`suisse`],allergens:[`lait`,`gluten`],dietTags:[`vege`],ingredients:[C(`Fromage Gruyère`,Ee.cre,400,`g`,8,!0),C(`Fromage Vacherin`,Ee.cre,400,`g`,8,!0),C(`Vin blanc`,`Boissons`,30,`cl`,4),C(`Pain`,Ee.boulang,1,`pce`,2.5),C(`Ail`,Ee.fl,1,`gousse`,.1,!0)],steps:[{text:`Frotter le caquelon avec la gousse d’ail. Couper le pain en cubes.`},{text:`Râper les fromages. Chauffer le vin à feu doux, ajouter le fromage par poignées en remuant en 8.`,timerMin:12},{text:`Quand la fondue est lisse et nappe la cuillère, poivrer. Servir immédiatement avec le pain.`}]}),...Ce.map(e=>({...e,packId:Te,id:`ch-${e.id}`}))];function k(e){return e.map(ye)}var A={fr:k(Ce),be:k(we),ch:k(De)};function Oe(e){return A[_e[e].recipePackId]??A.fr}var hebIdx={};function ke(e,t){let p=_e[e]?.recipePackId??`fr`;hebIdx[p]||(hebIdx[p]=new Map(Oe(e).map(r=>[r.id,r])));return hebIdx[p].get(t)}function Ae(e){let t=new Map;for(let n of Oe(e))for(let e of n.ingredients){let c=Je(e.name);t.has(c)||t.set(c,Pe(c)?.label||e.name)}return[...t.values()].sort((e,t)=>e.localeCompare(t,`fr`))}var je=[{id:`express`,label:`Express ≤ 20 min`,hint:`Semaine chargée — cuissons courtes, peu d’étapes`,maxMin:20},{id:`normal`,label:`Normal ≤ 35 min`,hint:`Équilibre quotidien`,maxMin:35},{id:`long`,label:`Posé ≤ 60 min`,hint:`Mijotés, fours, week-end`,maxMin:60}];function Me(e){return je.find(t=>t.maxMin===e)||je.reduce((t,n)=>Math.abs(n.maxMin-e)<Math.abs(t.maxMin-e)?n:t)}var Ne=new Map([{id:`oeufs`,label:`Œufs`,aisle:`Crèmerie`,packSize:6,family:`count`,packLabel:`boîte de 6`,packPrice:2.15,local:!0},{id:`lait`,label:`Lait`,aisle:`Crèmerie`,packSize:1e3,family:`volume`,packLabel:`brique 1 L`,packPrice:1.05},{id:`beurre`,label:`Beurre`,aisle:`Crèmerie`,packSize:250,family:`mass`,packLabel:`plaquette 250 g`,packPrice:2.4},{id:`yaourt`,label:`Yaourt nature`,aisle:`Crèmerie`,packSize:4,family:`count`,packLabel:`pack 4 pots`,packPrice:1.8},{id:`fromage blanc`,label:`Fromage blanc`,aisle:`Crèmerie`,packSize:500,family:`mass`,packLabel:`pot 500 g`,packPrice:1.6},{id:`creme fraiche`,label:`Crème fraîche`,aisle:`Crèmerie`,packSize:200,family:`volume`,packLabel:`pot 20 cl`,packPrice:1.35},{id:`creme liquide`,label:`Crème liquide`,aisle:`Crèmerie`,packSize:250,family:`volume`,packLabel:`brique 25 cl`,packPrice:1.2},{id:`fromage rape`,label:`Fromage râpé`,aisle:`Crèmerie`,packSize:200,family:`mass`,packLabel:`sachet 200 g`,packPrice:2.1},{id:`mozzarella`,label:`Mozzarella`,aisle:`Crèmerie`,packSize:125,family:`mass`,packLabel:`boule 125 g`,packPrice:1.2},{id:`parmesan`,label:`Parmesan`,aisle:`Crèmerie`,packSize:200,family:`mass`,packLabel:`morceau 200 g`,packPrice:3.8},{id:`ricotta`,label:`Ricotta`,aisle:`Crèmerie`,packSize:250,family:`mass`,packLabel:`pot 250 g`,packPrice:2.4},{id:`buche de chevre`,label:`Bûche de chèvre`,aisle:`Crèmerie`,packSize:1,family:`count`,packLabel:`1 bûche`,packPrice:2.8,local:!0},{id:`fromage gruyere`,label:`Fromage Gruyère`,aisle:`Crèmerie`,packSize:200,family:`mass`,packLabel:`morceau 200 g`,packPrice:4.5,local:!0},{id:`fromage vacherin`,label:`Fromage Vacherin`,aisle:`Crèmerie`,packSize:200,family:`mass`,packLabel:`morceau 200 g`,packPrice:5,local:!0},{id:`farine`,label:`Farine`,aisle:`Épicerie salée`,packSize:1e3,family:`mass`,packLabel:`paquet 1 kg`,packPrice:.85},{id:`farine de sarrasin`,label:`Farine de sarrasin`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:2.2},{id:`sucre`,label:`Sucre`,aisle:`Épicerie sucrée`,packSize:1e3,family:`mass`,packLabel:`paquet 1 kg`,packPrice:1.1},{id:`riz`,label:`Riz`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:1.6},{id:`pates`,label:`Pâtes`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:1},{id:`semoule`,label:`Semoule`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:1.3},{id:`quinoa`,label:`Quinoa`,aisle:`Épicerie salée`,packSize:400,family:`mass`,packLabel:`paquet 400 g`,packPrice:3.2},{id:`flocons d avoine`,label:`Flocons d’avoine`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:1.5},{id:`lentilles corail`,label:`Lentilles corail`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:2},{id:`lentilles vertes`,label:`Lentilles vertes`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:2.2,local:!0},{id:`pois chiches`,label:`Pois chiches secs`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:1.8},{id:`haricots rouges`,label:`Haricots rouges secs`,aisle:`Épicerie salée`,packSize:500,family:`mass`,packLabel:`paquet 500 g`,packPrice:1.9},{id:`mais`,label:`Maïs en grains`,aisle:`Épicerie salée`,packSize:140,family:`mass`,packLabel:`boîte 140 g nature`,packPrice:.95},{id:`tomates concassees`,label:`Tomates concassées`,aisle:`Épicerie salée`,packSize:400,family:`mass`,packLabel:`boîte 400 g`,packPrice:1.05},{id:`huile dolive`,label:`Huile d'olive`,aisle:`Épicerie salée`,packSize:500,family:`volume`,packLabel:`bouteille 50 cl`,packPrice:5.5},{id:`sauce soja`,label:`Sauce soja`,aisle:`Épicerie salée`,packSize:250,family:`volume`,packLabel:`bouteille 25 cl`,packPrice:2.2},{id:`moutarde`,label:`Moutarde`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot 200 g`,packPrice:1.4},{id:`miel`,label:`Miel`,aisle:`Épicerie sucrée`,packSize:250,family:`mass`,packLabel:`pot 250 g`,packPrice:3.5,local:!0},{id:`chocolat noir`,label:`Chocolat noir`,aisle:`Épicerie sucrée`,packSize:100,family:`mass`,packLabel:`tablette 100 g`,packPrice:1.6},{id:`thon naturel`,label:`Thon au naturel`,aisle:`Épicerie salée`,packSize:1,family:`count`,packLabel:`boîte 140 g`,packPrice:1.7},{id:`lait de coco`,label:`Lait de coco`,aisle:`Épicerie salée`,packSize:400,family:`volume`,packLabel:`boîte 40 cl`,packPrice:1.8},{id:`nouilles de riz`,label:`Nouilles de riz`,aisle:`Épicerie salée`,packSize:250,family:`mass`,packLabel:`paquet 250 g`,packPrice:1.8},{id:`bouillon legumes`,label:`Bouillon légumes`,aisle:`Épicerie salée`,packSize:1,family:`count`,packLabel:`6 cubes`,packPrice:1.5},{id:`levure chimique`,label:`Levure chimique`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`sachet`,packPrice:.35},{id:`levure de boulanger`,label:`Levure de boulanger`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`sachet 8 g`,packPrice:.45},{id:`sel`,label:`Sel`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`boîte / paquet`,packPrice:.8},{id:`olives`,label:`Olives`,aisle:`Épicerie salée`,packSize:150,family:`mass`,packLabel:`pot 150 g`,packPrice:1.8},{id:`tahin`,label:`Tahin`,aisle:`Épicerie salée`,packSize:300,family:`mass`,packLabel:`pot 300 g`,packPrice:4},{id:`amandes`,label:`Amandes`,aisle:`Épicerie salée`,packSize:200,family:`mass`,packLabel:`paquet 200 g`,packPrice:3.5},{id:`noix`,label:`Noix`,aisle:`Épicerie salée`,packSize:200,family:`mass`,packLabel:`paquet 200 g`,packPrice:3.2,local:!0},{id:`abricots secs`,label:`Abricots secs`,aisle:`Épicerie sucrée`,packSize:250,family:`mass`,packLabel:`paquet 250 g`,packPrice:2.8},{id:`cannelle`,label:`Cannelle`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:1.5},{id:`cumin`,label:`Cumin`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:1.4},{id:`curcuma`,label:`Curcuma`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:1.4},{id:`paprika`,label:`Paprika`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:1.4},{id:`thym`,label:`Thym`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot / botte`,packPrice:1.2,local:!0},{id:`herbes de provence`,label:`Herbes de Provence`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`sachet / pot`,packPrice:1.2},{id:`epices curry`,label:`Épices curry`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:1.5},{id:`epices tajine`,label:`Épices tajine`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:1.8},{id:`epices tikka`,label:`Épices tikka`,aisle:`Épicerie salée`,packSize:1,family:`other`,packLabel:`pot`,packPrice:2},{id:`bananes`,label:`Bananes`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce / régime`,packPrice:.35},{id:`pommes`,label:`Pommes`,aisle:`Fruits & légumes`,packSize:1000,family:`mass`,packLabel:`filet 1 kg`,packPrice:2.2,local:!0},{id:`citrons`,label:`Citrons`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:.4},{id:`avocats`,label:`Avocat`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:1.3},{id:`tomates`,label:`Tomates`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce / vrac`,packPrice:.55,local:!0},{id:`tomates cerises`,label:`Tomates cerises`,aisle:`Fruits & légumes`,packSize:250,family:`mass`,packLabel:`barquette 250 g`,packPrice:2,local:!0},{id:`carottes`,label:`Carottes`,aisle:`Fruits & légumes`,packSize:1e3,family:`mass`,packLabel:`botte / sachet 1 kg`,packPrice:1.5,local:!0},{id:`oignons`,label:`Oignons`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce / filet`,packPrice:.35,local:!0},{id:`camembert`,label:`Camembert`,aisle:`Crèmerie`,packSize:1,family:`count`,packLabel:`1 boîte 250 g`,packPrice:2.2,local:!0},{id:`comte`,label:`Comté`,aisle:`Crèmerie`,packSize:200,family:`mass`,packLabel:`morceau 200 g`,packPrice:4.2,local:!0},{id:`poires`,label:`Poires`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:.45,local:!0},{id:`betteraves cuites`,label:`Betteraves cuites`,aisle:`Fruits & légumes`,packSize:500,family:`mass`,packLabel:`barquette 500 g`,packPrice:2,local:!0},{id:`ail`,label:`Ail`,aisle:`Fruits & légumes`,packSize:1,family:`other`,packLabel:`tête / filet`,packPrice:.8,local:!0},{id:`pommes de terre`,label:`Pommes de terre`,aisle:`Fruits & légumes`,packSize:2500,family:`mass`,packLabel:`filet 2,5 kg`,packPrice:3.5,local:!0},{id:`courgettes`,label:`Courgettes`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:.8,local:!0},{id:`aubergines`,label:`Aubergines`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:1.5,local:!0},{id:`poivrons`,label:`Poivrons`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:1.1,local:!0},{id:`brocoli`,label:`Brocoli`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`1 tête`,packPrice:1.6,local:!0},{id:`concombre`,label:`Concombre`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:.95,local:!0},{id:`champignons`,label:`Champignons`,aisle:`Fruits & légumes`,packSize:250,family:`mass`,packLabel:`barquette 250 g`,packPrice:1.5,local:!0},{id:`epinards frais`,label:`Épinards frais`,aisle:`Fruits & légumes`,packSize:200,family:`mass`,packLabel:`sachet 200 g`,packPrice:1.8,local:!0},{id:`salade`,label:`Salade`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`laitue / batavia`,packPrice:1.5,local:!0},{id:`basilic`,label:`Basilic`,aisle:`Fruits & légumes`,packSize:1,family:`other`,packLabel:`botte / pot`,packPrice:1.5,local:!0},{id:`persil`,label:`Persil`,aisle:`Fruits & légumes`,packSize:1,family:`other`,packLabel:`botte`,packPrice:.9,local:!0},{id:`ciboulette`,label:`Ciboulette`,aisle:`Fruits & légumes`,packSize:1,family:`other`,packLabel:`botte`,packPrice:.9,local:!0},{id:`gingembre`,label:`Gingembre`,aisle:`Fruits & légumes`,packSize:1,family:`other`,packLabel:`morceau`,packPrice:.8},{id:`poireau`,label:`Poireau`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`à la pièce`,packPrice:1,local:!0},{id:`haricots plats`,label:`Haricots plats`,aisle:`Fruits & légumes`,packSize:500,family:`mass`,packLabel:`vrac 500 g`,packPrice:2.8,local:!0},{id:`haricots verts`,label:`Haricots verts`,aisle:`Fruits & légumes`,packSize:500,family:`mass`,packLabel:`vrac 500 g`,packPrice:2.5,local:!0},{id:`courge butternut`,label:`Courge butternut`,aisle:`Fruits & légumes`,packSize:1,family:`count`,packLabel:`1 pièce`,packPrice:2.5,local:!0},{id:`cuisses de poulet`,label:`Cuisses de poulet`,aisle:`Boucherie`,packSize:1e3,family:`mass`,packLabel:`barquette ~1 kg`,packPrice:6.5,local:!0},{id:`blancs de poulet`,label:`Blancs de poulet`,aisle:`Boucherie`,packSize:500,family:`mass`,packLabel:`barquette 500 g`,packPrice:6},{id:`boeuf hache`,label:`Bœuf haché`,aisle:`Boucherie`,packSize:400,family:`mass`,packLabel:`barquette 400 g`,packPrice:5.5},{id:`steaks haches`,label:`Steaks hachés`,aisle:`Boucherie`,packSize:4,family:`count`,packLabel:`pack de 4`,packPrice:6},{id:`boeuf a mijoter`,label:`Bœuf à mijoter`,aisle:`Boucherie`,packSize:500,family:`mass`,packLabel:`barquette 500 g`,packPrice:7},{id:`filet mignon de porc`,label:`Filet mignon de porc`,aisle:`Boucherie`,packSize:600,family:`mass`,packLabel:`pièce ~600 g`,packPrice:8},{id:`lardons`,label:`Lardons`,aisle:`Boucherie`,packSize:200,family:`mass`,packLabel:`barquette 200 g`,packPrice:2.5},{id:`jambon blanc`,label:`Jambon blanc`,aisle:`Boucherie`,packSize:4,family:`count`,packLabel:`barquette 4 tr.`,packPrice:2.8},{id:`saucisses de toulouse`,label:`Saucisses de Toulouse`,aisle:`Boucherie`,packSize:4,family:`count`,packLabel:`barquette de 4`,packPrice:5.5,local:!0},{id:`paves de saumon`,label:`Pavés de saumon`,aisle:`Poissonnerie`,packSize:2,family:`count`,packLabel:`barquette 2 pavés`,packPrice:7.5},{id:`filets de cabillaud`,label:`Filets de cabillaud`,aisle:`Poissonnerie`,packSize:400,family:`mass`,packLabel:`barquette 400 g`,packPrice:7},{id:`baguette`,label:`Baguette`,aisle:`Boulangerie`,packSize:1,family:`count`,packLabel:`1 pièce`,packPrice:1.1},{id:`pain de campagne`,label:`Pain de campagne`,aisle:`Boulangerie`,packSize:1,family:`count`,packLabel:`1 miche (~400 g)`,packPrice:2.2,local:!0},{id:`pain`,label:`Pain`,aisle:`Boulangerie`,packSize:1,family:`count`,packLabel:`1 miche (~350 g)`,packPrice:1.5},{id:`pain d epices`,label:`Pain d’épices`,aisle:`Boulangerie`,packSize:1,family:`other`,packLabel:`tranche / pain`,packPrice:2.5},{id:`vin rouge`,label:`Vin rouge (cuisine)`,aisle:`Boissons`,packSize:750,family:`volume`,packLabel:`bouteille 75 cl`,packPrice:4.5},{id:`vin blanc`,label:`Vin blanc`,aisle:`Boissons`,packSize:750,family:`volume`,packLabel:`bouteille 75 cl`,packPrice:5.5},{id:`biere brune`,label:`Bière brune`,aisle:`Boissons`,packSize:33,family:`volume`,packLabel:`bouteille 33 cl`,packPrice:1.8}].map(e=>[e.id,e]));function Pe(e){return Ne.get(e)}var Ie=[`Fruits & légumes`,`Boucherie`,`Poissonnerie`,`Crèmerie`,`Traiteur`,`Épicerie salée`,`Épicerie sucrée`,`Boulangerie`,`Surgelés`,`Boissons`,`Hygiène`,`Autres`],Le=[{id:`leclerc`,country:`FR`,name:`E.Leclerc`,aisleOrder:Ie,priceMultiplier:.92,driveUrl:`https://www.leclercdrive.fr/`,driveHint:`Leclerc Drive : panier Hebdo + recherche assistée. Créneau et paiement sur leclercdrive.fr.`,searchUrlTemplate:`https://www.leclercdrive.fr/`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E30613`},{id:`carrefour`,country:`FR`,name:`Carrefour`,aisleOrder:Ie,priceMultiplier:1,driveUrl:`https://www.carrefour.fr/services/drive`,driveHint:`Carrefour Drive : chaque article s’ouvre en recherche. Créneau + paiement sur carrefour.fr.`,searchUrlTemplate:`https://www.carrefour.fr/s?q={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#004E9E`},{id:`intermarche`,country:`FR`,name:`Intermarché`,aisleOrder:Ie,priceMultiplier:.95,driveUrl:`https://www.intermarche.com/`,driveHint:`Intermarché Drive : remplissage assisté puis créneau / paiement sur intermarche.com.`,searchUrlTemplate:`https://www.intermarche.com/recherche?q={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E4002B`},{id:`auchan`,country:`FR`,name:`Auchan`,aisleOrder:Ie,priceMultiplier:.98,driveUrl:`https://www.auchan.fr/drive`,driveHint:`Auchan Drive : recherche assistée, puis créneau et paiement sur auchan.fr.`,searchUrlTemplate:`https://www.auchan.fr/recherche?text={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E00712`},{id:`casino`,country:`FR`,name:`Casino`,aisleOrder:Ie,priceMultiplier:1.05,driveUrl:`https://www.casino.fr/`,driveHint:`Casino : liste + site enseigne pour retrait / paiement.`,searchUrlTemplate:`https://www.casino.fr/`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#009640`},{id:`lidl`,country:`FR`,name:`Lidl`,aisleOrder:Ie,priceMultiplier:.85,driveUrl:`https://www.lidl.fr/`,driveHint:`Lidl : liste à cocher (app / magasin). Paiement selon le parcours Lidl.`,searchUrlTemplate:`https://www.lidl.fr/q/search?q={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#0050AA`},{id:`aldi`,country:`FR`,name:`Aldi`,aisleOrder:Ie,priceMultiplier:.84,driveUrl:`https://www.aldi.fr/`,driveHint:`Aldi : liste exportable ; pas d’API panier. Paiement en caisse / parcours Aldi.`,searchUrlTemplate:`https://www.aldi.fr/`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#000199`},{id:`super-u`,country:`FR`,name:`Super U`,aisleOrder:Ie,priceMultiplier:.93,driveUrl:`https://www.coursesu.com/`,driveHint:`Courses U : panier assisté, créneau et paiement sur coursesu.com.`,searchUrlTemplate:`https://www.coursesu.com/search?text={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E30613`},{id:`monoprix`,country:`FR`,name:`Monoprix`,aisleOrder:Ie,priceMultiplier:1.12,driveUrl:`https://www.monoprix.fr/`,driveHint:`Monoprix : liste Hebdo + recherche ; retrait / livraison selon magasin.`,searchUrlTemplate:`https://www.monoprix.fr/courses/recherche?q={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#000000`},{id:`franprix`,country:`FR`,name:`Franprix`,aisleOrder:Ie,priceMultiplier:1.08,driveUrl:`https://www.franprix.fr/`,driveHint:`Franprix : courses de proximité ; paiement en magasin / site.`,searchUrlTemplate:`https://www.franprix.fr/courses/recherche?text={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E30613`},{id:`grand-frais`,country:`FR`,name:`Grand Frais`,aisleOrder:Ie,priceMultiplier:1.05,driveUrl:`https://www.grandfrais.com/`,driveHint:`Grand Frais : frais & locaux — liste Hebdo pour courses en magasin.`,searchUrlTemplate:`https://www.grandfrais.com/`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#2E7D32`},{id:`picard`,country:`FR`,name:`Picard`,aisleOrder:Ie,priceMultiplier:1.18,driveUrl:`https://www.picard.fr/`,driveHint:`Picard : utile pour surgelés bruts (légumes, poissons) — pas de plats industriels Hebdo.`,searchUrlTemplate:`https://www.picard.fr/recherche?q={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#0033A0`},{id:`biocoop`,country:`FR`,name:`Biocoop`,aisleOrder:Ie,priceMultiplier:1.28,driveUrl:`https://www.biocoop.fr/`,driveHint:`Biocoop : liste préparée ; retrait / paiement en magasin ou site partenaire.`,searchUrlTemplate:`https://www.biocoop.fr/`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#6BAA3B`},{id:`colruyt`,country:`BE`,name:`Colruyt`,aisleOrder:Ie,priceMultiplier:.94,driveUrl:`https://www.colruyt.be/`,driveHint:`Colruyt Collect & Go : panier assisté, créneau et paiement sur colruyt.be.`,searchUrlTemplate:`https://www.colruyt.be/fr/search?searchTerm={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#FF6600`},{id:`delhaize`,country:`BE`,name:`Delhaize`,aisleOrder:Ie,priceMultiplier:1.02,driveUrl:`https://www.delhaize.be/`,driveHint:`Delhaize Drive : panier assisté, créneau et paiement sur delhaize.be.`,searchUrlTemplate:`https://www.delhaize.be/fr/shop/Rechercher?text={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E30613`},{id:`migros`,country:`CH`,name:`Migros`,aisleOrder:Ie,priceMultiplier:1.15,driveUrl:`https://www.migros.ch/`,driveHint:`Migros : panier assisté, créneau / retrait et paiement sur migros.ch.`,searchUrlTemplate:`https://www.migros.ch/fr/search?query={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#FF6600`},{id:`coop-ch`,country:`CH`,name:`Coop`,aisleOrder:Ie,priceMultiplier:1.18,driveUrl:`https://www.coop.ch/`,driveHint:`Coop : panier assisté, créneau et paiement sur coop.ch.`,searchUrlTemplate:`https://www.coop.ch/fr/search.html?query={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E30613`},{id:`superu`,country:`FR`,name:`Super U`,aisleOrder:Ie,priceMultiplier:.97,driveUrl:`https://www.coursesu.com/`,driveHint:`Super U / Courses U : panier Hebdo + Drive selon magasin. Créneau et paiement sur coursesu.com.`,searchUrlTemplate:`https://www.coursesu.com/search?text={q}`,checkoutSteps:[`Ouvrir le Drive / site de l’enseigne (compte magasin)`,`Ajouter les articles du panier Hebdo (mode assisté ou liste)`,`Choisir le magasin / Drive, le jour et l’heure de retrait`,`Payer sur le site de l’enseigne`],color:`#E30613`},{id:`grandfrais`,country:`FR`,name:`Grand Frais`,aisleOrder:Ie,priceMultiplier:1.05,driveUrl:`https://www.grandfrais.com/`,driveHint:`Grand Frais : frais & locaux ; liste Hebdo à emporter en magasin.`,searchUrlTemplate:`https://www.grandfrais.com/`,checkoutSteps:[`Ouvrir le site / magasin`,`Préparer la liste Hebdo`,`Choisir le magasin`,`Payer en caisse`],color:`#2E7D32`}],Re=[{id:`int-30210`,chainId:`intermarche`,country:`FR`,name:`Intermarché Remoulins`,city:`Remoulins`,postalCode:`30210`,lat:43.94,lng:4.565,hasDrive:!0},{id:`car-30210`,chainId:`carrefour`,country:`FR`,name:`Carrefour Contact Remoulins`,city:`Remoulins`,postalCode:`30210`,lat:43.937,lng:4.56,hasDrive:!1},{id:`sup-30320`,chainId:`superu`,country:`FR`,name:`Super U Marguerittes`,city:`Marguerittes`,postalCode:`30320`,lat:43.8666,lng:4.4432,hasDrive:!0},{id:`lid-30320`,chainId:`lidl`,country:`FR`,name:`Lidl Marguerittes`,city:`Marguerittes`,postalCode:`30320`,lat:43.87,lng:4.45,hasDrive:!1},{id:`uex-30128`,chainId:`superu`,country:`FR`,name:`U Express Garons`,city:`Garons`,postalCode:`30128`,lat:43.7777,lng:4.4277,hasDrive:!0},{id:`sup-30470`,chainId:`superu`,country:`FR`,name:`Super U Aimargues`,city:`Aimargues`,postalCode:`30470`,lat:43.6935,lng:4.2024,hasDrive:!0},{id:`car-30127`,chainId:`carrefour`,country:`FR`,name:`Carrefour Market Bellegarde`,city:`Bellegarde`,postalCode:`30127`,lat:43.7565,lng:4.5124,hasDrive:!0},{id:`lec-30000`,chainId:`leclerc`,country:`FR`,name:`Leclerc Drive Nîmes`,city:`Nîmes`,postalCode:`30000`,lat:43.84,lng:4.36,hasDrive:!0},{id:`car-30000`,chainId:`carrefour`,country:`FR`,name:`Carrefour Drive Nîmes`,city:`Nîmes`,postalCode:`30000`,lat:43.83,lng:4.35,hasDrive:!0},{id:`auc-30000`,chainId:`auchan`,country:`FR`,name:`Auchan Nîmes`,city:`Nîmes`,postalCode:`30000`,lat:43.82,lng:4.34,hasDrive:!0},{id:`mon-30000`,chainId:`monoprix`,country:`FR`,name:`Monoprix Nîmes`,city:`Nîmes`,postalCode:`30000`,lat:43.836,lng:4.36,hasDrive:!1},{id:`int-30800`,chainId:`intermarche`,country:`FR`,name:`Intermarché Saint-Gilles`,city:`Saint-Gilles`,postalCode:`30800`,lat:43.677,lng:4.43,hasDrive:!0},{id:`lec-30800`,chainId:`leclerc`,country:`FR`,name:`Leclerc Drive Saint-Gilles`,city:`Saint-Gilles`,postalCode:`30800`,lat:43.685,lng:4.42,hasDrive:!0},{id:`car-30800`,chainId:`carrefour`,country:`FR`,name:`Carrefour Market Saint-Gilles`,city:`Saint-Gilles`,postalCode:`30800`,lat:43.676,lng:4.435,hasDrive:!0},{id:`lid-30800`,chainId:`lidl`,country:`FR`,name:`Lidl Saint-Gilles`,city:`Saint-Gilles`,postalCode:`30800`,lat:43.672,lng:4.425,hasDrive:!1},{id:`cas-30800`,chainId:`casino`,country:`FR`,name:`Casino Saint-Gilles`,city:`Saint-Gilles`,postalCode:`30800`,lat:43.679,lng:4.428,hasDrive:!1},{id:`auc-30600`,chainId:`auchan`,country:`FR`,name:`Auchan Vauvert`,city:`Vauvert`,postalCode:`30600`,lat:43.692,lng:4.277,hasDrive:!0},{id:`lec-30100`,chainId:`leclerc`,country:`FR`,name:`Leclerc Alès`,city:`Alès`,postalCode:`30100`,lat:44.13,lng:4.08,hasDrive:!0},{id:`hyp-30100`,chainId:`superu`,country:`FR`,name:`Hyper U Alès`,city:`Alès`,postalCode:`30100`,lat:44.107,lng:4.092,hasDrive:!0},{id:`car-34000`,chainId:`carrefour`,country:`FR`,name:`Carrefour Drive Montpellier`,city:`Montpellier`,postalCode:`34000`,lat:43.61,lng:3.88,hasDrive:!0},{id:`bio-34000`,chainId:`biocoop`,country:`FR`,name:`Biocoop Montpellier`,city:`Montpellier`,postalCode:`34000`,lat:43.61,lng:3.87,hasDrive:!1},{id:`col-1000`,chainId:`colruyt`,country:`BE`,name:`Colruyt Bruxelles Centre`,city:`Bruxelles`,postalCode:`1000`,lat:50.85,lng:4.35,hasDrive:!0},{id:`del-4000`,chainId:`delhaize`,country:`BE`,name:`Delhaize Liège`,city:`Liège`,postalCode:`4000`,lat:50.63,lng:5.57,hasDrive:!0},{id:`mig-1200`,chainId:`migros`,country:`CH`,name:`Migros Genève`,city:`Genève`,postalCode:`1200`,lat:46.2,lng:6.15,hasDrive:!0},{id:`coop-1000`,chainId:`coop-ch`,country:`CH`,name:`Coop Lausanne`,city:`Lausanne`,postalCode:`1000`,lat:46.52,lng:6.63,hasDrive:!0}],hebCpDept={"01":{lat:46.1,lng:5.3},"02":{lat:49.5,lng:3.5},"03":{lat:46.4,lng:3},"04":{lat:44.1,lng:6.2},"05":{lat:44.6,lng:6.5},"06":{lat:43.9,lng:7.1},"07":{lat:44.7,lng:4.4},"08":{lat:49.6,lng:4.6},"09":{lat:42.9,lng:1.6},10:{lat:48.3,lng:4.1},11:{lat:43.1,lng:2.4},12:{lat:44.3,lng:2.6},13:{lat:43.5,lng:5.1},14:{lat:49.1,lng:-.4},15:{lat:45.1,lng:2.7},16:{lat:45.7,lng:.2},17:{lat:45.7,lng:-.8},18:{lat:47.1,lng:2.4},19:{lat:45.4,lng:1.9},20:{lat:42.15,lng:9.1},21:{lat:47.3,lng:4.8},22:{lat:48.4,lng:-2.8},23:{lat:46.1,lng:2},24:{lat:45.1,lng:.7},25:{lat:47.2,lng:6.4},26:{lat:44.7,lng:5.1},27:{lat:49.1,lng:.9},28:{lat:48.4,lng:1.3},29:{lat:48.3,lng:-4.1},30:{lat:43.95,lng:4.35},31:{lat:43.4,lng:1.3},32:{lat:43.7,lng:.5},33:{lat:44.8,lng:-.6},34:{lat:43.6,lng:3.4},35:{lat:48.1,lng:-1.7},36:{lat:46.8,lng:1.6},37:{lat:47.3,lng:.7},38:{lat:45.3,lng:5.6},39:{lat:46.7,lng:5.7},40:{lat:43.9,lng:-.8},41:{lat:47.6,lng:1.4},42:{lat:45.7,lng:4.2},43:{lat:45.1,lng:3.8},44:{lat:47.3,lng:-1.7},45:{lat:47.9,lng:2.1},46:{lat:44.6,lng:1.6},47:{lat:44.4,lng:.5},48:{lat:44.5,lng:3.5},49:{lat:47.4,lng:-.6},50:{lat:49.1,lng:-1.3},51:{lat:49,lng:4.2},52:{lat:48.1,lng:5.2},53:{lat:48.2,lng:-.6},54:{lat:48.8,lng:6.1},55:{lat:49,lng:5.4},56:{lat:47.8,lng:-2.8},57:{lat:49,lng:6.5},58:{lat:47.1,lng:3.5},59:{lat:50.4,lng:3.2},60:{lat:49.4,lng:2.5},61:{lat:48.6,lng:.1},62:{lat:50.5,lng:2.3},63:{lat:45.7,lng:3.1},64:{lat:43.3,lng:-.8},65:{lat:43.1,lng:.1},66:{lat:42.6,lng:2.6},67:{lat:48.6,lng:7.5},68:{lat:47.9,lng:7.2},69:{lat:45.8,lng:4.7},70:{lat:47.6,lng:6.1},71:{lat:46.6,lng:4.5},72:{lat:48,lng:.2},73:{lat:45.5,lng:6.4},74:{lat:46,lng:6.4},75:{lat:48.86,lng:2.35},76:{lat:49.6,lng:.9},77:{lat:48.6,lng:2.9},78:{lat:48.8,lng:1.9},79:{lat:46.5,lng:-.3},80:{lat:49.9,lng:2.3},81:{lat:43.8,lng:2.2},82:{lat:44,lng:1.3},83:{lat:43.4,lng:6.2},84:{lat:44,lng:5},85:{lat:46.7,lng:-1.4},86:{lat:46.6,lng:.4},87:{lat:45.9,lng:1.2},88:{lat:48.2,lng:6.4},89:{lat:47.8,lng:3.5},90:{lat:47.6,lng:6.9},91:{lat:48.5,lng:2.3},92:{lat:48.85,lng:2.25},93:{lat:48.9,lng:2.45},94:{lat:48.78,lng:2.45},95:{lat:49.05,lng:2.15},971:{lat:16.24,lng:-61.53},972:{lat:14.6,lng:-61.07},973:{lat:4.92,lng:-52.31},974:{lat:-20.88,lng:55.45},976:{lat:-12.78,lng:45.23}},hebCpExact={"30210":{lat:43.9384,lng:4.5629},"30800":{lat:43.677,lng:4.43},"30000":{lat:43.837,lng:4.36},"30100":{lat:44.127,lng:4.081},"30127":{lat:43.755,lng:4.515},"30128":{lat:43.7777,lng:4.4277},"30250":{lat:43.692,lng:4.277},"30300":{lat:43.95,lng:4.55},"30320":{lat:43.8666,lng:4.4432},"30400":{lat:44.12,lng:4.08},"30470":{lat:43.6935,lng:4.2024},"30600":{lat:43.692,lng:4.277},"30900":{lat:43.837,lng:4.36},"34000":{lat:43.611,lng:3.877},"34070":{lat:43.58,lng:3.9}};function hebCp(e){let t=String(e||``).replace(/\s/g,``);if(t.length<2)return null;if(hebCpExact[t])return hebCpExact[t];if(/^97[1-8]/.test(t)||t.startsWith(`98`)){let p=t.slice(0,3);if(hebCpDept[p])return hebCpDept[p];}let d=t.slice(0,2);if(hebCpDept[d])return hebCpDept[d];if(hebCpDept[Number(d)])return hebCpDept[Number(d)];return null}function hebDist(e,t){let n=(t.lat-e.lat)*Math.PI/180,r=(t.lng-e.lng)*Math.PI/180,i=Math.sin(n/2)**2+Math.cos(e.lat*Math.PI/180)*Math.cos(t.lat*Math.PI/180)*Math.sin(r/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(i)))}function Ue(e,t,n,r,i,a){let o=i!=null&&a!=null&&!Number.isNaN(Number(i))&&!Number.isNaN(Number(a))?{lat:Number(i),lng:Number(a)}:hebCp(n);if(!o||!Number.isFinite(o.lat)||!Number.isFinite(o.lng))return[];let rad=Math.min(80,Math.max(1,Number(r)||25));return Re.filter(s=>s.country===e&&s.chainId===t&&Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&s.lat>41&&s.lat<51.5&&s.lng>-5.5&&s.lng<10).map(s=>({...s,distanceKm:Math.round(hebDist(o,s)*10)/10})).filter(s=>s.distanceKm<=rad).sort((a,b)=>a.distanceKm-b.distanceKm)}function We(e){return Le.find(t=>t.id===e)}var hebDupChains={"super-u":`superu`,grandfrais:`grand-frais`};function Ge(e){return Le.filter(t=>t.country===e&&!hebDupChains[t.id])}var Ke={oeuf:`oeufs`,oeufs:`oeufs`,"lait demi-ecreme":`lait`,"lait entier":`lait`,lait:`lait`,beurre:`beurre`,"beurre doux":`beurre`,oignon:`oignons`,oignons:`oignons`,carotte:`carottes`,carottes:`carottes`,tomate:`tomates`,tomates:`tomates`,pomme:`pommes`,pommes:`pommes`,"pomme de terre":`pommes de terre`,"pommes de terre":`pommes de terre`,riz:`riz`,"riz basmati":`riz`,"riz arborio":`riz`,pates:`pates`,yaourt:`yaourt`,"yaourt nature":`yaourt`,"yaourt grec":`yaourt`,emmental:`fromage rape`,"emmental rape":`fromage rape`,"fromage rape":`fromage rape`,mozzarella:`mozzarella`,parmesan:`parmesan`,"huile dolive":`huile dolive`,"huile d olive":`huile dolive`,banane:`bananes`,bananes:`bananes`,citron:`citrons`,citrons:`citrons`,poivron:`poivrons`,poivrons:`poivrons`,salade:`salade`,"salade verte":`salade`,avocat:`avocats`,avocats:`avocats`,courgette:`courgettes`,aubergine:`aubergines`,"boeuf hache":`boeuf hache`,"bœuf hache":`boeuf hache`,"bœuf a mijoter":`boeuf a mijoter`,"boeuf a mijoter":`boeuf a mijoter`,"paves de saumon":`paves de saumon`,"flocons davoine":`flocons d avoine`,"flocons d avoine":`flocons d avoine`,"pois chiches secs":`pois chiches`,"pois chiches secs cuits":`pois chiches`,"haricots rouges secs":`haricots rouges`,"haricots rouges secs cuits":`haricots rouges`,"mais en grains":`mais`,"mais en grains conserve nature":`mais`,"thon au naturel":`thon naturel`,"thon au naturel boite":`thon naturel`,"bouillon de legumes":`bouillon legumes`,"bouillon de legumes fait maison ou cubes":`bouillon legumes`,"chapelure maison":`pain de campagne`,"chapelure maison pain rape":`pain de campagne`,"curry epices melangees":`epices curry`,"tahin puree de sesame":`tahin`,"creme liquide":`creme liquide`,"buche de chevre":`buche de chevre`,"pain de campagne":`pain de campagne`,"vin rouge":`vin rouge`,"vin rouge cuisine":`vin rouge`,pot:`yaourt`,pots:`yaourt`};function qe(e){return e.replace(/œ/gi,`oe`).replace(/æ/gi,`ae`).normalize(`NFD`).replace(/[\u0300-\u036f]/g,``)}function Je(e){let t=qe(e).toLowerCase().trim();return t=t.replace(/\([^)]*\)/g,` `),t=t.replace(/['’]/g,` `).replace(/\s+/g,` `).trim(),Ke[t]?Ke[t]:t.endsWith(`s`)&&Ke[t.slice(0,-1)]||t.endsWith(`x`)&&Ke[t.slice(0,-1)]?Ke[t.slice(0,-1)]:t}function Ye(e){let t=qe(e).toLowerCase().replace(/\s+/g,``).replace(/\.$/,``);return t===`kg`?{family:`mass`,factorToBase:1e3,display:`g`}:t===`g`||t===`gr`||t===`gramme`||t===`grammes`?{family:`mass`,factorToBase:1,display:`g`}:t===`l`||t===`litre`||t===`litres`?{family:`volume`,factorToBase:1e3,display:`ml`}:t===`cl`?{family:`volume`,factorToBase:10,display:`ml`}:t===`ml`?{family:`volume`,factorToBase:1,display:`ml`}:t===`pce`||t===`pc`||t===`pcs`||t===`piece`||t===`pieces`||t===`u`?{family:`count`,factorToBase:1,display:`pce`}:t===`tr`||t===`tranche`||t===`tranches`?{family:`count`,factorToBase:1,display:`tr.`}:t===`cas`||t===`càs`||t===`c.a.s`?{family:`volume`,factorToBase:15,display:`ml`}:t===`cac`||t===`càc`?{family:`volume`,factorToBase:5,display:`ml`}:t===`gousse`||t===`gousses`?{family:`count`,factorToBase:1,display:`gousse`}:t===`botte`?{family:`other`,factorToBase:1,display:`botte`}:t===`sachet`?{family:`other`,factorToBase:1,display:`sachet`}:t===`boite`||t===`boîte`?{family:`count`,factorToBase:1,display:`boîte`}:t===`pot`||t===`pots`?{family:`count`,factorToBase:1,display:`pot`}:t===`paquet`?{family:`count`,factorToBase:1,display:`paquet`}:t===`morceau`?{family:`other`,factorToBase:1,display:`morceau`}:{family:`other`,factorToBase:1,display:e.trim()||`u`}}function Xe(e,t,n){return t===`mass`?e>=1e3?{qty:Math.round(e/1e3*100)/100,unit:`kg`}:{qty:Math.round(e*10)/10,unit:`g`}:t===`volume`?e>=1e3?{qty:Math.round(e/1e3*100)/100,unit:`L`}:e>=10&&Math.abs(e/10-Math.round(e/10))<.05?{qty:Math.round(e/10),unit:`cl`}:{qty:Math.round(e),unit:`ml`}:{qty:Math.round(e*100)/100,unit:n}}function $e(e){return We(e.chainId)?.priceMultiplier??1}/* One shopping line per ingredient, priced as whole store packs. */
@@ -972,7 +948,9 @@ function hebPackFix() {
     ['coriandre', 'Coriandre', 'Fruits & légumes', 1, 'other', 'botte', 1],
   ];
   for (const m of more) put(...m);
+  put('roti de porc', 'Rôti de porc', 'Boucherie', 500, 'mass', 'rôti 500 g', 5.5);
   Ke['olives noires'] = 'olives';
+  Ke['pates a lasagnes'] = 'pates';
   Ke.curry = 'epices curry';
   Ke.pain = 'pain de campagne';
   Ke['emmental en bloc'] = 'emmental en bloc';
@@ -1124,12 +1102,36 @@ function hebIsMain(rec) {
   return protein && veg && carb;
 }
 
+// Tofu and soy products are reserved for vegetarian, vegan and lactose-free profiles.
+var hebSoyCache = new Map();
+function hebSoy(rec) {
+  let v = hebSoyCache.get(rec.id);
+  if (v === undefined) {
+    v = rec.ingredients.some((i) => /tofu|soja/.test(Je(i.name)) && !/sauce soja/.test(Je(i.name)));
+    hebSoyCache.set(rec.id, v);
+  }
+  return v;
+}
+function hebSoyOk(prefs) {
+  const d = prefs.diets || [];
+  return d.includes('vegetarien') || d.includes('vegan') || d.includes('sans_lactose');
+}
+function hebAltOk(prefs) {
+  const d = (prefs.diets || []).filter((x) => !['sans_porc', 'halal', 'sans_arachide', 'sans_fruits_coque', 'riche_proteines', 'pescetarien'].includes(x));
+  return d.length > 0 || (prefs.allergens || []).some((a) => /gluten|lait|oeuf|œuf/i.test(a));
+}
+function hebProfileOk(rec, prefs) {
+  if (hebSoy(rec) && !hebSoyOk(prefs)) return false;
+  if (rec.hebAlt && !hebAltOk(prefs)) return false;
+  return true;
+}
+
 function hebMainOk(rec, prefs) {
-  return hebIsMain(rec) && pt(rec, prefs);
+  return hebIsMain(rec) && hebProfileOk(rec, prefs) && pt(rec, prefs);
 }
 
 function hebSideOk(rec, prefs) {
-  if (!rec || hebStreet(rec)) return false;
+  if (!rec || hebStreet(rec) || !hebProfileOk(rec, prefs)) return false;
   // High-protein applies to the main dish; starters, cheese and dessert stay available.
   const diets = (prefs.diets || []).filter((d) => d !== 'riche_proteines');
   return pt(rec, diets.length === (prefs.diets || []).length ? prefs : { ...prefs, diets });
@@ -1248,6 +1250,58 @@ var hebCarbKinds = [
   ['boulgour', /^boulgour$/], ['polenta', /^polenta$/], ['quinoa', /^quinoa$/], ['nouilles', /^nouilles/],
   ['pain', /^pain|^baguette$/], ['sarrasin', /^farine de sarrasin$/], ['farine', /^farine$/],
 ];
+var hebFamilyOf = {};
+for (const k of ['poulet', 'dinde', 'boeuf', 'jambon', 'lardons', 'porc', 'saucisse', 'veau', 'agneau', 'canard']) hebFamilyOf[k] = 'viande';
+for (const k of ['saumon', 'cabillaud', 'colin', 'thon', 'sardine', 'maquereau', 'truite', 'crevette']) hebFamilyOf[k] = 'poisson';
+for (const k of ['tofu', 'lentilles', 'pois chiches', 'haricots rouges', 'haricots blancs', 'pois casses']) hebFamilyOf[k] = 'legumineuse';
+hebFamilyOf.oeuf = 'oeuf';
+
+// Dish styles: two mains of the same style would read as near-duplicates.
+var hebStyles = [
+  ['parmentier', /parmentier/], ['quiche', /quiche/], ['lasagne', /lasagne/], ['couscous', /couscous/], ['curry', /curry/],
+  ['risotto', /risotto/], ['chili', /chili/], ['tajine', /tajine/], ['carbonara', /carbonara/], ['bolognaise', /bolognaise/],
+  ['taboule', /taboule/], ['omelette', /omelette|frittata|tortilla/], ['papillote', /papillote/], ['meuniere', /meuniere/],
+  ['pane', /\bpane/], ['boulettes', /boulettes|kefta/], ['stroganoff', /stroganoff/], ['laque', /teriyaki|laque|yakitori/],
+  ['cantonais', /cantonais|riz saute/], ['wok', /wok|pad thai|nouilles sautees/], ['falafel', /falafel/], ['pilaf', /pilaf/],
+  ['soupe', /soupe|minestrone/], ['salade', /^salade/], ['steak', /steak hache/], ['gratin pates', /gratin de (pates|macaronis|coquillettes)/],
+  ['roti', /\broti\b/], ['dahl', /dahl|khichdi/], ['cassoulet', /cassoulet/], ['paella', /paella/], ['blanquette', /blanquette/],
+  ['tartiflette', /tartiflette/], ['ratatouille', /ratatouille/], ['brandade', /brandade/], ['galette', /galette/],
+  ['clafoutis', /clafoutis/], ['oeufs tomate', /chakchouka|piperade|oeufs a la provencale/], ['escalope', /escalope/],
+  ['cotes', /cotes de porc/], ['saucisses', /^saucisses/], ['coquillettes', /coquillettes/], ['endives', /endives/],
+  ['farcies', /farcies/], ['chou', /choucroute|potee/], ['mijote', /pot au feu|navarin|bourguignon|boeuf carottes|osso buco|marengo/],
+  ['basquaise', /basquaise/], ['indien', /tikka|tandoori/], ['oeufs', /^oeufs/], ['provencale', /provencale/],
+  ['moutarde', /moutarde/], ['citron', /citron/], ['paprika', /paprika/], ['creme', /a la creme/], ['tomate', /a la tomate/],
+  ['four', /au four/], ['saute', /saute|emince/], ['poelee', /poelee/], ['ragout', /ragout/], ['gratin', /gratin/],
+  ['pates', /^pates|tagliatelles|penne|pasta/],
+];
+function hebTitle(rec) { return hebTitleKey({ title: String(rec.title).replace(/œ/gi, 'oe') }); }
+function hebStyle(rec) {
+  const t = hebTitle(rec);
+  const f = hebStyles.find((x) => x[1].test(t));
+  return f ? f[0] : t;
+}
+
+// Everyday breakfast, snack and dessert kinds, kept apart across the week.
+var hebKinds2 = [
+  ['crepe', /crepe/], ['gaufre', /gaufre/], ['pancake', /pancake/], ['pain perdu', /pain perdu/], ['porridge', /porridge/],
+  ['muesli', /muesli/], ['smoothie', /smoothie/], ['omelette', /omelette/], ['oeufs', /oeufs/], ['confiture', /confiture/],
+  ['riz au lait', /riz au lait/], ['semoule au lait', /semoule/], ['chocolat', /chocolat/], ['compote', /compote/],
+  ['salade de fruits', /salade de fruits|salade d|salade de (kiwis|bananes|poires|ananas)/], ['crumble', /crumble/],
+  ['yaourt', /yaourt/], ['fromage blanc', /fromage blanc/], ['tartine', /tartine/], ['cake', /cake|gateau|quatre quarts|muffins|brownie/],
+  ['biscuit', /cookies|sables|madeleines|financiers|tuiles|scones/], ['creme', /creme|flan|ile flottante|mousse/],
+  ['chia', /chia/], ['clafoutis', /clafoutis|far breton/], ['tarte', /tarte/],
+];
+var hebKind2Cache = new Map();
+function hebKind2(rec) {
+  let k = hebKind2Cache.get(rec.id);
+  if (!k) {
+    const t = hebTitle(rec);
+    const f = hebKinds2.find((x) => x[1].test(t));
+    k = f ? f[0] : t;
+    hebKind2Cache.set(rec.id, k);
+  }
+  return k;
+}
 var hebKindCache = new Map();
 function hebKinds(rec) {
   let k = hebKindCache.get(rec.id);
@@ -1255,10 +1309,12 @@ function hebKinds(rec) {
   const names = rec.ingredients.map((i) => Je(i.name));
   const prot = (hebProtKinds.find(([, re]) => names.some((n) => re.test(n))) || [rec.protein])[0];
   const carb = (hebCarbKinds.find(([, re]) => names.some((n) => re.test(n))) || ['autre'])[0];
-  k = { prot, carb };
+  const fam = hebFamilyOf[prot] || rec.protein;
+  k = { prot, carb, fam, style: hebStyle(rec) };
   hebKindCache.set(rec.id, k);
   return k;
 }
+function hebCanned(k) { return k.prot === 'sardine' || k.prot === 'maquereau'; }
 function hebKindOf(rec) { return hebKinds(rec).prot; }
 
 var hebVegKinds = [
@@ -1333,16 +1389,21 @@ function hebSideFits(meals, prefs, meal, role, rec) {
 // A main may join the week only if its protein and starch pairing is new and neither is overused.
 function hebMainFits(meals, prefs, meal, rec, caps) {
   const k = hebKinds(rec);
-  let np = 0, nc = 0;
+  let np = 0, nc = 0, nf = 0;
   for (const x of meals) {
     if (x === meal || !ut(x.slot) || !x.courses || !x.courses.plat) continue;
     const o = hebKinds(ke(prefs.country, x.courses.plat));
     if (o.prot === k.prot && o.carb === k.carb) return false;
+    if (o.style === k.style && !caps.looseStyle) return false;
+    if (caps.fresh && hebCanned(k) && hebCanned(o)) return false;
     if (o.prot === k.prot) np++;
     if (o.carb === k.carb) nc++;
-    if (x.day === meal.day && (o.prot === k.prot || o.carb === k.carb)) return false;
+    if (o.fam === k.fam) nf++;
+    if (x.day === meal.day && (o.prot === k.prot || o.carb === k.carb || (caps.fams && o.fam === k.fam))) return false;
   }
-  if (np >= caps.prot || nc >= caps.carb) return false;
+  const pc = caps.plan && caps.plan[k.fam] && k.prot === 'oeuf' ? Math.max(caps.prot, caps.plan.oeuf) : caps.prot;
+  if (np >= pc || nc >= caps.carb) return false;
+  if (caps.max && caps.max[k.fam] !== undefined && nf >= caps.max[k.fam]) return false;
   return hebVegFree(rec, hebDayVegs(meals, prefs, meal, 'plat'));
 }
 
@@ -1351,10 +1412,71 @@ function hebBaseOf(rec) {
   return i ? Je(i.name) : rec.id;
 }
 
-function hebCaps(pools, n) {
+function hebCaps(pools, n, prefs) {
   const prots = new Set(pools.mains.map((r) => hebKinds(r).prot)).size;
   const carbs = new Set(pools.mains.map((r) => hebKinds(r).carb)).size;
-  return { prot: Math.max(2, Math.ceil(n / Math.max(1, prots))), carb: Math.max(3, Math.ceil(n / Math.max(1, carbs))) };
+  const caps = { v: 2, prot: Math.max(2, Math.ceil(n / Math.max(1, prots))), carb: Math.max(3, Math.ceil(n / Math.max(1, carbs))) };
+  const count = { viande: 0, poisson: 0, legumineuse: 0, oeuf: 0 };
+  for (const r of pools.mains) count[hebKinds(r).fam]++;
+  const fams = Object.keys(count).filter((f) => count[f] > 0);
+  const days = ot.filter((d) => hebDaySlots(prefs, d).some(ut)).length;
+  caps.fams = fams.length >= 2;
+  if (count.viande && count.poisson && count.legumineuse && count.oeuf) {
+    const share = (x) => Math.round((x / 14) * n);
+    const meat = Math.min(days, share(6));
+    const fish = Math.min(days, share(4));
+    const leg = Math.max(0, Math.min(share(3), Math.floor((n - meat - fish) / 2) + ((n - meat - fish) % 2)));
+    const egg = Math.max(0, n - meat - fish - leg);
+    caps.plan = { viande: meat, poisson: fish, legumineuse: leg, oeuf: egg };
+    caps.min = { viande: meat };
+    if (prefs.budget / Math.max(1, prefs.people) / Math.max(1, n) >= 3.8) caps.fresh = true;
+    caps.max = { legumineuse: Math.max(leg, share(3)), oeuf: Math.max(egg, share(2)) };
+  } else if (count.viande && count.poisson && (count.legumineuse || count.oeuf)) {
+    const other = count.legumineuse ? 'legumineuse' : 'oeuf';
+    const meat = Math.min(days, Math.round((6 / 14) * n));
+    const fish = Math.min(days, Math.round((5 / 14) * n));
+    const rest = n - meat - fish;
+    if (rest >= 0 && rest <= days) caps.plan = { viande: meat, poisson: fish, [other]: rest };
+  } else if (count.poisson && !count.viande && fams.length >= 2) {
+    const fish = Math.min(days, Math.ceil(n / 2));
+    const rest = n - fish;
+    const leg = count.legumineuse ? (count.oeuf ? Math.ceil(rest / 2) : rest) : 0;
+    caps.plan = { poisson: fish, legumineuse: leg, oeuf: rest - leg };
+  } else if (fams.length === 2 && count.legumineuse && count.oeuf) {
+    // Vegetarian weeks only have two families; keep eggs occasional and vary the legumes instead.
+    caps.fams = false;
+    caps.max = { oeuf: Math.max(1, Math.round((3 / 14) * n)) };
+  }
+  return caps;
+}
+
+// Assign a protein family to each main so that lunch and dinner of a day differ.
+function hebSchedule(mains, caps) {
+  if (!caps.plan) return null;
+  const left = { ...caps.plan };
+  const out = new Map();
+  const byDay = new Map();
+  for (const m of mains) { if (!byDay.has(m.day)) byDay.set(m.day, []); byDay.get(m.day).push(m); }
+  const days = hebShuffle([...byDay.values()]).sort((a, b) => b.length - a.length);
+  for (const ms of days) {
+    const taken = new Set();
+    for (const m of hebShuffle(ms)) {
+      const opts = Object.keys(left).filter((f) => left[f] > 0 && !taken.has(f)).sort((a, b) => left[b] - left[a] || Math.random() - 0.5);
+      if (!opts.length) return null;
+      const f = opts[0];
+      left[f]--;
+      taken.add(f);
+      out.set(m, f);
+    }
+  }
+  return out;
+}
+
+function hebQuotaOk(meals, prefs, caps) {
+  if (!caps.min) return true;
+  const c = {};
+  for (const m of meals) if (ut(m.slot) && m.courses && m.courses.plat) { const f = hebKinds(ke(prefs.country, m.courses.plat)).fam; c[f] = (c[f] || 0) + 1; }
+  return Object.keys(caps.min).every((f) => (c[f] || 0) >= caps.min[f]);
 }
 
 function hebPrefBonus(rec, prefs, slot, usage) {
@@ -1406,28 +1528,41 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
   const meals = [];
   for (const day of ot) for (const slot of hebDaySlots(prefs, day)) meals.push({ day, slot, recipeId: null, cost: 0 });
   const mains = meals.filter((m) => ut(m.slot));
-  const costW = 0.8 + pressure * 1.5;
+  const perMain = prefs.budget / Math.max(1, prefs.people) / Math.max(1, mains.length);
+  const comfort = Math.max(0, Math.min(1, (perMain - 3) / 1.2));
+  const costW = (0.8 - 0.5 * comfort) + pressure * 1.5;
   const used = new Set();
   const noise = new Map(pools.all.map((r) => [r.id, Math.random()]));
 
   for (const m of mains) m.courses = { plat: null };
+  const schedule = hebSchedule(mains, caps);
+  if (caps.plan && !schedule) return null;
   const animal = hebWantAnim(prefs);
-  const targetAnimal = animal ? Math.ceil(mains.length * 0.55) : 0;
+  const targetAnimal = animal ? Math.ceil(mains.length * 0.6) : 0;
   const prots = new Map(), carbs = new Map(), vegs = new Map();
   let animalN = 0, eggN = 0;
-  const bonus = new Map(pools.mains.map((r) => [r.id, hebPrefBonus(r, prefs, 'lunch', usage.get(r.id))]));
-  for (let mi = 0; mi < mains.length; mi++) {
-    const m = mains[mi];
-    const wantAnimal = animal && animalN < Math.ceil(((mi + 1) / mains.length) * targetAnimal);
+  const bonus = new Map(pools.mains.map((r) => {
+    const k = hebKinds(r);
+    const canned = k.prot === 'sardine' || k.prot === 'maquereau' ? 3 * comfort : k.prot === 'thon' ? 1 * comfort : 0;
+    return [r.id, hebPrefBonus(r, prefs, 'lunch', usage.get(r.id)) + (r.hebClassic ? Math.random() * (2.5 + 3 * comfort) : 0) - canned - (r.hebAlt ? 1 : 0)];
+  }));
+  // Fill the scarcest families first.
+  const order = schedule ? hebShuffle(mains) : mains;
+  for (let mi = 0; mi < order.length; mi++) {
+    const m = order[mi];
+    const want = schedule && schedule.get(m);
+    const wantAnimal = !schedule && animal && animalN < Math.ceil(((mi + 1) / mains.length) * targetAnimal);
     let best = null, bs = 1e18;
     for (const r of pools.mains) {
-      if (used.has(r.id) || !hebMainFits(meals, prefs, m, r, caps)) continue;
+      if (used.has(r.id)) continue;
       const k = hebKinds(r);
-      let s = basket.smooth(r.id) * costW + noise.get(r.id) * 1.6;
+      if (want && k.fam !== want) continue;
+      if (!hebMainFits(meals, prefs, m, r, caps)) continue;
+      let s = basket.smooth(r.id) * costW + noise.get(r.id) * (1.6 + 2.4 * comfort);
       if (pressure >= 6) s = basket.smooth(r.id) + basket.delta(r.id) * 0.5 + noise.get(r.id) * 0.4;
       s -= bonus.get(r.id) * (pressure > 1.5 ? 0.3 : 0.8);
-      s += (prots.get(k.prot) || 0) * 1.2 + (carbs.get(k.carb) || 0) * 0.7 + (vegs.get(hebVegOf(r)) || 0) * 0.4;
-      if (hebEgg(r)) s += 0.8 + eggN * 1.4 + (eggN >= 2 ? 15 : 0);
+      s += (prots.get(k.prot) || 0) * 1.2 + (carbs.get(k.carb) || 0) * (0.7 - 0.4 * comfort) + (vegs.get(hebVegOf(r)) || 0) * 0.4;
+      if (!schedule && hebEgg(r)) s += 0.8 + eggN * 1.4 + (eggN >= 2 ? 15 : 0);
       if (wantAnimal && hebAnim(r, prefs)) s -= pressure > 2 ? 2.5 : 5;
       if (s < bs) { bs = s; best = r; }
     }
@@ -1444,6 +1579,8 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
     basket.add(best.id);
   }
 
+  const kinds = new Map();
+  const noteKind = (r) => kinds.set(hebKind2(r), (kinds.get(hebKind2(r)) || 0) + 1);
   for (const role of hebSideRoles) {
     const bases = new Map();
     for (const m of mains) {
@@ -1458,9 +1595,12 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
         const base = hebBaseOf(r);
         let s = basket.smooth(r.id) * costW + (pressure >= 6 ? basket.delta(r.id) * costW * 0.5 : 0) + noise.get(r.id) * 0.8;
         s += (bases.get(base) || 0) * (pressure > 1.5 ? 0.3 : 1.2) + (base === otherBase ? 3 : 0) + (ownBases.has(base) ? 3 : 0);
+        if (role === 'dessert') s += (kinds.get(hebKind2(r)) || 0) * 0.8;
+        if (r.hebAlt) s += 1;
         if (s < bs) { bs = s; best = r; }
       }
       if (!best) return null;
+      if (role === 'dessert') noteKind(best);
       bases.set(hebBaseOf(best), (bases.get(hebBaseOf(best)) || 0) + 1);
       m.courses[role] = best.id;
       used.add(best.id);
@@ -1469,6 +1609,7 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
   }
 
   for (const slot of ['breakfast', 'snack']) {
+    const slotKinds = new Map();
     for (const m of meals) {
       if (m.slot !== slot) continue;
       const dayRecs = meals.filter((x) => x.day === m.day && x.recipeId).map((x) => ke(prefs.country, x.recipeId));
@@ -1478,9 +1619,14 @@ function hebBuild(prefs, pools, usage, pressure, caps) {
         let s = basket.smooth(r.id) * costW + (pressure >= 6 ? basket.delta(r.id) * costW * 0.5 : 0) + noise.get(r.id) * 0.8;
         if (hebEgg(r) && dayRecs.some(hebEgg)) s += 4;
         if (dayRecs.some((d) => hebFam(d) === hebFam(r))) s += 1.5;
+        const kk = hebKind2(r);
+        s += (slotKinds.get(kk) || 0) * 3 + (kinds.get(kk) || 0) * 1.2;
+        if (r.hebAlt) s += 1.5;
         if (s < bs) { bs = s; best = r; }
       }
       if (!best) return null;
+      slotKinds.set(hebKind2(best), (slotKinds.get(hebKind2(best)) || 0) + 1);
+      noteKind(best);
       m.recipeId = best.id;
       used.add(best.id);
       basket.add(best.id);
@@ -1507,8 +1653,10 @@ function hebTighten(meals, prefs, pools, basket, caps) {
         const dayVeg = hebDayVegs(meals, prefs, m, role);
         basket.add(id, -1);
         let best = id, bd = basket.delta(id) - 0.05;
+        const other = mains.find((x) => x.day === m.day && x !== m && x.courses[role]);
+        const otherBase = other && hebBaseOf(ke(prefs.country, other.courses[role]));
         for (const r of pools.sides[role]) {
-          if (used.has(r.id) || !hebVegFree(r, dayVeg)) continue;
+          if (used.has(r.id) || !hebVegFree(r, dayVeg) || hebBaseOf(r) === otherBase) continue;
           const d = basket.delta(r.id);
           if (d < bd) { bd = d; best = r.id; }
         }
@@ -1542,7 +1690,8 @@ function hebTighten(meals, prefs, pools, basket, caps) {
         if (used.has(r.id)) continue;
         const d = basket.delta(r.id);
         if (d >= bd) continue;
-        if (hebEgg(r) && restEgg >= 2) continue;
+        if (caps.plan) { if (hebKinds(r).fam !== hebKinds(cur).fam) continue; }
+        else if (hebEgg(r) && restEgg >= 2) continue;
         if (animal && hebAnim(cur, prefs) && !hebAnim(r, prefs) && restAnimal < minAnimal && pass < 5) continue;
         if (!hebMainFits(meals, prefs, m, r, caps)) continue;
         bd = d; best = r;
@@ -1569,16 +1718,67 @@ function gt(input) {
   const pools = hebPools(prefs);
   const need = hebCheckSupply(prefs, pools);
   const usage = new Map(pools.all.map((r) => [r.id, nt(r.id, prefs)]));
-  let caps = hebCaps(pools, need.plat);
+  let caps = hebCaps(pools, need.plat, prefs);
   let best = null;
-  for (let relax = 0; relax < 4 && !best; relax++) {
+  const search = (c) => {
+    let found = null;
     for (const pressure of [0.2, 0.6, 1, 1.5, 2.2, 3, 4, 6, 6, 8]) {
-      const cand = hebBuild(prefs, pools, usage, pressure, caps);
+      const cand = hebBuild(prefs, pools, usage, pressure, c);
       if (!cand) continue;
-      if (!best || cand.total < best.total) best = cand;
+      if (!found || cand.total < found.total) found = cand;
       if (cand.total <= hebTarget(prefs)) break;
     }
-    if (!best) caps = { prot: caps.prot + 1, carb: caps.carb + 1 };
+    return found;
+  };
+  const base = caps;
+  for (let relax = 0; relax < 4 && !best; relax++) {
+    best = search(caps);
+    if (!best) caps = { ...caps, prot: caps.prot + 1, carb: caps.carb + 1, looseStyle: relax >= 1 };
+  }
+  if (best && best.total > prefs.budget && caps !== base) {
+    const loose = { ...caps, looseStyle: true };
+    delete loose.plan; delete loose.min; delete loose.max; delete loose.fresh;
+    const alt = search(loose);
+    if (alt && alt.total < best.total) { best = alt; caps = loose; }
+  }
+  // A tight budget may need fewer meat mains; the default profile keeps the full quota whenever it fits.
+  const roomy = prefs.budget - Math.min(1.5, prefs.budget * 0.02);
+  if (best && best.total > roomy && caps.min) {
+    const n = need.plat;
+    const days = ot.filter((d) => hebDaySlots(prefs, d).some(ut)).length;
+    for (const [mm, ff, ll] of [[5, 4, 3], [4, 4, 4], [3, 4, 5], [2, 4, 6]]) {
+      const sh = (x) => Math.round((x / 14) * n);
+      const plan = { viande: Math.min(days, sh(mm)), poisson: Math.min(days, sh(ff)), legumineuse: Math.min(days, sh(ll)) };
+      plan.oeuf = n - plan.viande - plan.poisson - plan.legumineuse;
+      if (plan.oeuf < 0 || plan.oeuf > days) continue;
+      const c = { ...caps, fresh: false, plan, min: { viande: plan.viande }, max: { legumineuse: plan.legumineuse, oeuf: plan.oeuf } };
+      const alt = search(c);
+      if (alt && alt.total < best.total) { best = alt; caps = c; }
+      if (best.total <= roomy) break;
+    }
+    if (best.total > prefs.budget) {
+      const loose = { ...caps };
+      delete loose.plan; delete loose.min; delete loose.max; delete loose.fresh;
+      let alt = search(loose);
+      let lc = loose;
+      for (let i = 0; i < 2 && (!alt || alt.total > prefs.budget); i++) {
+        const c2 = { ...lc, prot: lc.prot + 1, carb: lc.carb + 1, looseStyle: true };
+        const a2 = search(c2);
+        if (a2 && (!alt || a2.total < alt.total)) { alt = a2; lc = c2; }
+      }
+      if (alt && alt.total < best.total) { best = alt; caps = lc; }
+    }
+  }
+  if (best && best.total > prefs.budget && caps.plan && !caps.min) {
+    const loose = { ...caps };
+    delete loose.plan;
+    const alt = search(loose);
+    if (alt && alt.total < best.total) { best = alt; caps = loose; }
+  }
+  if (!best) {
+    caps = { v: 2, prot: base.prot + 3, carb: base.carb + 3, looseStyle: true, fams: base.fams };
+    best = search(caps);
+    if (!best && caps.fams) { caps = { ...caps, fams: false }; best = search(caps); }
   }
   if (!best) throw hebFail('Pas assez de plats variés avec ces préférences. Augmentez le temps de cuisson, retirez un filtre ou désactivez un repas.');
   const plan = hebFinalize({ meals: best.meals, caps }, prefs);
@@ -1602,9 +1802,10 @@ function bt(plan, input, day, slot) {
   const before = basket.total();
   basket.add(m.recipeId, -1);
   const limit = Math.max(prefs.budget, before);
-  const caps = plan.caps || hebCaps(pools, meals.filter((x) => ut(x.slot)).length);
+  const caps = plan.caps || hebCaps(pools, meals.filter((x) => ut(x.slot)).length, prefs);
+  const sameFam = ut(slot) && caps.plan && cur ? hebKinds(cur).fam : null;
   const cands = ut(slot)
-    ? pools.mains.filter((r) => !used.has(r.id) && hebMainFits(meals, prefs, m, r, caps))
+    ? pools.mains.filter((r) => !used.has(r.id) && (!sameFam || hebKinds(r).fam === sameFam) && hebMainFits(meals, prefs, m, r, caps))
     : pools[slot].filter((r) => !used.has(r.id));
   const fits = cands.filter((r) => basket.total() + basket.delta(r.id) <= limit + 0.001);
   if (!fits.length) return { ...plan, swapNote: 'Aucun autre plat compatible ne tient dans le budget pour ce repas.' };
@@ -1615,6 +1816,7 @@ function bt(plan, input, day, slot) {
     let s = basket.delta(r.id) * 2 + Math.random() * 1.2;
     s -= hebPrefBonus(r, prefs, slot, nt(r.id, prefs)) * 0.6;
     if (cur && hebFam(r) === hebFam(cur)) s += 2;
+    if (ut(slot) && cur && hebKinds(r).prot === hebKinds(cur).prot) s += 3;
     if (ut(slot) && hebWantAnim(prefs) && hebAnim(r, prefs)) s -= 1;
     return { r, s };
   }).sort((a, b) => a.s - b.s);
@@ -1628,7 +1830,7 @@ function bt(plan, input, day, slot) {
 }
 
 function hebPlanComplete(plan, prefs) {
-  if (!plan || !Array.isArray(plan.meals) || !plan.caps) return false;
+  if (!plan || !Array.isArray(plan.meals) || !plan.caps || plan.caps.v !== 2) return false;
   const pools = hebPools(prefs);
   let count = 0;
   const ids = new Set(), titles = new Set();
@@ -1667,8 +1869,8 @@ function hebPlanComplete(plan, prefs) {
       }
     }
   }
-  return count === plan.meals.length;
+  return count === plan.meals.length && hebQuotaOk(plan.meals, prefs, plan.caps);
 }
 
 var xt={prefs:`hebdo.prefs.v2`,plan:`hebdo.plan.v2`,shopping:`hebdo.shopping.v2`,onboarded:`hebdo.onboarded.v2`},St=()=>({country:`FR`,chainId:`leclerc`,storeId:null,postalCode:`30210`,radiusKm:25,geoLat:void 0,geoLng:void 0,budget:_e.FR.defaultBudget,people:2,maxCookMin:35,priceTier:`confort`,balance:!0,preferLocal:!1,includeBreakfast:!0,includeSnack:!0,menuTheme:`mixte`,cuisines:[],diets:[],exclusions:[],allergens:[],pantryIds:["Huile d’olive","Sel","Poivre","Sucre","Farine","Cumin","Curcuma","Curry (épices mélangées)","Cannelle","Thym","Miel","Vinaigre balsamique","Moutarde","Sauce soja","Ail","Persil","Basilic","Herbes de Provence","Origan","Paprika"],pantryV:2,mealStructure:Object.fromEntries(ot.map(e=>[e,{entree:!0,plat:!0,fromage:!0,dessert:!0}])),mealSkip:Object.fromEntries(ot.map(e=>[e,{breakfast:!1,lunch:!1,snack:!1,dinner:!1}]))});function Ct(e,t){try{let n=localStorage.getItem(e);return n?JSON.parse(n):t}catch{return t}}function wt(e,t){localStorage.setItem(e,JSON.stringify(t))}function Tt(){let e=Ct(xt.prefs,{}),t={...St(),...e,diets:Array.isArray(e.diets)?e.diets:[],menuTheme:e.menuTheme??`mixte`,priceTier:e.priceTier??`confort`,includeBreakfast:e.includeBreakfast!==!1,includeSnack:e.includeSnack!==!1,cuisines:Array.isArray(e.cuisines)?e.cuisines:[],exclusions:Array.isArray(e.exclusions)?e.exclusions:[],allergens:Array.isArray(e.allergens)?e.allergens:[],pantryIds:(()=>{const staples=["Huile d’olive","Sel","Poivre","Sucre","Farine","Cumin","Curcuma","Curry (épices mélangées)","Cannelle","Thym","Miel","Vinaigre balsamique","Moutarde","Sauce soja","Ail","Persil","Basilic","Herbes de Provence","Origan","Paprika"];if(!Array.isArray(e.pantryIds))return staples;let p=e.pantryIds.slice();if(e.pantryV!==2){const fresh=["Riz","Pâtes","Lentilles vertes","Pois chiches","Bouillon de légumes","Oignons","Carottes","Pommes de terre","Lait","Beurre","Œufs"].map(Je);p=p.filter(x=>!fresh.includes(Je(String(x))));for(let s of staples)if(!p.some(x=>Je(String(x))===Je(s)))p.push(s)}return p})(),pantryV:2,mealSkip:(()=>{let d=Object.fromEntries(ot.map(e=>[e,{breakfast:!1,lunch:!1,snack:!1,dinner:!1}]));if(e.mealSkip&&typeof e.mealSkip==`object`){for(let day of ot){let x=e.mealSkip[day];if(x&&typeof x==`object`)d[day]={breakfast:!!x.breakfast,lunch:!!x.lunch,snack:!!x.snack,dinner:!!x.dinner}}}return d})(),mealStructure:(()=>{let d=Object.fromEntries(ot.map(e=>[e,{entree:!0,plat:!0,fromage:!0,dessert:!0}]));if(e.mealStructure&&typeof e.mealStructure==`object`){for(let day of ot){let x=e.mealStructure[day];if(x&&typeof x==`object`){if(x.mode===`unique`||x.platUnique)d[day]={entree:!1,plat:!0,fromage:!1,dessert:!1};else if(x.mode===`complet`)d[day]={entree:!0,plat:!0,fromage:!0,dessert:!0};else d[day]={entree:x.entree!==!1,plat:!0,fromage:x.fromage!==!1,dessert:x.dessert!==!1}}}}return d})()};t.maxCookMin=Me(t.maxCookMin).maxMin,t.people=Math.min(12,Math.max(1,t.people||2)),t.radiusKm=Math.min(80,Math.max(5,t.radiusKm||25)),t.postalCode=(t.postalCode&&String(t.postalCode).trim())||`30210`;if(hebDupChains[t.chainId])t.chainId=hebDupChains[t.chainId];if(!We(t.chainId))t.chainId=`leclerc`,t.storeId=null;if(t.storeId&&!Re.some(e=>e.id===t.storeId&&e.chainId===t.chainId))t.storeId=null;try{wt(xt.prefs,t)}catch{}return t}function Et(e){wt(xt.prefs,e)}function Dt(){try{localStorage.removeItem(`hebdo.plan.v1`);localStorage.removeItem(`hebdo.shopping.v1`);localStorage.removeItem(`hebdo.prefs.v1`)}catch{}let e=Ct(xt.plan,null);if(!e||!Array.isArray(e.meals))return null;try{let prefs=Tt();if(!hebPlanComplete(e,prefs)){localStorage.removeItem(xt.plan);return null}return e}catch{try{localStorage.removeItem(xt.plan)}catch{}return null}}function Ot(e){e?wt(xt.plan,e):localStorage.removeItem(xt.plan)}function kt(){return Ct(xt.shopping,{})}function At(e){wt(xt.shopping,e)}function jt(){return localStorage.getItem(xt.onboarded)===`1`}function Mt(e){localStorage.setItem(xt.onboarded,e?`1`:`0`)}function Nt(e,t){return e.map(e=>{let n=t[e.key]===void 0?e.already:t[e.key];return{...e,already:n}})}var Pt=e((e=>{var t=Symbol.for(`react.transitional.element`);function n(e,n,r){var i=null;if(r!==void 0&&(i=``+r),n.key!==void 0&&(i=``+n.key),`key`in n)for(var a in r={},n)a!==`key`&&(r[a]=n[a]);else r=n;return n=r.ref,{$$typeof:t,type:e,key:i,ref:n===void 0?null:n,props:r}}e.jsx=n,e.jsxs=n})),j=e(((e,t)=>{t.exports=Pt()}))(),Ft=(0,l.createContext)(null);function It({children:e}){let[t,n]=(0,l.useState)(()=>jt()&&Dt()?`week`:`onboarding`),[r,i]=(0,l.useState)(()=>Tt()),[a,o]=(0,l.useState)(()=>Dt()),[s,c]=(0,l.useState)(null),[u,d]=(0,l.useState)(()=>kt()),[hebGen,setHebGen]=(0,l.useState)(!1),f=(0,l.useCallback)(e=>{i(t=>{let n=typeof e==`function`?e(t):e;return Et(n),n})},[]),p=(0,l.useCallback)(()=>{if(hebGen)return;setHebGen(!0);let prefs=r;setTimeout(()=>{try{let e=gt(prefs);o(e),Ot(e),Mt(!0),d({}),At({}),n(`week`),window.scrollTo(0,0)}catch(err){console&&console.error&&console.error(err);alert(err&&err.hebUser?err.message:`Impossible de générer la semaine. Réessayez.`)}finally{setHebGen(!1)}},30)},[r,hebGen]),m=(0,l.useCallback)((e,t)=>{if(!a)return;let n=bt(a,r,e,t);if(n.swapNote){alert(n.swapNote);return}o(n),Ot(n)},[a,r]),h=(0,l.useMemo)(()=>a?Nt(et(a,r),u):[],[a,r,u]),g=(0,l.useCallback)((e,t)=>{d(n=>{let r={...n,[e]:!t};return At(r),r})},[]),_=(0,l.useCallback)(()=>{o(null),Ot(null),d({}),At({}),Mt(!1),n(`onboarding`),window.scrollTo(0,0)},[]),hebCmp=(0,l.useMemo)(()=>a?compareChainTotals(a,r):[],[a,r]),v={screen:t,setScreen:n,prefs:r,setPrefs:f,plan:a,generate:p,generating:hebGen,swap:m,focus:s,setFocus:c,shopping:h,toggleAlready:g,shopTotal:tt(h),bestDeal:hebCmp[0]??null,chainCompare:hebCmp.slice(0,4),resetAll:_};return(0,j.jsx)(Ft.Provider,{value:v,children:e})}function Lt(){let e=(0,l.useContext)(Ft);if(!e)throw Error(`useApp outside provider`);return e}var Rt=[{id:`week`,label:`Semaine`},{id:`shopping`,label:`Courses`},{id:`drive`,label:`Drive`},{id:`onboarding`,label:`Prefs`}];function zt(){let{screen:e,setScreen:t,plan:n}=Lt();if(e===`cook`||e===`onboarding`&&!n)return null;let r=e===`recipe`?`week`:e;return(0,j.jsx)(`nav`,{className:`bottom-nav`,"aria-label":`Navigation`,children:(0,j.jsx)(`div`,{className:`nav-inner`,children:Rt.map(e=>(0,j.jsx)(`button`,{type:`button`,className:r===e.id?`on`:``,onClick:()=>t(e.id),children:e.label},e.id))})})}var Bt={brand:`Hebdo`,tagline:`Menus & courses de la semaine`,onboarding:{title:`Configurez votre semaine`,country:`Pays`,chain:`Enseigne`,budget:`Budget hebdo`,priceTier:`Tarif par repas (midi / soir)`,priceTierHint:`Oriente le choix des plats, toujours dans le budget fixé à l’étape précédente.`,store:`Magasin / Drive`,postal:`Code postal`,postalPrimary:`Zone de vie (recommandé)`,postalHint:`Saisis ton code postal (ou celui près de chez toi) — c’est le moyen principal pour trouver les magasins.`,cityOptional:`Ville (optionnel, aide à te repérer)`,radius:`Rayon de vie`,people:`Portions / foyer`,peopleHint:`Nombre de personnes à table — les quantités et la liste courses s’adaptent.`,peopleCustom:`Autre nombre`,cookTime:`Rapidité en cuisine`,cookTimeHint:`Contrainte dure : Express ≤20 min · Normal ≤35 · Posé ≤60.`,balance:`Équilibre alimentaire`,local:`Circuit court / local`,includeBreakfast:`Petit-déjeuner`,includeSnack:`Goûter`,mealsHint:`Désactivez ce que vous ne voulez pas planifier — la semaine, les courses et le budget s’adaptent.`,mealStructure:`Structure des repas`,mealStructureHint:`Par jour : activer/désactiver chaque repas, puis complet / plat unique / composition.`,structComplet:`Complet`,structUnique:`Plat unique`,structCustom:`Sur mesure`,menuTheme:`Style de menus`,menuThemeHint:`Un thème oriente toute la semaine (ex. traditionnel français, couleurs du monde…).`,cuisines:`Envies / cuisines (bonus)`,diets:`Régimes`,dietsHint:`Cumulez plusieurs filtres — la semaine s’adapte.`,exclusions:`Je ne mange pas`,allergens:`Allergènes`,pantry:`J’ai déjà (placard)`,generate:`Générer ma semaine`,next:`Continuer`,back:`Retour`,geoloc:`Utiliser ma position (GPS)`,geolocUnavailable:`GPS indisponible hors HTTPS (ex. IP locale). Sur GitHub Pages (HTTPS) le GPS marche — sinon utilise le code postal.`,geolocDenied:`Position refusée. Pas de souci : indique ton code postal pour continuer.`,geolocTimeout:`Le GPS met trop de temps. Utilise plutôt ton code postal.`,geolocUnavailableApi:`Ce navigateur ne propose pas la géolocalisation. Utilise le code postal.`,geolocError:`Impossible d’obtenir ta position. Saisis ton code postal pour trouver les magasins.`,geolocLoading:`Recherche de ta position…`,geolocOk:`Position trouvée — magasins mis à jour.`,km:`km`},week:{title:`Ma semaine`,total:`Total courses (packs)`,budget:`Budget`,perPerson:`/ pers.`,swap:`Échanger`,shopping:`Liste courses`,drive:`Drive`,overBudget:`Au-dessus du budget — swaps auto appliqués`,underBudget:`Dans le budget`,packHint:`Prix = packs magasin mutualisés (pas de fractions).`},courses:{entree:`Entrée`,plat:`Plat`,fromage:`Fromage`,dessert:`Dessert`},nutriDay:`Équilibre du jour`,nutriWeek:`Équilibre repas`,nutriOk:`Équilibré`,nutriSoft:`À surveiller`,nutriMeals:`repas équilibrés`,nutriProteins:`Protéines`,nutriVeg:`Légumes`,nutriCarbs:`Féculents`,nutriStreet:`Street food limitée`,slots:{breakfast:`Petit-déj`,lunch:`Midi`,snack:`Goûter`,dinner:`Soir`},days:{lundi:`Lundi`,mardi:`Mardi`,mercredi:`Mercredi`,jeudi:`Jeudi`,vendredi:`Vendredi`,samedi:`Samedi`,dimanche:`Dimanche`},recipe:{cookMode:`Cuisiner maintenant`,time:`min`,localBadge:`Local`,ingredients:`Au menu`,steps:`Préparation`,back:`Semaine`,homemade:`Fait maison`,servings:`pers.`,readyIn:`Prêt en`,kitHint:`Recette maison · style kit repas`},cook:{prev:`Étape précédente`,next:`Étape suivante`,done:`Bon appétit`,timer:`Minuteur`,exit:`Voir la fiche`},shopping:{title:`Liste de courses`,total:`Total live`,already:`Déjà`,export:`Exporter CSV`,share:`Partager`,drive:`Vers le Drive`,estimate:`Prix enseigne ±10 % · compare les enseignes pour le meilleur total packs`},drive:{title:`Panier Drive`,open:`Ouvrir le site Drive`,copy:`Copier le panier`,csv:`Télécharger CSV`,note:`Créneau + paiement = sur le site de l’enseigne. Hebdo prépare et assiste le panier (pas d’API magasin).`},common:{yes:`Oui`,no:`Non`,reset:`Recommencer`}};function Vt(){return Bt}function Ht(){let{plan:e,prefs:t,focus:n,setScreen:r}=Lt(),i=Vt(),a=e?.meals.find(e=>e.day===n?.day&&e.slot===n?.slot),o=a?ke(t.country,a.recipeId):void 0,[s,c]=(0,l.useState)(0),[u,d]=(0,l.useState)(null);if((0,l.useEffect)(()=>{c(0),d(null)},[o?.id]),(0,l.useEffect)(()=>{if(u==null||u<=0)return;let e=window.setInterval(()=>d(e=>e==null?e:e-1),1e3);return()=>clearInterval(e)},[u]),!o)return(0,j.jsx)(`div`,{className:`panel`,children:(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>r(`week`),children:i.cook.exit})});let f=o.steps[s],p=u==null?0:Math.floor(u/60),m=u==null?0:u%60;return(0,j.jsxs)(`div`,{className:`panel`,style:{minHeight:`75dvh`},children:[(0,j.jsxs)(`div`,{style:{display:`flex`,justifyContent:`space-between`,alignItems:`center`},children:[(0,j.jsx)(`strong`,{children:o.title}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>r(`recipe`),children:i.cook.exit})]}),(0,j.jsxs)(`div`,{className:`cook-stage`,children:[(0,j.jsxs)(`div`,{className:`step-n`,children:[`Étape `,s+1,` / `,o.steps.length]}),(0,j.jsx)(`p`,{className:`step-text`,children:f?.text}),f?.timerMin?(0,j.jsx)(`div`,{children:u==null?(0,j.jsxs)(`button`,{type:`button`,className:`btn btn-secondary`,onClick:()=>d(f.timerMin*60),children:[i.cook.timer,` `,f.timerMin,` min`]}):(0,j.jsxs)(`div`,{className:`timer-box`,children:[String(p).padStart(2,`0`),`:`,String(m).padStart(2,`0`)]})}):null]}),(0,j.jsxs)(`div`,{className:`btn-row`,children:[(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,disabled:s===0,onClick:()=>{c(e=>e-1),d(null)},children:i.cook.prev}),s<o.steps.length-1?(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>{c(e=>e+1),d(null)},children:i.cook.next}):(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>r(`week`),children:i.cook.done})]})]})}function Ut(e,t,n,r,i){return hebIngCost(e,{country:t,chainId:n,people:r},i)}function M(e,t){let n=_e[t];try{return new Intl.NumberFormat(n.locale,{style:`currency`,currency:n.currency,maximumFractionDigits:2}).format(e)}catch{return`${e.toFixed(2)} ${n.currencySymbol}`}}function Wt(e){return{low:e*.9,high:e*1.1}}function Gt(e=`fr-FR`){return new Date(`2026-10-31T12:00:00`).toLocaleDateString(e,{day:`numeric`,month:`long`,year:`numeric`})}function Kt(e,t,n){return!e||!e.includes(`{q}`)?n:e.replace(`{q}`,encodeURIComponent(t))}function qt(){let{shopping:e,shopTotal:t,prefs:n}=Lt(),r=Vt(),i=We(n.chainId),a=Re.find(e=>e.id===n.storeId),o=(0,l.useMemo)(()=>e.filter(e=>!e.already),[e]),s=at(e,a?.name??i?.name??`Drive`),[c,u]=(0,l.useState)({}),[d,f]=(0,l.useState)(0),[p,m]=(0,l.useState)(!1),h=o.filter(e=>!c[e.key]),g=h[Math.min(d,Math.max(0,h.length-1))]??null,_=o.length?Math.round(Object.keys(c).filter(e=>c[e]).length/o.length*100):0,v=async()=>{await navigator.clipboard.writeText(s),m(!0),window.setTimeout(()=>m(!1),2e3)},y=()=>{let t=new Blob([it(e)],{type:`text/csv;charset=utf-8`}),n=URL.createObjectURL(t),r=document.createElement(`a`);r.href=n,r.download=`hebdo-panier-drive.csv`,r.click(),URL.revokeObjectURL(n)},b=()=>{g&&(u(e=>({...e,[g.key]:!0})),f(0))},ee=()=>{if(!g||!i)return;let e=Kt(i.searchUrlTemplate,g.name,i.driveUrl);window.open(e,`_blank`,`noopener,noreferrer`)},te=i?.checkoutSteps??[`Ouvrir le Drive de l’enseigne`,`Ajouter les articles`,`Choisir jour et heure`,`Payer sur le site enseigne`];return(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{className:`brand-lockup`,children:[(0,j.jsx)(`h1`,{className:`brand`,children:r.drive.title}),(0,j.jsxs)(`span`,{className:`tag`,children:[`Vers `,i?.name??`votre enseigne`,` — créneau & paiement chez eux`]})]}),(0,j.jsxs)(`div`,{className:`panel`,style:{borderColor:`var(--accent)`,background:`var(--accent-soft)`},children:[(0,j.jsx)(`strong`,{style:{display:`block`,marginBottom:6},children:`Ce qu’Hebdo peut / ne peut pas faire`}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:0,color:`var(--ink-soft)`},children:[`On prépare le panier et on t’aide article par article dans le Drive de`,` `,(0,j.jsx)(`strong`,{children:i?.name??`l’enseigne`}),`. Le `,(0,j.jsx)(`strong`,{children:`jour`}),`, l’`,(0,j.jsx)(`strong`,{children:`heure`}),` et le `,(0,j.jsx)(`strong`,{children:`paiement`}),` se font sur le site / l’app de l’enseigne — aucune enseigne n’ouvre son panier ni sa caisse à une app tierce sans partenariat API (qu’Hebdo n’a pas).`]})]}),(0,j.jsxs)(`div`,{className:`panel hero-setup`,children:[(0,j.jsx)(`h2`,{children:i?.name??`Enseigne`}),(0,j.jsx)(`p`,{children:a?`${a.name} — ${a.city}`:`Choisissez un magasin dans Prefs`}),(0,j.jsx)(`p`,{style:{marginTop:10},children:i?.driveHint}),(0,j.jsxs)(`div`,{className:`hero-metrics`,children:[(0,j.jsxs)(`div`,{className:`metric`,children:[(0,j.jsx)(`label`,{children:`À ajouter`}),(0,j.jsx)(`strong`,{children:h.length})]}),(0,j.jsxs)(`div`,{className:`metric`,children:[(0,j.jsx)(`label`,{children:`Total estimé`}),(0,j.jsx)(`strong`,{children:M(t,n.country)})]})]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`h3`,{style:{marginTop:0},children:`Parcours en 4 temps`}),(0,j.jsx)(`ol`,{className:`drive-steps`,children:te.map((e,t)=>(0,j.jsxs)(`li`,{children:[(0,j.jsx)(`span`,{className:`n`,children:t===3?`€`:t+1}),(0,j.jsx)(`span`,{children:e})]},t))}),(0,j.jsxs)(`div`,{className:`btn-row`,style:{marginTop:12},children:[(0,j.jsxs)(`a`,{className:`btn btn-primary`,style:{textAlign:`center`,textDecoration:`none`},href:i?.driveUrl,target:`_blank`,rel:`noreferrer`,children:[`1. Ouvrir `,i?.name??`le Drive`]}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:v,children:p?`Liste copiée ✓`:`Copier la liste`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:y,children:`CSV`})]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{style:{display:`flex`,justifyContent:`space-between`,alignItems:`baseline`,gap:8},children:[(0,j.jsx)(`h3`,{style:{margin:0},children:`2. Remplir le panier (assisté)`}),(0,j.jsxs)(`span`,{className:`muted`,children:[_,`%`]})]}),(0,j.jsx)(`div`,{className:`budget-bar`,style:{margin:`10px 0 14px`},children:(0,j.jsx)(`i`,{style:{width:`${_}%`}})}),o.length===0&&(0,j.jsx)(`p`,{className:`muted`,children:`Rien à commander — coche « déjà » dans Courses, ou génère une semaine.`}),h.length===0&&o.length>0&&(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`p`,{style:{marginTop:0},children:[(0,j.jsx)(`strong`,{children:`Panier enseigne prêt.`}),` Il ne reste que le créneau et le paiement sur`,` `,i?.name,`.`]}),(0,j.jsx)(`a`,{className:`btn btn-primary`,style:{display:`block`,textAlign:`center`,textDecoration:`none`},href:i?.driveUrl,target:`_blank`,rel:`noreferrer`,children:`3–4. Choisir jour / heure et payer`})]}),g&&(0,j.jsxs)(`div`,{className:`assist-card`,children:[(0,j.jsxs)(`div`,{className:`muted`,style:{fontSize:`0.75rem`,fontWeight:700,letterSpacing:`0.06em`},children:[`ARTICLE `,o.length-h.length+1,` / `,o.length,` · `,g.aisle]}),(0,j.jsx)(`h2`,{style:{margin:`6px 0`,fontFamily:`var(--font-display)`,fontSize:`1.35rem`},children:g.name}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:`0 0 12px`},children:[g.qty,` `,g.unit,` · ~`,M(g.lineTotal,n.country)]}),(0,j.jsxs)(`div`,{className:`btn-row`,children:[(0,j.jsxs)(`button`,{type:`button`,className:`btn btn-secondary`,onClick:ee,children:[`Chercher dans `,i?.name]}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:b,children:`Ajouté ✓`})]}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`10px 0 0`,fontSize:`0.8rem`},children:`Astuce : garde Hebdo et le Drive côte à côte (split écran tablette, ou deux onglets).`})]}),h.length>1&&(0,j.jsxs)(`details`,{style:{marginTop:12},children:[(0,j.jsxs)(`summary`,{className:`muted`,children:[`Reste à ajouter (`,h.length-+!!g,`)`]}),(0,j.jsx)(`ul`,{style:{margin:`8px 0 0`,paddingLeft:18},children:h.filter(e=>e.key!==g?.key).map(e=>(0,j.jsxs)(`li`,{children:[e.name,` — `,e.qty,` `,e.unit]},e.key))})]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`h3`,{style:{marginTop:0},children:`3–4. Jour, heure, paiement`}),(0,j.jsxs)(`p`,{className:`muted`,style:{marginTop:0},children:[`Une fois les articles dans le panier `,(0,j.jsx)(`strong`,{children:i?.name}),`, utilise le tunnel de commande de l’enseigne : choix du Drive / magasin, `,(0,j.jsx)(`strong`,{children:`créneau`}),`, puis`,` `,(0,j.jsx)(`strong`,{children:`paiement`}),`. Hebdo ne peut pas finaliser à ta place.`]}),(0,j.jsxs)(`a`,{className:`btn btn-secondary`,style:{display:`block`,textAlign:`center`,textDecoration:`none`},href:i?.driveUrl,target:`_blank`,rel:`noreferrer`,children:[`Retour au Drive `,i?.name]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`h3`,{style:{marginTop:0},children:`Liste complète (copie / CSV)`}),(0,j.jsx)(`pre`,{className:`cart-pre`,children:s})]}),(0,j.jsx)(`p`,{className:`muted`,style:{textAlign:`center`},children:r.drive.note})]})}var Jt=[`française`,`italienne`,`asiatique`,`maghrebine`,`indienne`,`mexicane`,`healthy`,`belge`,`suisse`],Yt=[`viande`,`poisson`,`porc`],Xt=[`gluten`,`lait`,`oeuf`,`fruits à coque`,`arachide`,`soja`,`sesame`,`crustaces`],Zt=[1,2,3,4,5,6];function N(){let{prefs:e,setPrefs:t,generate:n,generating:hebBusy}=Lt(),[r,i]=(0,l.useState)(0),[a,o]=(0,l.useState)(``),[s,c]=(0,l.useState)(null),[u,f]=(0,l.useState)(!1),[p,m]=(0,l.useState)(!0),h=Vt();(0,l.useEffect)(()=>{m(typeof window<`u`?window.isSecureContext:!0)},[]);let g=Ge(e.country),_=(0,l.useMemo)(()=>hebCp(e.postalCode),[e.postalCode]),v=(0,l.useMemo)(()=>Ue(e.country,e.chainId,e.postalCode,e.radiusKm,e.geoLat,e.geoLng),[e.country,e.chainId,e.postalCode,e.radiusKm,e.geoLat,e.geoLng]);(0,l.useEffect)(()=>{e.storeId&&(v.some(t=>t.id===e.storeId)||t(e=>({...e,storeId:null})))},[v,e.storeId,t]);let y=(0,l.useMemo)(()=>Ae(e.country),[e.country]),b=We(e.chainId),ee=p&&typeof navigator<`u`&&!!navigator.geolocation,te=(e,n)=>{t(t=>{let r=t[e]??[],i=r.includes(n)?r.filter(e=>e!==n):[...r,n];return e===`diets`&&(n===`vegan`&&i.includes(`vegan`)&&(i.includes(`vegetarien`)||(i=[...i,`vegetarien`]),i=i.filter(e=>e!==`pescetarien`)),n===`vegetarien`&&!i.includes(`vegetarien`)&&(i=i.filter(e=>e!==`vegan`)),n===`vegetarien`&&i.includes(`vegetarien`)&&(i=i.filter(e=>e!==`pescetarien`)),n===`pescetarien`&&i.includes(`pescetarien`)&&(i=i.filter(e=>e!==`vegetarien`&&e!==`vegan`))),{...t,[e]:i}})},ne=()=>{window.requestAnimationFrame(()=>{document.getElementById(`hebdo-postal`)?.focus()})};return(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{className:`brand-lockup`,children:[(0,j.jsx)(`h1`,{className:`brand`,children:h.brand}),(0,j.jsx)(`span`,{className:`tag`,children:h.tagline})]}),(0,j.jsxs)(`div`,{className:`panel hero-setup`,children:[(0,j.jsx)(`h2`,{children:h.onboarding.title}),(0,j.jsx)(`p`,{children:`Pays, enseigne et budget d’abord — comme un vrai trajet courses.`}),(0,j.jsxs)(`div`,{className:`hero-metrics`,children:[(0,j.jsxs)(`div`,{className:`metric`,children:[(0,j.jsx)(`label`,{children:h.onboarding.chain}),(0,j.jsx)(`strong`,{children:b?.name??`—`})]}),(0,j.jsxs)(`div`,{className:`metric`,children:[(0,j.jsx)(`label`,{children:h.onboarding.budget}),(0,j.jsx)(`strong`,{children:M(e.budget,e.country)})]})]})]}),(0,j.jsx)(`div`,{className:`step-dots`,"aria-hidden":!0,children:[0,1,2,3].map(e=>(0,j.jsx)(`span`,{className:e<=r?`on`:``},e))}),r===0&&(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.country}),(0,j.jsx)(`select`,{value:e.country,onChange:e=>{let n=e.target.value,r=Ge(n)[0];t(e=>({...e,country:n,chainId:r?.id??e.chainId,storeId:null,budget:_e[n].defaultBudget,postalCode:n===`FR`?`30210`:n===`BE`?`1000`:`1200`}))},children:ve.map(e=>(0,j.jsxs)(`option`,{value:e.code,children:[e.name,` (`,e.currency,`)`]},e.code))})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.chain}),(0,j.jsx)(`div`,{className:`chips`,children:g.map(n=>(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.chainId===n.id?`on`:``}`,onClick:()=>t(e=>({...e,chainId:n.id,storeId:null})),children:n.name},n.id))})]}),(0,j.jsxs)(`div`,{className:`field heb-budget-field`,children:[(0,j.jsxs)(`label`,{htmlFor:`hebdo-budget`,children:[h.onboarding.budget,` (`,_e[e.country].currencySymbol,`)`]}),(0,j.jsx)(`input`,{id:`hebdo-budget`,type:`number`,inputMode:`numeric`,min:20,max:1000,value:e.budget||``,onChange:e=>t(t=>({...t,budget:Number(e.target.value)||0}))}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:`6px 0 0`},children:[`Plafond de la liste courses en packs `,b?.name,`. Repère : `,M(ge(e.priceTier,e.people),e.country),` pour `,e.people,` pers.`]})]}),(0,j.jsxs)(`div`,{className:`field`,style:{marginBottom:14},children:[(0,j.jsx)(`label`,{htmlFor:`hebdo-postal`,children:h.onboarding.postalPrimary}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.postalHint}),(0,j.jsxs)(`div`,{className:`row-2`,children:[(0,j.jsxs)(`div`,{className:`field`,style:{marginBottom:0},children:[(0,j.jsx)(`label`,{htmlFor:`hebdo-postal`,children:_e[e.country].postalLabel}),(0,j.jsx)(`input`,{id:`hebdo-postal`,value:e.postalCode,onChange:e=>{t(t=>({...t,postalCode:e.target.value,storeId:null,geoLat:void 0,geoLng:void 0})),c(null)},inputMode:`numeric`,autoComplete:`postal-code`,placeholder:e.country===`FR`?`ex. 44000`:`ex. 1000`})]}),(0,j.jsxs)(`div`,{className:`field`,style:{marginBottom:0},children:[(0,j.jsx)(`label`,{htmlFor:`hebdo-city`,children:h.onboarding.cityOptional}),(0,j.jsx)(`input`,{id:`hebdo-city`,value:a,onChange:e=>o(e.target.value),autoComplete:`address-level2`,placeholder:`ex. Nantes`})]})]})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsxs)(`label`,{htmlFor:`hebdo-radius`,children:[h.onboarding.radius,` (`,h.onboarding.km,`)`]}),(0,j.jsx)(`input`,{id:`hebdo-radius`,type:`number`,min:5,max:80,value:e.radiusKm,onChange:e=>t(t=>({...t,radiusKm:Number(e.target.value)||15}))})]}),ee?(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>{c(null),window.isSecureContext?navigator.geolocation?(f(!0),navigator.geolocation.getCurrentPosition(n=>{let lat=n.coords.latitude,lng=n.coords.longitude,r=Ue(e.country,e.chainId,e.postalCode,e.radiusKm,lat,lng);r[0]?(t(e=>({...e,storeId:r[0].id,geoLat:lat,geoLng:lng})),o(r[0].city),c(h.onboarding.geolocOk)):(c(`Position OK, mais aucun magasin de cette enseigne dans le rayon. Élargis les km, change d’enseigne, ou saisis un CP proche.`),ne()),f(!1)},e=>{f(!1),e.code===e.PERMISSION_DENIED?c(h.onboarding.geolocDenied):e.code===e.TIMEOUT?c(h.onboarding.geolocTimeout):(e.code,e.POSITION_UNAVAILABLE,c(h.onboarding.geolocError)),ne()},{enableHighAccuracy:!1,timeout:12e3,maximumAge:6e4})):(c(h.onboarding.geolocUnavailableApi),ne()):(c(h.onboarding.geolocUnavailable),ne())},disabled:u,style:{width:`100%`,marginBottom:10},children:u?h.onboarding.geolocLoading:h.onboarding.geoloc}):(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 12px`,padding:`10px 12px`,background:`#eef7f1`,borderRadius:12},children:h.onboarding.geolocUnavailable}),s&&(0,j.jsx)(`p`,{role:`status`,className:`muted`,style:{margin:`0 0 12px`,padding:`10px 12px`,background:`var(--accent-soft)`,borderRadius:12,color:`var(--ink-soft)`},children:s}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.store}),!_&&e.postalCode.trim().length>=2&&(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:`Code postal non reconnu — vérifie la saisie (ex. 30210 pour le Gard).`}),(0,j.jsxs)(`div`,{className:`store-list`,children:[_&&v.length===0&&(0,j.jsxs)(`p`,{className:`muted`,style:{margin:0,padding:`10px 12px`,background:`var(--accent-soft)`,borderRadius:12},children:[`Aucun magasin `,(0,j.jsx)(`strong`,{children:b?.name}),` dans `,e.radiusKm,` km autour de`,` `,(0,j.jsx)(`strong`,{children:e.postalCode}),`. Élargis le rayon (ex. 40–60 km) ou change d’enseigne — le magasin précédent a été retiré s’il n’était plus dans la zone.`]}),v.map(n=>(0,j.jsxs)(`button`,{type:`button`,className:`store-option ${e.storeId===n.id?`on`:``}`,onClick:()=>t(e=>({...e,storeId:n.id})),children:[(0,j.jsx)(`strong`,{children:n.name}),(0,j.jsxs)(`div`,{className:`muted`,children:[n.city,` (`,n.postalCode,`) · `,n.distanceKm<10?n.distanceKm.toFixed(1):n.distanceKm.toFixed(0),` km depuis `,e.postalCode,n.hasDrive?` · Drive`:``]})]},n.id))]})]})]}),r===1&&(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.priceTier}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.priceTierHint}),(0,j.jsx)(`div`,{className:`chips`,children:pe.map(n=>(0,j.jsx)(`button`,{type:`button`,title:n.hint,className:`chip ${(e.priceTier??`confort`)===n.id?`on`:``}`,onClick:()=>t(e=>({...e,priceTier:n.id})),children:n.label},n.id))}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`8px 0 0`},children:me(e.priceTier).hint})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.people}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.peopleHint}),(0,j.jsx)(`div`,{className:`chips`,children:Zt.map(n=>(0,j.jsxs)(`button`,{type:`button`,className:`chip ${e.people===n?`on`:``}`,onClick:()=>t(e=>({...e,people:n})),children:[n,` `,`pers.`]},n))}),(0,j.jsxs)(`div`,{className:`row-2`,style:{marginTop:10,alignItems:`end`},children:[(0,j.jsxs)(`div`,{className:`field`,style:{marginBottom:0},children:[(0,j.jsx)(`label`,{htmlFor:`people-custom`,children:h.onboarding.peopleCustom}),(0,j.jsx)(`input`,{id:`people-custom`,type:`number`,min:1,max:12,value:e.people,onChange:e=>{let n=Math.min(12,Math.max(1,Number(e.target.value)||1));t(e=>({...e,people:n}))}})]}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:`0 0 14px`},children:[`Quantités recettes & packs courses × `,e.people]})]})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.cookTime}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.cookTimeHint}),(0,j.jsx)(`div`,{className:`chips`,children:je.map(n=>(0,j.jsx)(`button`,{type:`button`,title:n.hint,className:`chip ${e.maxCookMin===n.maxMin?`on`:``}`,onClick:()=>t(e=>({...e,maxCookMin:n.maxMin})),children:n.label},n.id))}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:`8px 0 0`},children:[(je.find(t=>t.maxMin===e.maxCookMin)??je[1]).hint,` — seules les recettes ≤ `,e.maxCookMin,` min sont proposées.`]})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.menuTheme}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.menuThemeHint}),(0,j.jsx)(`div`,{className:`chips`,children:ae.map(n=>(0,j.jsx)(`button`,{type:`button`,title:n.hint,className:`chip ${(e.menuTheme??`mixte`)===n.id?`on`:``}`,onClick:()=>t(e=>({...e,menuTheme:n.id})),children:n.label},n.id))}),(e.menuTheme??`mixte`)===`couleurs_monde`&&(0,j.jsx)(`p`,{className:`muted`,style:{margin:`8px 0 0`},children:ue()}),ae.find(t=>t.id===(e.menuTheme??`mixte`))&&(0,j.jsx)(`p`,{className:`muted`,style:{margin:`6px 0 0`},children:ae.find(t=>t.id===(e.menuTheme??`mixte`)).hint})]}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.mealsHint}),(0,j.jsxs)(`div`,{className:`chips`,style:{marginBottom:8},children:[(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.includeBreakfast!==!1?`on`:``}`,onClick:()=>t(e=>({...e,includeBreakfast:e.includeBreakfast===!1})),children:h.onboarding.includeBreakfast}),(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.includeSnack!==!1?`on`:``}`,onClick:()=>t(e=>({...e,includeSnack:e.includeSnack===!1})),children:h.onboarding.includeSnack}),(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.balance?`on`:``}`,onClick:()=>t(e=>({...e,balance:!e.balance})),children:h.onboarding.balance}),(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.preferLocal?`on`:``}`,onClick:()=>t(e=>({...e,preferLocal:!e.preferLocal})),children:h.onboarding.local})]}),(0,j.jsx)("p",{className:"muted",style:{margin:"12px 0 6px",fontWeight:700},children:h.onboarding.mealStructure}),(0,j.jsx)("p",{className:"muted",style:{margin:"0 0 8px",fontSize:".85rem"},children:h.onboarding.mealStructureHint}),ot.map(day=>(0,j.jsxs)("div",{style:{marginBottom:8},children:[(0,j.jsx)("div",{className:"muted",style:{fontWeight:600,marginBottom:4},children:h.days[day]}),(0,j.jsxs)("div",{className:"chips",style:{marginBottom:4},children:[(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealSkip?.[day]?.lunch?"on":""),onClick:()=>t(p=>{let cur={...(p.mealSkip?.[day]||{breakfast:!1,lunch:!1,snack:!1,dinner:!1})};cur.lunch=!cur.lunch;return{...p,mealSkip:{...p.mealSkip,[day]:cur}}}),children:e.mealSkip?.[day]?.lunch?"Midi off":"Midi on"}),(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealSkip?.[day]?.dinner?"on":""),onClick:()=>t(p=>{let cur={...(p.mealSkip?.[day]||{breakfast:!1,lunch:!1,snack:!1,dinner:!1})};cur.dinner=!cur.dinner;return{...p,mealSkip:{...p.mealSkip,[day]:cur}}}),children:e.mealSkip?.[day]?.dinner?"Soir off":"Soir on"}),(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealSkip?.[day]?.breakfast?"on":""),onClick:()=>t(p=>{let cur={...(p.mealSkip?.[day]||{breakfast:!1,lunch:!1,snack:!1,dinner:!1})};cur.breakfast=!cur.breakfast;return{...p,mealSkip:{...p.mealSkip,[day]:cur}}}),children:e.mealSkip?.[day]?.breakfast?"Déj off":"Déj on"}),(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealSkip?.[day]?.snack?"on":""),onClick:()=>t(p=>{let cur={...(p.mealSkip?.[day]||{breakfast:!1,lunch:!1,snack:!1,dinner:!1})};cur.snack=!cur.snack;return{...p,mealSkip:{...p.mealSkip,[day]:cur}}}),children:e.mealSkip?.[day]?.snack?"Goûter off":"Goûter on"})]}),(0,j.jsxs)("div",{className:"chips",children:[(0,j.jsx)("button",{type:"button",className:"chip "+((e.mealStructure?.[day]?.entree!==!1&&e.mealStructure?.[day]?.fromage!==!1&&e.mealStructure?.[day]?.dessert!==!1)?"on":""),onClick:()=>t(p=>({...p,mealStructure:{...p.mealStructure,[day]:{entree:!0,plat:!0,fromage:!0,dessert:!0}}})),children:h.onboarding.structComplet}),(0,j.jsx)("button",{type:"button",className:"chip "+((e.mealStructure?.[day]?.entree===!1&&e.mealStructure?.[day]?.fromage===!1&&e.mealStructure?.[day]?.dessert===!1)?"on":""),onClick:()=>t(p=>({...p,mealStructure:{...p.mealStructure,[day]:{entree:!1,plat:!0,fromage:!1,dessert:!1}}})),children:h.onboarding.structUnique}),(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealStructure?.[day]?.entree!==!1?"on":""),onClick:()=>t(p=>{let cur={...(p.mealStructure?.[day]||{entree:!0,plat:!0,fromage:!0,dessert:!0}),plat:!0};cur.entree=!cur.entree;return{...p,mealStructure:{...p.mealStructure,[day]:cur}}}),children:h.courses.entree}),(0,j.jsx)("button",{type:"button",className:"chip on",children:h.courses.plat}),(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealStructure?.[day]?.fromage!==!1?"on":""),onClick:()=>t(p=>{let cur={...(p.mealStructure?.[day]||{entree:!0,plat:!0,fromage:!0,dessert:!0}),plat:!0};cur.fromage=!cur.fromage;return{...p,mealStructure:{...p.mealStructure,[day]:cur}}}),children:h.courses.fromage}),(0,j.jsx)("button",{type:"button",className:"chip "+(e.mealStructure?.[day]?.dessert!==!1?"on":""),onClick:()=>t(p=>{let cur={...(p.mealStructure?.[day]||{entree:!0,plat:!0,fromage:!0,dessert:!0}),plat:!0};cur.dessert=!cur.dessert;return{...p,mealStructure:{...p.mealStructure,[day]:cur}}}),children:h.courses.dessert})]})]},day))]}),r===2&&(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.diets}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`0 0 8px`},children:h.onboarding.dietsHint}),(0,j.jsx)(`div`,{className:`chips`,children:d.map(t=>(0,j.jsx)(`button`,{type:`button`,title:t.hint,className:`chip ${(e.diets??[]).includes(t.id)?`on`:``}`,onClick:()=>te(`diets`,t.id),children:t.label},t.id))})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.cuisines}),(0,j.jsx)(`div`,{className:`chips`,children:Jt.map(t=>(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.cuisines.includes(t)?`on`:``}`,onClick:()=>te(`cuisines`,t),children:t},t))})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.exclusions}),(0,j.jsx)(`div`,{className:`chips`,children:Yt.map(t=>(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.exclusions.includes(t)?`on`:``}`,onClick:()=>te(`exclusions`,t),children:t},t))})]}),(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.allergens}),(0,j.jsx)(`div`,{className:`chips`,children:Xt.map(t=>(0,j.jsx)(`button`,{type:`button`,className:`chip ${e.allergens.includes(t)?`on`:``}`,onClick:()=>te(`allergens`,t),children:t},t))})]})]}),r===3&&(0,j.jsx)(`div`,{className:`panel`,children:(0,j.jsxs)(`div`,{className:`field`,children:[(0,j.jsx)(`label`,{children:h.onboarding.pantry}),(0,j.jsx)(`p`,{className:`muted`,children:`Cochez ce que vous avez déjà — retiré de la liste courses.`}),(0,j.jsx)(`div`,{className:`chips`,children:[...new Set([...e.pantryIds.map(x=>Pe(Je(x))?.label||x),...y])].filter((x,i,arr)=>arr.findIndex(z=>Je(z)===Je(x))===i).slice(0,36).map(x=>{let on=e.pantryIds.some(z=>Je(z)===Je(x));return(0,j.jsx)(`button`,{type:`button`,className:`chip ${on?`on`:``}`,onClick:()=>t(p=>({...p,pantryIds:on?p.pantryIds.filter(z=>Je(z)!==Je(x)):[...p.pantryIds,x]})),children:x},x)})})]})}),(0,j.jsxs)(`div`,{className:`btn-row`,style:{marginTop:14},children:[r>0&&(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>{i(e=>e-1),window.scrollTo(0,0)},children:h.onboarding.back}),r<3?(0,j.jsx)(`button`,{type:`button`,className:`btn btn-secondary`,disabled:r===0&&!(e.budget>0),onClick:()=>{i(e=>e+1),window.scrollTo(0,0)},children:h.onboarding.next}):(0,j.jsxs)(`button`,{type:`button`,className:`btn btn-primary`,disabled:!!hebBusy,onClick:n,children:[hebBusy?`Génération en cours…`:h.onboarding.generate]})]})]})}function Qt(){let{plan:e,prefs:t,focus:n,setScreen:r,swap:i}=Lt(),a=Vt(),o=e?.meals.find(e=>e.day===n?.day&&e.slot===n?.slot),s=o?ke(t.country,o.recipeId):void 0;return!o||!s||!n?(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`p`,{children:`Recette introuvable.`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>r(`week`),children:a.recipe.back})]}):(0,j.jsxs)(`div`,{className:`recipe-kit`,children:[(0,j.jsxs)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>r(`week`),style:{marginBottom:4},children:[`← `,a.recipe.back]}),(0,j.jsxs)(`div`,{className:`recipe-hero kit-tone-${hebKitTone(s)}`,children:[(0,j.jsxs)(`div`,{className:`recipe-hero-inner`,children:[(0,j.jsxs)(`div`,{className:`recipe-hero-kicker`,children:[a.days[n.day],` · `,a.slots[n.slot],` · `,a.recipe.homemade||`Fait maison`]}),(0,j.jsx)(`h2`,{children:s.title}),(0,j.jsxs)(`div`,{className:`recipe-hero-meta`,children:[(0,j.jsxs)(`span`,{className:`kit-chip`,children:[(a.recipe.readyIn||`Prêt en`)+` `,s.timeMin,` `,a.recipe.time]}),(0,j.jsxs)(`span`,{className:`kit-chip`,children:[t.people,` `,a.recipe.servings||`pers.`]}),(0,j.jsxs)(`span`,{className:`kit-chip`,children:[s.steps.length,` étapes`]}),s.localBias?(0,j.jsx)(`span`,{className:`kit-chip`,children:a.recipe.localBadge}):null]})]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`p`,{className:`muted`,style:{marginTop:0},children:a.recipe.kitHint||`Recette maison · style kit repas`}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:`0 0 12px`},children:[`Quantités pour `,t.people,` personne`,t.people>1?`s`:``,` (fiche de base `,s.baseServings,`). Coût usage estimé `,M(o.cost,t.country),`.`]}),(0,j.jsxs)(`div`,{className:`btn-row`,children:[(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>r(`cook`),children:a.recipe.cookMode}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>i(n.day,n.slot),children:a.week.swap})]})]}),(0,j.jsxs)(`div`,{className:`panel recipe-section`,children:[(0,j.jsx)(`h3`,{children:a.recipe.ingredients}),(0,j.jsx)(`ul`,{className:`ing-list`,children:s.ingredients.map(e=>(0,j.jsxs)(`li`,{children:[(0,j.jsxs)(`span`,{className:`ing-name`,children:[e.name,e.local?(0,j.jsx)(`span`,{className:`badge badge-local`,style:{marginLeft:6},children:`Local`}):null]}),(0,j.jsxs)(`span`,{className:`ing-qty`,children:[(Math.round(e.qty*t.people/s.baseServings*100)/100),` `,e.unit,` · `,M(Ut(e,t.country,t.chainId,t.people,s.baseServings),t.country)]})]},e.id))})]}),(o.courses&&hebSideRoles.some(k=>o.courses[k])?(0,j.jsxs)(`div`,{className:`panel recipe-section`,children:[(0,j.jsx)(`h3`,{children:`Le reste du repas`}),hebSideRoles.filter(k=>o.courses[k]).map(k=>{let c=ke(t.country,o.courses[k]);return c?(0,j.jsxs)(`div`,{className:`heb-course-detail`,children:[(0,j.jsxs)(`div`,{className:`course-line`,children:[(0,j.jsx)(`span`,{className:`course-role`,children:a.courses[k]}),(0,j.jsx)(`span`,{className:`course-title`,children:c.title})]}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`2px 0 8px`,fontSize:`.85rem`},children:c.ingredients.map(x=>`${x.name} ${Math.round(x.qty*t.people/c.baseServings*100)/100} ${x.unit}`).join(` · `)})]},k):null})]}):null),(0,j.jsxs)(`div`,{className:`panel recipe-section`,children:[(0,j.jsx)(`h3`,{children:a.recipe.steps}),(0,j.jsx)(`ol`,{className:`step-list`,children:s.steps.map((e,t)=>(0,j.jsxs)(`li`,{children:[(0,j.jsxs)(`div`,{className:`step-body`,children:[e.text,e.timerMin?(0,j.jsxs)(`div`,{className:`step-timer`,children:[`Minuteur · `,e.timerMin,` min`]}):null]})]},t))})]})]})}function $t(){let{shopping:e,shopTotal:t,toggleAlready:n,prefs:r,setScreen:i,plan:a,bestDeal:hebBest}=Lt(),o=Vt(),s=We(r.chainId),c=Wt(t),l=me(r.priceTier),u=t<=r.budget+.01,f=e.reduce((e,t)=>((e[t.aisle]??=[]).push(t),e),{});return(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{className:`brand-lockup`,children:[(0,j.jsx)(`h1`,{className:`brand`,children:o.shopping.title}),(0,j.jsxs)(`span`,{className:`tag`,children:[s?.name,` · prix enseigne · `,Gt(en(r.country))]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{style:{display:`flex`,justifyContent:`space-between`,gap:8,flexWrap:`wrap`},children:[(0,j.jsxs)(`div`,{children:[(0,j.jsx)(`div`,{className:`muted`,children:`Tarif repas choisi`}),(0,j.jsx)(`strong`,{children:l.label})]}),(0,j.jsxs)(`div`,{style:{textAlign:`right`},children:[(0,j.jsx)(`div`,{className:`muted`,children:`Budget semaine`}),(0,j.jsx)(`strong`,{children:M(r.budget,r.country)})]})]}),(0,j.jsx)(`div`,{className:`budget-bar ${u?``:`over`}`,style:{marginTop:10},children:(0,j.jsx)(`i`,{style:{width:`${Math.min(100,t/Math.max(1,r.budget)*100)}%`}})}),(0,j.jsx)(`p`,{className:`muted`,style:{margin:`8px 0 0`},children:(u?"Liste dans le budget : "+M(t,r.country)+" · reste "+M(Math.max(0,r.budget-t),r.country)+".":"Au-dessus du budget de "+M(t-r.budget,r.country)+" — cochez ce que vous avez déjà ou ajustez le budget.")+(hebBest?" Meilleur total packs: "+hebBest.name+" "+M(hebBest.total,r.country)+(hebBest.chainId!==r.chainId?" (moins cher que l’enseigne actuelle).":"."):"")}),(0,j.jsxs)(`p`,{className:`muted`,style:{margin:`6px 0 0`,fontSize:`0.8rem`},children:[`Prix = `,(0,j.jsx)(`strong`,{children:`conditionnements entiers`}),` (`,s?.name,`) : ex. boîte de 6 œufs, brique 1 L — pas au prorata. Besoin semaine agrégé puis arrondi au nombre de packs. Fourchette ±10 %, catalogue du `,Gt(),`.`]})]}),Object.entries(f).map(([e,t])=>(0,j.jsxs)(`div`,{className:`aisle-block`,children:[(0,j.jsxs)(`h4`,{className:`heb-aisle-head`,children:[(0,j.jsx)(`span`,{children:e}),(0,j.jsx)(`span`,{children:M(tt(t),r.country)})]}),(0,j.jsx)(`div`,{className:`panel`,style:{paddingTop:4,paddingBottom:4},children:t.map(e=>(0,j.jsxs)(`label`,{className:`shop-item ${e.already?`already`:``}`,children:[(0,j.jsx)(`input`,{className:`check`,type:`checkbox`,checked:e.already,onChange:()=>n(e.key,e.already),"aria-label":o.shopping.already}),(0,j.jsxs)(`span`,{children:[(0,j.jsxs)(`div`,{className:`name`,children:[e.name,e.local?(0,j.jsx)(`span`,{className:`badge badge-local`,style:{marginLeft:6},children:`Local`}):null]}),(0,j.jsxs)(`div`,{className:`qty`,children:[`Besoin : `,e.neededLabel??`${e.qty} ${e.unit}`,e.packsCount&&e.packLabel?` · soit ${e.packsCount}× ${e.packLabel}${e.packsCount>1?` à ${M(e.unitPrice,r.country)}`:``}`:``,e.already?` · ${o.shopping.already}`:``]})]}),(0,j.jsx)(`strong`,{children:e.already?`—`:M(e.lineTotal,r.country)})]},e.key))})]},e)),(0,j.jsxs)(`div`,{className:`btn-row`,style:{marginTop:12},children:[(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:()=>{let t=new Blob([it(e)],{type:`text/csv;charset=utf-8`}),n=URL.createObjectURL(t),r=document.createElement(`a`);r.href=n,r.download=`hebdo-liste-courses.csv`,r.click(),URL.revokeObjectURL(n)},children:o.shopping.export}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:async()=>{let n=[`Liste Hebdo — ${s?.name??`magasin`}`,`Tarif repas : ${l.label}`,`Total estimé : ${M(t,r.country)} / budget ${M(r.budget,r.country)}`,``,...e.filter(e=>!e.already).map(e=>`• [${e.aisle}] ${e.name} — ${e.qty} ${e.unit} (~${M(e.lineTotal,r.country)})`)].join(`
-`);navigator.share?await navigator.share({title:`Liste Hebdo`,text:n}):(await navigator.clipboard.writeText(n),alert(`Liste copiée dans le presse-papiers`))},children:o.shopping.share}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-secondary`,onClick:()=>i(`drive`),children:`Aide Drive`})]}),(0,j.jsxs)(`div`,{className:`sticky-total`,children:[(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{style:{opacity:.85,fontSize:`0.8rem`},children:[u?`Dans le budget`:`Hors budget`,` · `,o.shopping.total]}),(0,j.jsx)(`strong`,{style:{fontSize:`1.25rem`},children:M(t,r.country)})]}),(0,j.jsxs)(`div`,{style:{textAlign:`right`,fontSize:`0.85rem`,opacity:.9},children:[`±10 % ≈ `,M(c.low,r.country),` – `,M(c.high,r.country)]})]})]})}function en(e){return e===`BE`?`fr-BE`:e===`CH`?`fr-CH`:`fr-FR`}function tn(){let{plan:e,prefs:t,setScreen:n,setFocus:r,swap:i,resetAll:a,shopTotal:hebTot}=Lt(),o=Vt();if(!e)return(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`p`,{children:`Pas encore de semaine.`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>n(`onboarding`),children:`Configurer`})]});let s=We(t.chainId),c=Re.find(e=>e.id===t.storeId),l=me(t.priceTier),u=Math.min(1,hebTot/Math.max(1,t.budget)),d=hebTot>t.budget+.01,f=hebTot/Math.max(1,t.people);return(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{className:`brand-lockup`,children:[(0,j.jsx)(`h1`,{className:`brand`,children:o.brand}),(0,j.jsxs)(`span`,{className:`tag`,children:[s?.name,c?` · ${c.city}`:``,` · `,t.people,` pers.`]})]}),(0,j.jsxs)(`div`,{className:`panel`,style:{padding:`12px 14px`},children:[(0,j.jsx)(`div`,{className:`muted`,style:{fontSize:`0.75rem`,fontWeight:700,letterSpacing:`0.05em`},children:`THÈME · TARIF REPAS`}),(0,j.jsx)(`strong`,{style:{fontFamily:`var(--font-display)`,display:`block`},children:e.themeLabel??t.menuTheme}),(0,j.jsxs)(`span`,{className:`muted`,children:[l.label,` · prix `,s?.name]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{style:{display:`flex`,justifyContent:`space-between`,gap:8,alignItems:`baseline`},children:[(0,j.jsxs)(`div`,{children:[(0,j.jsx)(`div`,{className:`muted`,children:o.week.total}),(0,j.jsx)(`strong`,{style:{fontFamily:`var(--font-display)`,fontSize:`1.5rem`},children:M(hebTot,t.country)}),(0,j.jsxs)(`span`,{className:`muted`,children:[` · `,M(f,t.country),o.week.perPerson]})]}),(0,j.jsxs)(`div`,{style:{textAlign:`right`},children:[(0,j.jsx)(`div`,{className:`muted`,children:o.week.budget}),(0,j.jsx)(`strong`,{children:M(t.budget,t.country)})]})]}),(0,j.jsx)(`div`,{className:`budget-bar ${d?`over`:``}`,children:(0,j.jsx)(`i`,{style:{width:`${u*100}%`}})}),(0,j.jsx)(`p`,{className:`muted`,style:{marginBottom:0},role:d?`alert`:void 0,children:d?`Budget trop bas pour une semaine sans répétition avec la structure choisie : il faut au moins ${M(Math.ceil(hebTot),t.country)}. Aucun plat n’a été répété. Augmentez le budget ou allégez la structure des repas.`:o.week.underBudget})]}),(()=>{let W=hebWeekNutri(e,t.country);return[(0,j.jsxs)(`div`,{className:`panel heb-week-nutri`,children:[(0,j.jsx)(`div`,{className:`muted`,style:{fontSize:`0.75rem`,fontWeight:700,letterSpacing:`0.04em`},children:o.nutriWeek}),(0,j.jsxs)(`p`,{style:{margin:`6px 0 0`},children:[(0,j.jsx)(`strong`,{children:W.repasEquilibres}),`/`,W.repas,` `,o.nutriMeals||`repas équilibrés`,` · `,o.nutriProteins,`: `,[...W.proteines].map(hebProtLabel).join(`, `)||`—`,e.missingCourses?` · `+e.missingCourses.map(x=>o.courses[x]).join(`, `)+` indisponible avec vos régimes`:``,W.street?` · ⚠ street ×`+W.street:``]})]}),ot.map(a=>(0,j.jsxs)(`div`,{className:`week-day`,children:[(0,j.jsx)(`h3`,{children:o.days[a]}),(()=>{let N=hebDayNutri(e,a,t.country),ok=N.repas>0&&N.repasEquilibres===N.repas;if(!N.repas)return null;return(0,j.jsxs)(`div`,{className:`heb-day-nutri ${ok?`ok`:`soft`}`,children:[(0,j.jsx)(`span`,{children:ok?o.nutriOk:`${N.repasEquilibres}/${N.repas} · ${o.nutriSoft}`}),(0,j.jsx)(`span`,{children:`${o.nutriProteins}: ${[...N.proteines].map(hebProtLabel).join(`/`)||`—`}`}),(0,j.jsx)(`span`,{children:`${o.nutriVeg}/${o.nutriCarbs} par repas`})]})})(),(0,j.jsx)(`div`,{className:`meal-grid`,children:hebDaySlots(t,a).map(s=>{let c=e.meals.find(e=>e.day===a&&e.slot===s),l=ke(t.country,c?.recipeId);return(0,j.jsxs)(`button`,{type:`button`,className:`meal-card meal-kit-card kit-tone-${hebKitTone(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)}${c?.courses?` meal-card-service`:``}`,onClick:()=>{r({day:a,slot:s}),n(`recipe`)},children:[(0,j.jsxs)(`div`,{className:`kit-hero`,children:[(0,j.jsx)(`span`,{className:`kit-hero-label`,children:hebKitLabel(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)})]}),(0,j.jsxs)(`div`,{className:`kit-body`,children:[(0,j.jsx)(`span`,{className:`slot`,children:o.slots[s]}),(ut(s)?(0,j.jsx)(`span`,{className:`heb-meal-nutri ${hebMealBalanced(c,t.country)?`ok`:`soft`}`,children:hebMealBalanced(c,t.country)?o.nutriOk:o.nutriSoft}):null),((()=>{if(!ut(s))return(0,j.jsx)(`span`,{className:`title`,children:l?.title??`—`});let st=hebDayStruct(t,a),roles=[`entree`,`plat`,`fromage`,`dessert`].filter(role=>st[role]&&c?.courses&&c.courses[role]);if(roles.length<=1&&roles[0]===`plat`){let rec=ke(t.country,c?.courses?.plat||c?.recipeId);return(0,j.jsx)(`span`,{className:`title`,children:rec?.title??`—`})}if(!c?.courses?.plat||roles.length===0)return(0,j.jsx)(`span`,{className:`title`,children:`Régénérer la semaine`});return(0,j.jsx)(`div`,{className:`course-list`,children:roles.map(role=>{let id=c.courses[role],rec=ke(t.country,id);return(0,j.jsxs)(`div`,{className:`course-line`,children:[(0,j.jsx)(`span`,{className:`course-role`,children:o.courses[role]}),(0,j.jsx)(`span`,{className:`course-title`,children:rec?.title??`—`})]},role)})})})()),(0,j.jsxs)(`div`,{className:`kit-meta`,children:[(0,j.jsxs)(`span`,{className:`kit-chip`,children:[(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)?.timeMin??`—`,` min`]}),(0,j.jsxs)(`span`,{className:`kit-chip kit-chip-muted`,children:[t.people,` pers.`]}),(0,j.jsx)(`span`,{className:`kit-chip kit-chip-muted`,children:`Fait maison`})]}),(0,j.jsxs)(`span`,{className:`meta`,children:[(0,j.jsxs)(`span`,{children:[M((c?.cost||0)/t.people,t.country),`/pers.`]}),(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)?.localBias?(0,j.jsx)(`span`,{className:`badge badge-local`,children:`Local`}):null,(0,j.jsxs)(`span`,{role:`button`,tabIndex:0,className:`heb-swap`,"aria-label":`${o.week.swap} ${o.days[a]} ${o.slots[s]}`,onClick:e=>{e.stopPropagation(),i(a,s)},onKeyDown:e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),e.stopPropagation(),i(a,s))},children:[`↻ `,o.week.swap]})]})]})]},s)})})]},a))]})(),(0,j.jsxs)(`div`,{className:`panel coherence-limits`,children:[(0,j.jsx)(`h3`,{style:{marginTop:0,fontFamily:`var(--font-display)`,fontSize:`1.05rem`},children:`Règles de la semaine`}),(0,j.jsx)(`ul`,{className:`coherence-list`,children:[(0,j.jsx)(`li`,{children:`Chaque entrée, plat, fromage, dessert, petit-déjeuner et goûter n’apparaît qu’une fois dans la semaine.`}),(0,j.jsx)(`li`,{children:`Protéines, féculents et légumes varient d’un repas à l’autre.`}),(0,j.jsx)(`li`,{children:`Midi ≠ soir le même jour.`}),(0,j.jsx)(`li`,{children:`Budget = total packs enseigne (conditionnements entiers).`}),(0,j.jsx)(`li`,{children:`Recettes maison seulement — pas de plats industriels.`}),(0,j.jsx)(`li`,{children:`Chaque midi et soir a un vrai plat équilibré (protéine + légume + féculent), en plat unique ou en repas complet.`}),(0,j.jsx)(`li`,{children:`Échanger remplace un seul plat en respectant ces règles et le budget.`}),(0,j.jsx)(`li`,{children:`Créneaux et structure (Complet / plat unique) selon vos préférences.`})]})]}),(0,j.jsxs)(`div`,{className:`btn-row`,children:[(0,j.jsx)(`button`,{type:`button`,className:`btn btn-secondary`,onClick:()=>n(`shopping`),children:o.week.shopping}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:a,children:o.common.reset})]})]})}function nn(){let{screen:e}=Lt();return(0,j.jsxs)(`div`,{className:`app-shell ${e===`cook`?`cook-mode`:``}`,children:[e===`onboarding`&&(0,j.jsx)(N,{}),e===`week`&&(0,j.jsx)(tn,{}),e===`recipe`&&(0,j.jsx)(Qt,{}),e===`cook`&&(0,j.jsx)(Ht,{}),e===`shopping`&&(0,j.jsx)($t,{}),e===`drive`&&(0,j.jsx)(qt,{}),(0,j.jsx)(zt,{})]})}function rn(){return(0,j.jsx)(It,{children:(0,j.jsx)(nn,{})})}var an=`modulepreload`,on=function(e,t){return new URL(e,t).href},sn={},cn=function(e){return e.pathname.endsWith(`.css`)},ln=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw e[t]=void 0,n});return e[t]=i,i},un=function(e,t,n){let r=Promise.resolve();if(t&&t.length>0){let e,i=document.querySelector(`meta[property=csp-nonce]`),a=i?.nonce||i?.getAttribute(`nonce`);function o(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}function s(e){return import.meta.resolve?new URL(import.meta.resolve(e)):new URL(e,import.meta.url)}r=o(t.map(t=>{t=on(t,n);let r=s(t),i=cn(r);return ln(sn,r.href,()=>{if(e===void 0){e={all:new Set,styles:new Set};let t=document.getElementsByTagName(`link`);for(let n=t.length-1;n>=0;n--){let r=t[n];e.all.add(r.href),r.rel===`stylesheet`&&e.styles.add(r.href)}}if((i?e.styles:e.all).has(r.href))return;let t=document.createElement(`link`);if(t.rel=i?`stylesheet`:an,i||(t.as=`script`),t.crossOrigin=``,t.href=r.href,a&&t.setAttribute(`nonce`,a),document.head.appendChild(t),i)return new Promise((e,n)=>{t.addEventListener(`load`,e),t.addEventListener(`error`,()=>n(Error(`Unable to preload CSS for ${r}`)))})})}).filter(e=>e!==void 0))}function i(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return r.then(t=>{for(let e of t||[])e.status===`rejected`&&i(e.reason);return e().catch(i)})},dn=`true`,fn=`false`,pn=dn===`true`,mn=fn===`true`;function hn(e={}){let{immediate:t=!1,onNeedReload:n,onNeedRefresh:r,onOfflineReady:i,onRegistered:a,onRegisteredSW:o,onRegisterError:s}=e,c,l,u,d=async(e=!0)=>{await l,pn||u?.()};async function f(){if(`serviceWorker`in navigator){if(c=await un(async()=>{let{Workbox:e}=await import(`./workbox-window.prod.es5-Bd17z0YL.js`);return{Workbox:e}},[],import.meta.url).then(({Workbox:e})=>new e(`./sw.js`,{scope:`./`,type:`classic`})).catch(e=>{s?.(e)}),!c)return;if(u=()=>{c?.messageSkipWaiting()},!mn){if(pn)c.addEventListener(`activated`,e=>{(e.isUpdate||e.isExternal)&&(n?n():window.location.reload())}),c.addEventListener(`installed`,e=>{e.isUpdate||i?.()});else{let e=!1,t=()=>{e=!0,c?.addEventListener(`controlling`,e=>{e.isUpdate&&(n?n():window.location.reload())}),r?.()};c.addEventListener(`installed`,n=>{n.isUpdate===void 0?n.isExternal===void 0?!e&&i?.():n.isExternal?t():!e&&i?.():n.isUpdate||i?.()}),c.addEventListener(`waiting`,t)}}c.register({immediate:t}).then(e=>{o?o(`./sw.js`,e):a?.(e)}).catch(e=>{s?.(e)})}}return l=f(),d}hn({immediate:!0});class HebBootErr extends l.Component{constructor(e){super(e),this.state={err:null}}static getDerivedStateFromError(e){return{err:e}}componentDidCatch(e){try{console.error(`Hebdo boot`,e),localStorage.removeItem(xt.plan)}catch{}}render(){return this.state.err?(0,j.jsxs)(`div`,{className:`panel`,style:{padding:`24px`,maxWidth:`28rem`,margin:`12vh auto`},children:[(0,j.jsx)(`h1`,{className:`brand`,children:`Hebdo`}),(0,j.jsx)(`p`,{children:`Petit souci au démarrage — on réouvre Prefs proprement.`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>{try{localStorage.removeItem(xt.plan),localStorage.setItem(xt.onboarded,`0`)}catch{}location.reload()},children:`Ouvrir Prefs`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,style:{marginTop:8},onClick:()=>{try{Object.values(xt).forEach(e=>localStorage.removeItem(e))}catch{}location.reload()},children:`Tout effacer & Prefs`})]}):this.props.children}}try{(0,u.createRoot)(document.getElementById(`root`)).render((0,j.jsx)(l.StrictMode,{children:(0,j.jsx)(HebBootErr,{children:(0,j.jsx)(rn,{})})}))}catch(e){try{localStorage.removeItem(xt.plan),localStorage.setItem(xt.onboarded,`0`)}catch{}document.getElementById(`root`).innerHTML=`<div class="panel" style="padding:24px"><h1 class="brand">Hebdo</h1><p>Récupération…</p><button class="btn btn-primary" onclick="location.reload()">Ouvrir Prefs</button></div>`}
+`);navigator.share?await navigator.share({title:`Liste Hebdo`,text:n}):(await navigator.clipboard.writeText(n),alert(`Liste copiée dans le presse-papiers`))},children:o.shopping.share}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-secondary`,onClick:()=>i(`drive`),children:`Aide Drive`})]}),(0,j.jsxs)(`div`,{className:`sticky-total`,children:[(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{style:{opacity:.85,fontSize:`0.8rem`},children:[u?`Dans le budget`:`Hors budget`,` · `,o.shopping.total]}),(0,j.jsx)(`strong`,{style:{fontSize:`1.25rem`},children:M(t,r.country)})]}),(0,j.jsxs)(`div`,{style:{textAlign:`right`,fontSize:`0.85rem`,opacity:.9},children:[`±10 % ≈ `,M(c.low,r.country),` – `,M(c.high,r.country)]})]})]})}function en(e){return e===`BE`?`fr-BE`:e===`CH`?`fr-CH`:`fr-FR`}function tn(){let{plan:e,prefs:t,setScreen:n,setFocus:r,swap:i,resetAll:a,shopTotal:hebTot}=Lt(),o=Vt();if(!e)return(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsx)(`p`,{children:`Pas encore de semaine.`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>n(`onboarding`),children:`Configurer`})]});let s=We(t.chainId),c=Re.find(e=>e.id===t.storeId),l=me(t.priceTier),u=Math.min(1,hebTot/Math.max(1,t.budget)),d=hebTot>t.budget+.01,f=hebTot/Math.max(1,t.people);return(0,j.jsxs)(`div`,{children:[(0,j.jsxs)(`div`,{className:`brand-lockup`,children:[(0,j.jsx)(`h1`,{className:`brand`,children:o.brand}),(0,j.jsxs)(`span`,{className:`tag`,children:[s?.name,c?` · ${c.city}`:``,` · `,t.people,` pers.`]})]}),(0,j.jsxs)(`div`,{className:`panel`,style:{padding:`12px 14px`},children:[(0,j.jsx)(`div`,{className:`muted`,style:{fontSize:`0.75rem`,fontWeight:700,letterSpacing:`0.05em`},children:`THÈME · TARIF REPAS`}),(0,j.jsx)(`strong`,{style:{fontFamily:`var(--font-display)`,display:`block`},children:e.themeLabel??t.menuTheme}),(0,j.jsxs)(`span`,{className:`muted`,children:[l.label,` · prix `,s?.name]})]}),(0,j.jsxs)(`div`,{className:`panel`,children:[(0,j.jsxs)(`div`,{style:{display:`flex`,justifyContent:`space-between`,gap:8,alignItems:`baseline`},children:[(0,j.jsxs)(`div`,{children:[(0,j.jsx)(`div`,{className:`muted`,children:o.week.total}),(0,j.jsx)(`strong`,{style:{fontFamily:`var(--font-display)`,fontSize:`1.5rem`},children:M(hebTot,t.country)}),(0,j.jsxs)(`span`,{className:`muted`,children:[` · `,M(f,t.country),o.week.perPerson]})]}),(0,j.jsxs)(`div`,{style:{textAlign:`right`},children:[(0,j.jsx)(`div`,{className:`muted`,children:o.week.budget}),(0,j.jsx)(`strong`,{children:M(t.budget,t.country)})]})]}),(0,j.jsx)(`div`,{className:`budget-bar ${d?`over`:``}`,children:(0,j.jsx)(`i`,{style:{width:`${u*100}%`}})}),(0,j.jsx)(`p`,{className:`muted`,style:{marginBottom:0},role:d?`alert`:void 0,children:d?`Budget trop bas pour une semaine sans répétition avec la structure choisie : il faut au moins ${M(Math.ceil(hebTot),t.country)}. Aucun plat n’a été répété. Augmentez le budget ou allégez la structure des repas.`:o.week.underBudget})]}),(()=>{let W=hebWeekNutri(e,t.country);return[(0,j.jsxs)(`div`,{className:`panel heb-week-nutri`,children:[(0,j.jsx)(`div`,{className:`muted`,style:{fontSize:`0.75rem`,fontWeight:700,letterSpacing:`0.04em`},children:o.nutriWeek}),(0,j.jsxs)(`p`,{style:{margin:`6px 0 0`},children:[(0,j.jsx)(`strong`,{children:W.repasEquilibres}),`/`,W.repas,` `,o.nutriMeals||`repas équilibrés`,` · `,o.nutriProteins,`: `,[...W.proteines].map(hebProtLabel).join(`, `)||`—`,e.missingCourses?` · `+e.missingCourses.map(x=>o.courses[x]).join(`, `)+` indisponible avec vos régimes`:``,W.street?` · ⚠ street ×`+W.street:``]})]}),ot.map(a=>(0,j.jsxs)(`div`,{className:`week-day`,children:[(0,j.jsx)(`h3`,{children:o.days[a]}),(()=>{let N=hebDayNutri(e,a,t.country),ok=N.repas>0&&N.repasEquilibres===N.repas;if(!N.repas)return null;return(0,j.jsxs)(`div`,{className:`heb-day-nutri ${ok?`ok`:`soft`}`,children:[(0,j.jsx)(`span`,{children:ok?o.nutriOk:`${N.repasEquilibres}/${N.repas} · ${o.nutriSoft}`}),(0,j.jsx)(`span`,{children:`${o.nutriProteins}: ${[...N.proteines].map(hebProtLabel).join(`/`)||`—`}`}),(0,j.jsx)(`span`,{children:`${o.nutriVeg}/${o.nutriCarbs} par repas`})]})})(),(0,j.jsx)(`div`,{className:`meal-grid`,children:hebDaySlots(t,a).map(s=>{let c=e.meals.find(e=>e.day===a&&e.slot===s),l=ke(t.country,c?.recipeId);return(0,j.jsxs)(`button`,{type:`button`,className:`meal-card meal-kit-card kit-tone-${hebKitTone(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)}${c?.courses?` meal-card-service`:``}`,onClick:()=>{r({day:a,slot:s}),n(`recipe`)},children:[(0,j.jsxs)(`div`,{className:`kit-hero`,children:[(0,j.jsx)(`span`,{className:`kit-hero-label`,children:hebKitLabel(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)})]}),(0,j.jsxs)(`div`,{className:`kit-body`,children:[(0,j.jsx)(`span`,{className:`slot`,children:o.slots[s]}),(ut(s)?(0,j.jsx)(`span`,{className:`heb-meal-nutri ${hebMealBalanced(c,t.country)?`ok`:`soft`}`,children:hebMealBalanced(c,t.country)?o.nutriOk:o.nutriSoft}):null),((()=>{if(!ut(s))return(0,j.jsx)(`span`,{className:`title`,children:l?.title??`—`});let st=hebDayStruct(t,a),roles=[`entree`,`plat`,`fromage`,`dessert`].filter(role=>st[role]&&c?.courses&&c.courses[role]);if(roles.length<=1&&roles[0]===`plat`){let rec=ke(t.country,c?.courses?.plat||c?.recipeId);return(0,j.jsx)(`span`,{className:`title`,children:rec?.title??`—`})}if(!c?.courses?.plat||roles.length===0)return(0,j.jsx)(`span`,{className:`title`,children:`Régénérer la semaine`});return(0,j.jsx)(`div`,{className:`course-list`,children:roles.map(role=>{let id=c.courses[role],rec=ke(t.country,id);return(0,j.jsxs)(`div`,{className:`course-line`,children:[(0,j.jsx)(`span`,{className:`course-role`,children:o.courses[role]}),(0,j.jsx)(`span`,{className:`course-title`,children:rec?.title??`—`})]},role)})})})()),(0,j.jsxs)(`div`,{className:`kit-meta`,children:[(0,j.jsxs)(`span`,{className:`kit-chip`,children:[(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)?.timeMin??`—`,` min`]}),(0,j.jsxs)(`span`,{className:`kit-chip kit-chip-muted`,children:[t.people,` pers.`]}),(0,j.jsx)(`span`,{className:`kit-chip kit-chip-muted`,children:`Fait maison`})]}),(0,j.jsxs)(`span`,{className:`meta`,children:[(0,j.jsxs)(`span`,{children:[M((c?.cost||0)/t.people,t.country),`/pers.`]}),(ut(s)?ke(t.country,c?.courses?.plat||c?.recipeId):l)?.localBias?(0,j.jsx)(`span`,{className:`badge badge-local`,children:`Local`}):null,(0,j.jsxs)(`span`,{role:`button`,tabIndex:0,className:`heb-swap`,"aria-label":`${o.week.swap} ${o.days[a]} ${o.slots[s]}`,onClick:e=>{e.stopPropagation(),i(a,s)},onKeyDown:e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),e.stopPropagation(),i(a,s))},children:[`↻ `,o.week.swap]})]})]})]},s)})})]},a))]})(),(0,j.jsxs)(`div`,{className:`panel coherence-limits`,children:[(0,j.jsx)(`h3`,{style:{marginTop:0,fontFamily:`var(--font-display)`,fontSize:`1.05rem`},children:`Règles de la semaine`}),(0,j.jsx)(`ul`,{className:`coherence-list`,children:[(0,j.jsx)(`li`,{children:`Chaque entrée, plat, fromage, dessert, petit-déjeuner et goûter n’apparaît qu’une fois dans la semaine.`}),(0,j.jsx)(`li`,{children:`Midi et soir d’un même jour ont des familles de protéines différentes (viande, poisson, légumineuses, œuf) ; féculents et légumes varient aussi.`}),(0,j.jsx)(`li`,{children:`Midi ≠ soir le même jour.`}),(0,j.jsx)(`li`,{children:`Budget = total packs enseigne (conditionnements entiers).`}),(0,j.jsx)(`li`,{children:`Recettes maison seulement — pas de plats industriels.`}),(0,j.jsx)(`li`,{children:`Chaque midi et soir a un vrai plat équilibré (protéine + légume + féculent), en plat unique ou en repas complet.`}),(0,j.jsx)(`li`,{children:`Échanger remplace un seul plat en respectant ces règles et le budget.`}),(0,j.jsx)(`li`,{children:`Créneaux et structure (Complet / plat unique) selon vos préférences.`})]})]}),(0,j.jsxs)(`div`,{className:`btn-row`,children:[(0,j.jsx)(`button`,{type:`button`,className:`btn btn-secondary`,onClick:()=>n(`shopping`),children:o.week.shopping}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,onClick:a,children:o.common.reset})]})]})}function nn(){let{screen:e}=Lt();return(0,j.jsxs)(`div`,{className:`app-shell ${e===`cook`?`cook-mode`:``}`,children:[e===`onboarding`&&(0,j.jsx)(N,{}),e===`week`&&(0,j.jsx)(tn,{}),e===`recipe`&&(0,j.jsx)(Qt,{}),e===`cook`&&(0,j.jsx)(Ht,{}),e===`shopping`&&(0,j.jsx)($t,{}),e===`drive`&&(0,j.jsx)(qt,{}),(0,j.jsx)(zt,{})]})}function rn(){return(0,j.jsx)(It,{children:(0,j.jsx)(nn,{})})}var an=`modulepreload`,on=function(e,t){return new URL(e,t).href},sn={},cn=function(e){return e.pathname.endsWith(`.css`)},ln=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw e[t]=void 0,n});return e[t]=i,i},un=function(e,t,n){let r=Promise.resolve();if(t&&t.length>0){let e,i=document.querySelector(`meta[property=csp-nonce]`),a=i?.nonce||i?.getAttribute(`nonce`);function o(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}function s(e){return import.meta.resolve?new URL(import.meta.resolve(e)):new URL(e,import.meta.url)}r=o(t.map(t=>{t=on(t,n);let r=s(t),i=cn(r);return ln(sn,r.href,()=>{if(e===void 0){e={all:new Set,styles:new Set};let t=document.getElementsByTagName(`link`);for(let n=t.length-1;n>=0;n--){let r=t[n];e.all.add(r.href),r.rel===`stylesheet`&&e.styles.add(r.href)}}if((i?e.styles:e.all).has(r.href))return;let t=document.createElement(`link`);if(t.rel=i?`stylesheet`:an,i||(t.as=`script`),t.crossOrigin=``,t.href=r.href,a&&t.setAttribute(`nonce`,a),document.head.appendChild(t),i)return new Promise((e,n)=>{t.addEventListener(`load`,e),t.addEventListener(`error`,()=>n(Error(`Unable to preload CSS for ${r}`)))})})}).filter(e=>e!==void 0))}function i(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return r.then(t=>{for(let e of t||[])e.status===`rejected`&&i(e.reason);return e().catch(i)})},dn=`true`,fn=`false`,pn=dn===`true`,mn=fn===`true`;function hn(e={}){let{immediate:t=!1,onNeedReload:n,onNeedRefresh:r,onOfflineReady:i,onRegistered:a,onRegisteredSW:o,onRegisterError:s}=e,c,l,u,d=async(e=!0)=>{await l,pn||u?.()};async function f(){if(`serviceWorker`in navigator){if(c=await un(async()=>{let{Workbox:e}=await import(`./workbox-window.prod.es5-Bd17z0YL.js`);return{Workbox:e}},[],import.meta.url).then(({Workbox:e})=>new e(`./sw.js`,{scope:`./`,type:`classic`})).catch(e=>{s?.(e)}),!c)return;if(u=()=>{c?.messageSkipWaiting()},!mn){if(pn)c.addEventListener(`activated`,e=>{(e.isUpdate||e.isExternal)&&(n?n():window.location.reload())}),c.addEventListener(`installed`,e=>{e.isUpdate||i?.()});else{let e=!1,t=()=>{e=!0,c?.addEventListener(`controlling`,e=>{e.isUpdate&&(n?n():window.location.reload())}),r?.()};c.addEventListener(`installed`,n=>{n.isUpdate===void 0?n.isExternal===void 0?!e&&i?.():n.isExternal?t():!e&&i?.():n.isUpdate||i?.()}),c.addEventListener(`waiting`,t)}}c.register({immediate:t}).then(e=>{o?o(`./sw.js`,e):a?.(e)}).catch(e=>{s?.(e)})}}return l=f(),d}hn({immediate:!0});class HebBootErr extends l.Component{constructor(e){super(e),this.state={err:null}}static getDerivedStateFromError(e){return{err:e}}componentDidCatch(e){try{console.error(`Hebdo boot`,e),localStorage.removeItem(xt.plan)}catch{}}render(){return this.state.err?(0,j.jsxs)(`div`,{className:`panel`,style:{padding:`24px`,maxWidth:`28rem`,margin:`12vh auto`},children:[(0,j.jsx)(`h1`,{className:`brand`,children:`Hebdo`}),(0,j.jsx)(`p`,{children:`Petit souci au démarrage — on réouvre Prefs proprement.`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>{try{localStorage.removeItem(xt.plan),localStorage.setItem(xt.onboarded,`0`)}catch{}location.reload()},children:`Ouvrir Prefs`}),(0,j.jsx)(`button`,{type:`button`,className:`btn btn-ghost`,style:{marginTop:8},onClick:()=>{try{Object.values(xt).forEach(e=>localStorage.removeItem(e))}catch{}location.reload()},children:`Tout effacer & Prefs`})]}):this.props.children}}try{(0,u.createRoot)(document.getElementById(`root`)).render((0,j.jsx)(l.StrictMode,{children:(0,j.jsx)(HebBootErr,{children:(0,j.jsx)(rn,{})})}))}catch(e){try{localStorage.removeItem(xt.plan),localStorage.setItem(xt.onboarded,`0`)}catch{}document.getElementById(`root`).innerHTML=`<div class="panel" style="padding:24px"><h1 class="brand">Hebdo</h1><p>Récupération…</p><button class="btn btn-primary" onclick="location.reload()">Ouvrir Prefs</button></div>`}
