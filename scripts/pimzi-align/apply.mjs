@@ -163,7 +163,7 @@ const newCss = `index-${hash(css)}.css`
 for (const f of readdirSync(assets)) if (f.startsWith('index-')) unlinkSync(join(assets, f))
 writeFileSync(join(assets, newJs), s)
 writeFileSync(join(assets, newCss), css)
-html = html.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss).replaceAll('gen2m', 'pimzi1')
+html = html.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss).replaceAll('gen2m', 'pimzi2')
 writeFileSync(join(dist, 'index.html'), html)
 sw = sw.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss)
   .replace(/\{url:"index.html",revision:"[a-f0-9]+"\}/, `{url:"index.html",revision:"${createHash('md5').update(html).digest('hex')}"}`)

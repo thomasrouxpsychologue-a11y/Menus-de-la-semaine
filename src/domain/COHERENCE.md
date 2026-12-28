@@ -9,3 +9,5 @@ The shipped PWA lives in `dist/` (Vite source tree is incomplete: no `main.tsx` 
 5. **Diets / allergens / exclusions / maxCookMin** apply to every course.
 6. **Budget** is the pack shopping total, one line per ingredient. The generator aims slightly under it so a swap still fits.
 7. **Swap** (`bt`) replaces one dish and keeps all of the above.
+8. **Main vegetables** (`hebVegs`) are not repeated within a meal or between lunch and dinner of the same day.
+9. **Snacks** never reuse a dessert served that week.
