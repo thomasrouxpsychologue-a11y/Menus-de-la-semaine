@@ -52,7 +52,7 @@ function hebCatalogFix(list) {
   add('Soupe de lentilles vertes du Puy', { allergens: ['gluten'] });
   add('Poêlée lentilles saucisses et carottes', {},
     [ing('Pommes de terre', 'fl', 400, 'g', 0.6, true)], 'Ajouter des dés de pommes de terre à la poêlée pour un plat complet.');
-  add('Croque-monsieur gratiné et salade', { course: 'plat', slots: ['lunch', 'dinner'], protein: 'viande', hasVeggies: true });
+  add('Croque-monsieur gratiné et salade', { course: 'plat', slots: ['snack'], protein: 'viande', hasVeggies: true });
   add('Tartine chèvre-miel et salade', { course: 'entree', slots: ['lunch', 'dinner'], hasCarbs: true });
   add('Tartines avocat-citron et tomates', { slots: ['breakfast'] });
   add('Carottes rapées vinaigrette maison', { title: 'Carottes râpées vinaigrette maison', course: 'entree', slots: ['lunch', 'dinner'] });
@@ -447,6 +447,7 @@ function hebCatalogFix(list) {
     side('snack', 'Galettes d’avoine à la banane', 20, 'none', { c: 1 }, ['gluten'], VG, [ing('Flocons d’avoine', 'epi', 150, 'g', 0.45), ing('Banane', 'fl', 2, 'pce', 0.7), spice('Cannelle')], ['Écraser les bananes et mélanger aux flocons.', ['Cuire les galettes 15 min au four.', 15]]),
   ];
   list.push(...extra);
+  hebCatalogMore(list);
   const tag = (r, a) => { if (!r.allergens.includes(a)) r.allergens = [...r.allergens, a]; };
   for (const r of list) {
     const n = r.ingredients.map((i) => i.name.toLowerCase()).join('|');

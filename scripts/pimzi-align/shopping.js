@@ -20,6 +20,50 @@ function hebPackFix() {
   put('oignons', 'Oignons', 'Fruits & légumes', 1000, 'mass', 'filet 1 kg', 1.6, true);
   put('bouillon legumes', 'Bouillon légumes', 'Épicerie salée', 3000, 'volume', 'boîte de 6 cubes (3 L)', 1.5);
   put('biere brune', 'Bière brune', 'Boissons', 330, 'volume', 'bouteille 33 cl', 1.8);
+  const more = [
+    ['boulgour', 'Boulgour', 'Épicerie salée', 500, 'mass', 'paquet 500 g', 1.5],
+    ['polenta', 'Polenta', 'Épicerie salée', 500, 'mass', 'paquet 500 g', 1.6],
+    ['chou rouge', 'Chou rouge', 'Fruits & légumes', 1000, 'mass', '1 chou ~1 kg', 2],
+    ['chou-fleur', 'Chou-fleur', 'Fruits & légumes', 1, 'count', '1 tête', 2.2],
+    ['celeri-rave', 'Céleri-rave', 'Fruits & légumes', 800, 'mass', '1 boule ~800 g', 1.8],
+    ['endives', 'Endives', 'Fruits & légumes', 1, 'count', 'à la pièce', 0.4],
+    ['fenouil', 'Fenouil', 'Fruits & légumes', 1, 'count', '1 bulbe', 1.2],
+    ['navets', 'Navets', 'Fruits & légumes', 1000, 'mass', 'filet 1 kg', 1.8],
+    ['saute de veau', 'Sauté de veau', 'Boucherie', 500, 'mass', 'barquette 500 g', 8],
+    ['epaule d agneau', 'Épaule d’agneau', 'Boucherie', 500, 'mass', 'barquette 500 g', 8.5],
+    ['aiguillettes de canard', 'Aiguillettes de canard', 'Boucherie', 400, 'mass', 'barquette 400 g', 6.5],
+    ['filets de truite', 'Filets de truite', 'Poissonnerie', 400, 'mass', 'barquette 400 g', 6],
+    ['crevettes decortiquees', 'Crevettes décortiquées', 'Poissonnerie', 300, 'mass', 'sachet 300 g', 5],
+    ['haricots blancs', 'Haricots blancs', 'Épicerie salée', 500, 'mass', 'paquet 500 g', 1.9],
+    ['pois casses', 'Pois cassés', 'Épicerie salée', 500, 'mass', 'paquet 500 g', 1.6],
+    ['boisson de soja', 'Boisson de soja', 'Épicerie salée', 1000, 'volume', 'brique 1 L', 1.3],
+    ['yaourt au soja', 'Yaourt au soja', 'Crèmerie', 4, 'count', 'pack 4 pots', 1.6],
+    ['feta', 'Feta', 'Crèmerie', 200, 'mass', 'bloc 200 g', 2.2],
+    ['tomme de savoie', 'Tomme de Savoie', 'Crèmerie', 200, 'mass', 'morceau 200 g', 3],
+    ['mimolette', 'Mimolette', 'Crèmerie', 200, 'mass', 'morceau 200 g', 2.6],
+    ['cantal', 'Cantal', 'Crèmerie', 200, 'mass', 'morceau 200 g', 2.8],
+    ['saint-nectaire', 'Saint-Nectaire', 'Crèmerie', 200, 'mass', 'morceau 200 g', 3.2],
+    ['reblochon', 'Reblochon', 'Crèmerie', 250, 'mass', 'demi 250 g', 3.5],
+    ['bleu d auvergne', 'Bleu d’Auvergne', 'Crèmerie', 150, 'mass', 'part 150 g', 2.6],
+    ['roquefort', 'Roquefort', 'Crèmerie', 100, 'mass', 'part 100 g', 2.4],
+    ['munster', 'Munster', 'Crèmerie', 200, 'mass', 'boîte 200 g', 2.8],
+    ['morbier', 'Morbier', 'Crèmerie', 200, 'mass', 'morceau 200 g', 3],
+    ['clementines', 'Clémentines', 'Fruits & légumes', 1, 'count', 'à la pièce', 0.2],
+    ['kiwis', 'Kiwis', 'Fruits & légumes', 1, 'count', 'à la pièce', 0.35],
+    ['raisin', 'Raisin', 'Fruits & légumes', 500, 'mass', 'barquette 500 g', 2],
+    ['ananas', 'Ananas', 'Fruits & légumes', 1, 'count', 'à la pièce', 2.2],
+    ['mangue', 'Mangue', 'Fruits & légumes', 1, 'count', 'à la pièce', 1.5],
+    ['fruits rouges', 'Fruits rouges', 'Fruits & légumes', 250, 'mass', 'barquette 250 g', 2.5],
+    ['raisins secs', 'Raisins secs', 'Épicerie sucrée', 250, 'mass', 'sachet 250 g', 1.6],
+    ['pruneaux', 'Pruneaux', 'Épicerie sucrée', 250, 'mass', 'sachet 250 g', 2.2],
+    ['dattes', 'Dattes', 'Épicerie sucrée', 250, 'mass', 'boîte 250 g', 2],
+    ['sirop d erable', 'Sirop d’érable', 'Épicerie sucrée', 250, 'volume', 'flacon 25 cl', 4],
+    ['cacao en poudre', 'Cacao en poudre', 'Épicerie sucrée', 250, 'mass', 'boîte 250 g', 2.8],
+    ['graines de courge', 'Graines de courge', 'Épicerie salée', 200, 'mass', 'sachet 200 g', 2.2],
+    ['graines de chia', 'Graines de chia', 'Épicerie salée', 250, 'mass', 'sachet 250 g', 2.8],
+    ['coriandre', 'Coriandre', 'Fruits & légumes', 1, 'other', 'botte', 1],
+  ];
+  for (const m of more) put(...m);
   Ke['olives noires'] = 'olives';
   Ke.curry = 'epices curry';
   Ke.pain = 'pain de campagne';
@@ -33,9 +77,9 @@ var hebPieceG = {
   'courge butternut': 1000, salade: 300, yaourt: 125, oeufs: 60, camembert: 250, comte: 200, 'buche de chevre': 200,
   'pain de campagne': 400, baguette: 250, 'thon naturel': 140, mais: 140, 'steaks haches': 100,
   'saucisses de toulouse': 125, 'paves de saumon': 125, 'jambon blanc': 40, 'cuisses de poulet': 200,
-  'cotes de porc': 150, 'sardines a l huile': 115, 'filets de maquereau': 125, 'pommes de terre': 150, mozzarella: 125,
+  'cotes de porc': 150, 'sardines a l huile': 115, 'filets de maquereau': 125, 'pommes de terre': 150, mozzarella: 125, 'chou-fleur': 800, endives: 120, fenouil: 250, 'yaourt au soja': 125, clementines: 70, kiwis: 80, ananas: 1000, mangue: 350,
 };
-var hebCondiment = /^(huile d ?olive|sel|poivre|sucre|farine|vinaigre balsamique|moutarde|sauce soja|cannelle|cumin|paprika|epices .*|curcuma|thym|origan|herbes de provence|miel|ail|persil|basilic|ciboulette|gingembre)$/;
+var hebCondiment = /^(huile d ?olive|sel|poivre|sucre|farine|vinaigre balsamique|moutarde|sauce soja|cannelle|cumin|paprika|epices .*|curcuma|thym|origan|herbes de provence|miel|ail|persil|basilic|ciboulette|gingembre|coriandre|sirop d erable|cacao en poudre)$/;
 
 function hebToPack(canon, unit, qty, pack) {
   const u = Ye(unit);

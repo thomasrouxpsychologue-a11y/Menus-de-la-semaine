@@ -34,10 +34,11 @@ function cut(from, to, b = '') {
 rep('/*heb-bal-gen2m*/', '')
 
 // Catalog
-rep('h=/poisson|saumon|thon|cabillaud|', 'h=/poisson|saumon|thon|cabillaud|colin|sardine|maquereau|')
-rep('g=/lait|fromage|yaourt|beurre|crème|emmental|mozarella|parmesan|ricotta|chèvre/i', 'g=/lait(?! de coco)|fromage|yaourt|beurre|crème|emmental|mozzarella|mozarella|parmesan|ricotta|chèvre|camembert|comté|brie/i')
+rep('h=/poisson|saumon|thon|cabillaud|', 'h=/poisson|saumon|thon|cabillaud|colin|sardine|maquereau|truite|')
+rep('g=/lait|fromage|yaourt|beurre|crème|emmental|mozarella|parmesan|ricotta|chèvre/i', 'g=/lait(?! de coco)|fromage|yaourt|beurre|crème|emmental|mozzarella|mozarella|parmesan|ricotta|chèvre|camembert|comté|brie|feta|tomme|mimolette|cantal|nectaire|reblochon|roquefort|munster|morbier|bleu d/i')
+rep('g=/lait(?! de coco)|fromage|yaourt|', 'g=/lait(?! de coco| d’avoine| de soja)|fromage|yaourt(?! au soja)|')
 rep('],D=`be`', '],hebCatalogDone=hebCatalogFix(Ce),D=`be`')
-rep('var T=`fr`,E={', src('catalog.js') + '\nvar T=`fr`,E={')
+rep('var T=`fr`,E={', src('catalog.js') + '\n' + src('catalog-more.js') + '\nvar T=`fr`,E={')
 rep('function ke(e,t){return Oe(e).find(e=>e.id===t)}',
   'var hebIdx={};function ke(e,t){let p=_e[e]?.recipePackId??`fr`;hebIdx[p]||(hebIdx[p]=new Map(Oe(e).map(r=>[r.id,r])));return hebIdx[p].get(t)}')
 
@@ -56,6 +57,7 @@ cut('function Ut(e,t,n,r,i){', 'function M(e,t){', 'function Ut(e,t,n,r,i){retur
 // Generator
 cut('function hebPickCourse(', 'function hebClassicPlat(')
 cut('function hebClassicPlat(', 'function hebStreet(')
+rep('return/wrap|kebab|taco|buddha bowl|bowl quinoa|pizza|burger|hot.?dog|burrito/.test(t)', 'return/wrap|kebab|taco|buddha bowl|bowl quinoa|pizza|burger|hot.?dog|burrito|croque|panini|sandwich|nugget|frites/.test(t)')
 cut('function hebDayHard(', 'function hebMealIds(')
 cut('function hebMealSig(', 'function hebDaySlots(')
 cut('function hebMealNutri(', 'function ct(e){',
@@ -107,7 +109,6 @@ rep('onClick:()=>i(e=>e-1),children:h.onboarding.back', 'onClick:()=>{i(e=>e-1),
 
 rep('function hebKitLabel(rec){', 'function hebKitLabel(rec){if(rec&&(!rec.protein||rec.protein===`none`))return rec.slots.includes(`breakfast`)||rec.slots.includes(`snack`)?`Fait maison`:`Légumes de saison`;')
 // Shopping screen
-rep('overBudget:`Au-dessus du budget — swaps auto appliqués`', 'overBudget:`Au-dessus du budget — ce budget ne couvre pas tous les repas choisis. Augmentez-le ou désactivez un repas.`')
 rep('u=t<=r.budget+.5,d=a?.totalCost??0,', 'u=t<=r.budget+.01,')
 rep('(u?"Liste dans le budget ("+M(t,r.country)+"). Semaine menus ≈ "+M(d,r.country)+".":"Au-dessus du budget — décochez des « déjà » ou régénérez avec un tarif plus bas.")',
   '(u?"Liste dans le budget : "+M(t,r.country)+" · reste "+M(Math.max(0,r.budget-t),r.country)+".":"Au-dessus du budget de "+M(t-r.budget,r.country)+" — cochez ce que vous avez déjà ou ajustez le budget.")')
@@ -120,6 +121,8 @@ rep('function tn(){let{plan:e,prefs:t,setScreen:n,setFocus:r,swap:i,resetAll:a}=
 rep('u=Math.min(1,e.totalCost/Math.max(1,t.budget)),d=e.totalCost>t.budget+.5,f=e.totalCost/Math.max(1,t.people)',
   'u=Math.min(1,hebTot/Math.max(1,t.budget)),d=hebTot>t.budget+.01,f=hebTot/Math.max(1,t.people)')
 rep('children:M(e.totalCost,t.country)', 'children:M(hebTot,t.country)')
+rep('children:d?o.week.overBudget:o.week.underBudget', 'role:d?`alert`:void 0,children:d?`Budget trop bas pour une semaine sans répétition avec la structure choisie : il faut au moins ${M(Math.ceil(hebTot),t.country)}. Aucun plat n’a été répété. Augmentez le budget ou allégez la structure des repas.`:o.week.underBudget')
+rep('(0,j.jsx)(`li`,{children:`Jamais le même repas (plat unique ou entrée/plat/fromage/dessert) sur la semaine.`})', '(0,j.jsx)(`li`,{children:`Chaque entrée, plat, fromage, dessert, petit-déjeuner et goûter n’apparaît qu’une fois dans la semaine.`}),(0,j.jsx)(`li`,{children:`Protéines, féculents et légumes varient d’un repas à l’autre.`})')
 {
   const a = s.indexOf('(0,j.jsxs)(`div`,{className:`panel coherence-limits`')
   const b = s.indexOf('(()=>{let W=hebWeekNutri(e,t.country);return[', a)
@@ -163,7 +166,7 @@ const newCss = `index-${hash(css)}.css`
 for (const f of readdirSync(assets)) if (f.startsWith('index-')) unlinkSync(join(assets, f))
 writeFileSync(join(assets, newJs), s)
 writeFileSync(join(assets, newCss), css)
-html = html.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss).replaceAll('gen2m', 'pimzi2')
+html = html.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss).replaceAll('gen2m', 'pimzi3')
 writeFileSync(join(dist, 'index.html'), html)
 sw = sw.replaceAll(oldJs, newJs).replaceAll(oldCss, newCss)
   .replace(/\{url:"index.html",revision:"[a-f0-9]+"\}/, `{url:"index.html",revision:"${createHash('md5').update(html).digest('hex')}"}`)
